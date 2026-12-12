@@ -353,3 +353,23 @@ Tudo de `claude/CAP2_AUDITORIA_INTERACAO_E_HUD.md`, com as mídias do Marcelo.
 - `Sons_de_alfaiataria.mp3` foi cortado em 5: `alfaiate-seda.mp3` (3,8 s, toca na entrada do a01) e `alfaiate-1` a `4` (curtos), que entraram no sorteio de sons soltos da zona `alfaiataria`.
 - Engine: `cena` aceita `tema1/2/3`; opções de `seq` aceitam `cena:` (antes só as de página aceitavam `som:`).
 - Volumes: tema em torno de -31 LUFS na mistura (a voz fica em -23), seda -23, curtos -24 a -29.
+
+## v28 · interatividade pela v3 do Prompt Mestre
+
+Regra nova do Marcelo (Prompt v3, D9): **nenhuma opção aparece só para quem espera**. Toda opção existe, à vista, desde que a escolha abre. O silêncio e o gesto pequeno são botões como os outros.
+
+- **a03** `lagrimas` (enxugar / deixar descer): eixo esconde × mostra. Em `deixar`, o a04 ganha, depois da fala dublada, "Ele não responde. Também não olha para o meu rosto…".
+- **a06** `fico` (P29, na ponta da língua): "E eu fico o quê, mãe?". Voz nova `voz/fico.mp3` (EN, normalizada a -23 LUFS) na saída `dizer`. É a 5ª e última frase do capítulo (aula, fico, lei, noiva, joseph).
+- **b01a** `olharJ`: continuar olhando a Justine (afeto +1, quente, eixo mostra) × baixar os olhos (eixo esconde).
+- **b01c** `tinteiro`: empurrar o tinteiro (afeto +1, quente) × deixar. O minijogo das perguntas passou de `minijogo:` para `seq: [escolha, { mg }]`, para a escolha vir antes. `mgEtapa` agora respeita `avancaDepois` quando o minijogo é o último passo, e aceita a marca antiga `mg:b01c` de saves anteriores.
+- **c03** `lencoSimon` (só com o lenço guardado): "— É." (grava `simonSabeLenco`) × fechar a mão. O resto da tela (Mamãe brigou… Está me provocando?) passou para um `seq` depois da escolha; quem devolveu o lenço vê o mesmo texto de antes, sem escolha.
+- **c04** `abertura` (esperar / ir): alimenta `opts.abertura` do duelo. `duelo-turnos.js`: coração inicial -6 (esperar) ou +8 (ir); com `ir`, o primeiro golpe do Simon vem 18% mais lento. Medido: 75, 81 e 89.
+- **c07** `flor` (levar / deixar a brancarda): o `efeito: { flag: 'brancarda' }` saiu da página; só `levar` grava a flag (o c08, o IV e o `estadoFinal` já a liam).
+- **c08** `sinalEscuro` (bater dois dedos / mão aberta): `bater` grava `sinalNoEscuro` e toca uma batida (tum-tum, as duas do sinal).
+- **Tela final:** notas novas para o lenço (Simon viu o J) e para o sinal no escuro. `estadoFinal` ganhou `sinalNoEscuro` e `simonSabeLenco`.
+
+**Aberto (D11):** a barra de 4,6 s da frase na ponta da língua escolhe "engolir" sozinha quando acaba. Não mexi: é a mecânica-assinatura, mas fere a regra de "nunca com relógio". Falta decisão do Marcelo.
+
+**O `quieto` (o "…" que surge para quem espera) continua no motor, sem uso.** Não usar mais.
+
+Testes: 40 páginas em PT/desktop e EN/celular sem erro; 19 verificações nas rotas novas (os dois polos do eixo, o duelo com cada abertura, a brancarda levada e deixada, a tela final); o avanço automático depois das perguntas.

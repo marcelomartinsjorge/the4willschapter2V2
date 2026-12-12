@@ -89,7 +89,7 @@ function start(root, opts) {
   const T = TX[opts.lang] || TX.en, A = opts.A;
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const bpm0 = clamp(76 + (opts.peso || 0) * 5 - (opts.lenco ? 6 : 0), 70, 112);
+  const bpm0 = clamp(76 + (opts.peso || 0) * 5 - (opts.lenco ? 6 : 0) - (opts.abertura === 'esperar' ? 6 : 0) + (opts.abertura === 'ir' ? 8 : 0), 70, 112); // v28 · a abertura escolhida na tela anterior
   return new Promise((resolve) => {
     root.innerHTML = `
       <div class="dl-bg" style="background-image:url('${opts.fundo}')"></div>
@@ -121,7 +121,7 @@ function start(root, opts) {
 
     // ---- estado
     const S = { toques: 0, sofridos: 0, leituras: 0, maxCombo: 0, combo: 0, aparos: 0, fintasLidas: 0, maos: 0, perfeitos: 0 };
-    let guarda = 100, bpm = bpm0, fase = 1, intencao = null, acabou = false; const sinaisVistos = new Set(); let derrotas = opts.derrotas || 0;
+    let primeiroGolpe = true; let guarda = 100, bpm = bpm0, fase = 1, intencao = null, acabou = false; const sinaisVistos = new Set(); let derrotas = opts.derrotas || 0;
     let musica = null, entrada = null, ultimoAlvo = 0, ultimoTipo = ''; // entrada: o que o jogo espera agora (função que recebe 'golpe' | 'aparar' | 'desviar')
 
     // ---- sprites
@@ -261,6 +261,7 @@ function start(root, opts) {
       pose('simon', at.aviso, -4); som.passo();
       // o aviso do corpo: na primeira vez de cada um, a palavra acompanha a pose (e dá um respiro). Quem leu a janela no estudo vê a palavra a luta inteira.
       if (!sinaisVistos.has(tipo) || opts.janela) { mostra(T.sinal[tipo], 'dica'); if (!sinaisVistos.has(tipo)) dur += 200; sinaisVistos.add(tipo); }
+      if (primeiroGolpe) { primeiroGolpe = false; if (opts.abertura === 'ir') dur *= 1.18; } // v28 · quem foi primeiro pega o Simon ainda se firmando
       if (derrotas >= 2 && i0) dur *= 1.1; // a partir da terceira tentativa, o primeiro golpe do turno vem um pouco mais devagar
       botoesAcao([['desviar', T.desviar, '↓'], ['aparar', T.aparar, '↑']]);
       const alvo = anelEm(figL, .55, .4, dur, 'def ' + tipo);

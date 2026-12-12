@@ -117,7 +117,13 @@ window.LIVRO = {
           'Every fitting, I count the same route, and it always ends at the horse. Past the wall, I only know what the Mistress draws on the map. I’ve never gone through the South Gate without the guard.'), // v25 · L1
         T('Vou casar e dar filhos ao homem que vencer um Torneio que eu nunca vou poder disputar. Tento me recompor, e os olhos se enchem de lágrimas.',
           'I’m going to marry and bear children for whichever man wins a Tournament I will never be allowed to fight in. I try to compose myself, and my eyes fill with tears.'),
-      ] },
+      ],
+      seq: [{ escolha: { id: 'lagrimas', pergunta: T('As lágrimas', 'The tears'), opcoes: [ // v28 · I1 (eixo esconde × mostra, longe da mãe)
+        { id: 'enxugar', eixo: 'esconde', txt: T('Passar o dorso da mão nos olhos, rápido.', 'Wipe my eyes with the back of my hand, fast.'),
+          resultado: [T('Faço como quem tira um cílio. Gideon pede que eu levante o queixo, e eu levanto.', 'I do it the way you’d brush away an eyelash. Gideon asks me to lift my chin, and I lift it.')] },
+        { id: 'deixar', eixo: 'mostra', txt: T('Deixar descer.', 'Let it fall.'),
+          resultado: [T('Uma lágrima chega ao queixo. Gideon decide que precisa de mais alfinetes e se vira para a mesa, para me dar tempo.', 'One tear reaches my chin. Gideon decides he needs more pins and turns to his table, to give me time.')] },
+      ] } }] },
 
     { id: 'a04', zona: 'alfaiataria', seda: 'leve', fundo: { img: 'assets/images/alfaiate-espelho.jpg', kb: 'in', foco: '60% 40%', dim: .5 }, pulso: .8, // v26: o espelho
       texto: [
@@ -125,7 +131,8 @@ window.LIVRO = {
           '— Ah — the tailor steps back and looks me over, head to foot. — You’ll be the most beautiful Mother-Queen in history. No question, the gown with the emerald trim is the finest choice. It matches your green eyes, and the gold in your hair looks brighter still beside it.'),
       ],
       seq: [{ cont: true, som: 'tema1', voz: 'vestido', vozAtraso: 350, texto: [T('Ele tira o vestido do manequim e segura na frente do meu corpo, diante do espelho. Do pescoço para baixo, sou o vestido. Fecho as mãos, para sentir os calos.', 'He takes the gown off the mannequin and holds it in front of my body, before the mirror. From the neck down, I am the gown. I close my hands, to feel the calluses.'), // v25 · L2
-        T('— Você é muito gentil, senhor Gideon.', '— You’re very kind, Master Gideon.')] }, // v26 · voz vestido.mp3
+        T('— Você é muito gentil, senhor Gideon.', '— You’re very kind, Master Gideon.'),
+        se((st) => st.escolhas.lagrimas === 'deixar', T('Ele não responde. Também não olha para o meu rosto, e eu agradeço isso mais do que ao elogio.', 'He doesn’t answer. He doesn’t look at my face, either, and I’m more grateful for that than for the compliment.'))] }, // v26 · voz vestido.mp3 · v28 · I1
         { cont: true, som: 'dobradica', fundo: { img: 'assets/images/alfaiate-reverencia.jpg', kb: 'out', foco: '40% 40%', dim: .5, lado: 'dir' }, texto: [(st) => (st.f.viuPorta
           ? T('Ele se curva para a frente, a mão no peito, e aproveita o gesto para já se virar, ainda curvado, na direção da porta. A dobradiça de baixo range. Minha mãe acaba de entrar.', 'He bows forward, a hand to his chest, and uses the motion to turn, still bent, toward the door. The lower hinge creaks. My mother has just walked in.')
           : T('Ele se curva para a frente, a mão no peito, e aproveita o gesto para já se virar, ainda curvado, na direção da porta, onde minha mãe acaba de entrar.', 'He bows forward, a hand to his chest, and uses the motion to turn, still bent, toward the door, where my mother has just walked in.'))] }] }, // v23 · S6: a dobradiça range depois do Continuar
@@ -151,7 +158,10 @@ window.LIVRO = {
         T('— Não tem cicatriz, mãe. Ele nunca me acerta.', '— There’s no scar, mother. He never hits me.'),
         T('Sai com mais orgulho do que eu queria.', 'It comes out prouder than I meant it to.'), // v25 · L3
         T('— Seu irmão está crescendo. Como homem bem alimentado, fica mais forte a cada dia.', '— Your brother is growing. A well-fed man gets stronger every day.'),
-      ] },
+      ],
+      seq: [{ pensa: { id: 'fico', quem: T('Minha mãe', 'My mother'), t: T('E eu fico o quê, mãe?', 'And what do I become, mother?'), // v28 · I2 · voz fico.mp3
+        dizer: { voz: 'fico', eixo: 'mostra', pulso: 3, resultado: [T('— Pronta — ela diz, e solta a minha mão.', '— Ready — she says, and lets go of my hand.')] },
+        engolir: { resultado: [T('Aperto os lábios. Minha mãe solta a minha mão e confere a fita sobre a mesa de Gideon.', 'I press my lips together. My mother lets go of my hand and checks the tape on Gideon’s table.')] } } }] },
 
     { id: 'a07', zona: 'alfaiataria', fundo: { img: 'assets/images/dolores-maos.jpg', kb: 'in', foco: '72% 40%', dim: 0.5 }, pulso: 2,
       texto: [
@@ -226,7 +236,13 @@ window.LIVRO = {
         T('Mestra Hadasa fecha o livro da Guerra Eterna com as duas mãos, devagar.', 'Mistress Hadasa closes the book of the Eternal War with both hands, slowly.'),
         T('— Chega de ouvir. Até o sino da tarde, vocês estudam sozinhas o que está na minha mesa. Depois eu pergunto. A primeira mão erguida responde.', '— Enough listening. Until the afternoon bell, you study on your own what’s on my desk. Then I ask. The first hand raised answers.'),
         T('Justine endireita as costas e molha a pena. Olha para mim de lado, um instante, e volta para a frente.', 'Justine straightens her back and dips her quill. She glances at me sideways, for an instant, and looks ahead again.'),
-      ] }, // NOVO
+      ],
+      seq: [{ escolha: { id: 'olharJ', pergunta: T('Justine', 'Justine'), opcoes: [ // v28 · P10
+        { id: 'olhar', afeto: 1, quente: true, eixo: 'mostra', txt: T('Continuar olhando para ela.', 'Keep looking at her.'),
+          resultado: [T('Ela sabe. A orelha dela esquenta primeiro, depois o pescoço. Molha a pena de novo, e a ponta pinga fora do tinteiro.', 'She knows. Her ear goes warm first, then her neck. She dips her quill again, and the tip drips outside the inkwell.')] },
+        { id: 'livro', eixo: 'esconde', txt: T('Baixar os olhos para o livro.', 'Lower my eyes to the book.'),
+          resultado: [T('Leio a mesma linha três vezes. Na mesa ao lado, a pena dela volta a riscar o papel.', 'I read the same line three times. At the next desk, her quill goes back to scratching the page.')] },
+      ] } }] }, // NOVO
 
     { id: 'b01b', zona: 'castelo', fundo: { img: 'assets/images/mesa-estudos.jpg', alt: 'assets/images/aula.jpg', kb: 'in', dim: .55, foco: '50% 50%' }, pulso: 1.2, avancaDepois: true,
       texto: [T('A Mestra acende a vela das horas e vai sentar perto da janela. Até a chama chegar à marca, a mesa dela é nossa.', 'The Mistress lights the hour candle and goes to sit by the window. Until the flame reaches the mark, her desk is ours.')], // NOVO
@@ -260,8 +276,14 @@ window.LIVRO = {
       depois: [] }, // NOVO
 
     { id: 'b01c', zona: 'castelo', fundo: { video: 'assets/video/aula-sala.mp4', img: 'assets/images/aula-sala.jpg', alt: 'assets/images/aula.jpg', kb: 'out', dim: .55, foco: '50% 40%' }, pulso: 1.6, avancaDepois: true,
-      texto: [T('O sino ainda vibra quando a Mestra abre o caderno de perguntas. Justine já está com o cotovelo na mesa.', 'The bell is still humming when the Mistress opens her book of questions. Justine already has her elbow on the desk.')], // NOVO
-      minijogo: 'perguntas',
+      texto: [T('O sino ainda vibra quando a Mestra abre o caderno de perguntas. Justine já está com o cotovelo na mesa.', 'The bell is still humming when the Mistress opens her book of questions. Justine already has her elbow on the desk.'),
+        T('O tinteiro dela está quase seco. Ela raspa a pena no fundo.', 'Her inkwell is nearly dry. She scrapes her quill along the bottom.')], // NOVO · v28 I3
+      seq: [{ escolha: { id: 'tinteiro', pergunta: T('Justine', 'Justine'), opcoes: [
+        { id: 'empurrar', afeto: 1, quente: true, txt: T('Empurrar o meu tinteiro até a beira da mesa dela.', 'Push my inkwell to the edge of her desk.'),
+          resultado: [T('Ela molha a pena no meu sem olhar para mim.', 'She dips her quill in mine without looking at me.')] },
+        { id: 'deixar', txt: T('Deixar como está.', 'Leave it.'),
+          resultado: [T('Ela raspa mais uma vez, depois pede o da Cecily com dois dedos no ar, sem uma palavra.', 'She scrapes once more, then asks for Cecily’s with two fingers in the air, without a word.')] },
+      ] } }, { mg: 'perguntas' }],
       perguntas: {
         img: 'assets/images/aula-sala.jpg', alt: 'assets/images/aula.jpg',
         lista: [ // a primeira opção é sempre a certa (a tela embaralha)
@@ -643,7 +665,14 @@ window.LIVRO = {
         se((st) => st.escolhas.lenco === 'guardar', T('Antes de começar, enrolo o lenço de Justine na palma da mão, por cima da bolha que abriu ontem.', 'Before we start, I wrap Justine’s handkerchief around my palm, over the blister that opened yesterday.')), // NOVO
         se((st) => st.escolhas.lenco === 'guardar', T('Simon aponta minha mão com o queixo.', 'Simon nods at my hand.')),
         se((st) => st.escolhas.lenco === 'guardar', T('— Isso na sua mão tem um J bordado. É da Justine?', '— That thing on your hand has a J stitched on it. Is it Justine’s?')),
-        se((st) => st.escolhas.lenco === 'guardar', T('Sinto o rosto esquentar e não respondo.', 'I feel my face go hot, and I don’t answer.')),
+      ],
+      seq: [{ se: (st) => st.escolhas.lenco === 'guardar', escolha: { id: 'lencoSimon', pergunta: T('Simon', 'Simon'), opcoes: [ // v28 · I4
+        { id: 'sim', eixo: 'mostra', quente: true, flag: 'simonSabeLenco', txt: T('— É.', '— It is.'),
+          resultado: [T('Ele olha o lenço, depois a mim, e não faz piada nenhuma. Pega a espada e espera eu pegar a minha.', 'He looks at the handkerchief, then at me, and doesn’t make a single joke. He picks up his sword and waits for me to pick up mine.')] },
+        { id: 'fechar', eixo: 'esconde', txt: T('Fechar a mão em volta do lenço.', 'Close my hand around the handkerchief.'),
+          resultado: [T('Sinto o rosto esquentar. Simon sorri de canto e não comenta nada.', 'My face goes hot. Simon smiles to one side and says nothing.')] },
+      ] } },
+      { texto: [
         (st) => (st.f.arsenalTrancado
           ? T('— Mamãe brigou com você, Laura? Ela trancou o arsenal inteiro — ele pergunta enquanto aquecemos, trocando golpes leves de propósito.', '— Did mother fight with you, Laura? She locked the whole armory — he asks while we warm up, still trading slow blows on purpose.')
           : T('— Mamãe brigou com você, Laura? — ele pergunta enquanto aquecemos, trocando golpes leves de propósito.', '— Did mother fight with you, Laura? — he asks while we warm up, still trading slow blows on purpose.')),
@@ -651,7 +680,7 @@ window.LIVRO = {
         T('— Espada sem fio ainda deixa marca, irmã. E você não tem sido branda comigo.', '— A blunt sword still leaves a mark, sister. And you haven’t been gentle with me.'),
         T('— É o que você quer? — Rio no meio da frase, sem conseguir evitar. — Ela disse que você, como homem bem alimentado, vai ficar mais forte a cada dia.', '— Is that what you want? — I laugh in the middle of the sentence, unable to help it. — She said that you, being a well-fed man, will get stronger every day.'),
         T('— Está me provocando? — Ele acelera o ritmo dos golpes.', '— Are you provoking me? — He speeds up his strikes.'),
-      ] },
+      ] }] },
 
     { id: 'c03b', zona: 'laranjal', fundo: { img: 'assets/images/laranjal-lua.jpg', kb: 'in', foco: '50% 45%', dim: .5, clima: 'poeira-azul' }, pulso: 1.2,
       texto: [T('— Me mostra o que um homem de catorze anos consegue fazer.', '— Show me what a fourteen-year-old man can do.')],
@@ -663,7 +692,13 @@ window.LIVRO = {
         T('Simon gosta de se vangloriar dizendo que Anthony, o Mestre das Armas, sempre o elogia. Chama até de prodígio. Acho estranho, porque para mim é fácil demais. Só lutei com ele a vida inteira, mas prevejo cada movimento seu sem esforço. Ele tem força de verdade, e mesmo assim nunca me acerta.', 'Simon likes to brag that Anthony, the Master of Arms, always praises him, even calls him a prodigy. I find that strange, because for me it’s far too easy. I’ve only ever fought him, my whole life, and yet I predict his every move without effort. He truly has strength, and he still never lands a hit on me.'),
         T('Os pés dele batem no chão de pedra empoeirado do laranjal vazio em passos largos e previsíveis: primeiro o esquerdo, arrastando de leve, depois o direito, que gira o quadril para ganhar impulso. É um movimento que aprendeu com Anthony. O Mestre das Armas já me ensinou muita coisa através de Simon, sem nunca saber disso.', 'His feet strike the dusty stone floor of the empty orangery in wide, predictable steps: left foot first, dragging slightly, then the right, which turns the hip for momentum. It’s a movement he learned from Anthony. The Master of Arms has taught me a great deal, through Simon, without ever knowing it.'),
         T('Quando o pé esquerdo arrasta, ele vai descer de cima. Quando o ombro direito cai, vem uma estocada reta. Quando os joelhos dobram de repente, ele quer as minhas pernas.', 'When the left foot drags, he’s coming down from above. When the right shoulder drops, a straight thrust is coming. When his knees suddenly bend, he wants my legs.'), // NOVO (ensina o jogo)
-      ] },
+      ],
+      seq: [{ escolha: { id: 'abertura', pergunta: T('O primeiro passo', 'The first step'), opcoes: [ // v28 · I5 (gancho do duelo: P5)
+        { id: 'esperar', txt: T('Esperar ele vir.', 'Wait for him to come.'),
+          resultado: [T('Fico parada no passo lateral, olhando o pé esquerdo dele.', 'I stay in my side step, watching his left foot.'), T('— Vai ficar me olhando até o sino?', '— Are you going to stare at me until the bell?'), T('— Até você errar.', '— Until you slip.')] },
+        { id: 'ir', txt: T('Ir para cima dele primeiro.', 'Go at him first.'),
+          resultado: [T('Ataco antes de ele terminar de se firmar. Ele apara por pouco e ri alto, de boca aberta.', 'I attack before he’s finished setting his feet. He barely parries and laughs out loud, mouth wide open.'), T('— Agora sim, irmã.', '— Now we’re talking, sister.')] },
+      ] } }] },
 
     { id: 'c05', zona: 'laranjal', fundo: { img: 'assets/images/laranjal-cruzado.jpg', kb: 'out', foco: '50% 45%', dim: .6, clima: 'poeira-azul' }, pulso: 1,
       texto: [T('Simon ergue a espada. Eu espero.', 'Simon raises his sword. I wait.')], // NOVO
@@ -734,14 +769,19 @@ window.LIVRO = {
           ] }, // NOVO
       ] } }] },
 
-    { id: 'c07', zona: 'laranjal', fundo: { video: 'assets/video/brancarda.mp4', img: 'assets/images/brancarda.jpg', kb: 'none', foco: '75% 60%', dim: .45 }, efeito: { flag: 'brancarda' }, pulso: (st) => (st.f.visto ? 2 : .4),
+    { id: 'c07', zona: 'laranjal', fundo: { video: 'assets/video/brancarda.mp4', img: 'assets/images/brancarda.jpg', kb: 'none', foco: '75% 60%', dim: .45 }, pulso: (st) => (st.f.visto ? 2 : .4),
       texto: [
         T('Simon vai na frente, para não chegarmos juntos. Fico para trás guardando as espadas no esconderijo, atrás das prateleiras vazias dos vasos.', 'Simon goes ahead, so we don’t arrive together. I stay behind to hide the swords, behind the empty shelves where the pots go.'), // NOVO
         se((st) => st.f.visto, T('Na porta do laranjal, na poeira, há marcas de bota maiores que as de Simon. Não estavam lá quando chegamos.', 'At the orangery door, in the dust, there are boot prints bigger than Simon’s. They weren’t there when we arrived.')), // NOVO (gancho)
         T('Calço as botas na porta. No primeiro passo, piso em alguma coisa macia entre duas lajes. Recolho o pé.', 'I pull my boots on at the door. On the first step, I tread on something soft between two flagstones. I lift my foot.'),
         T('Uma brancarda, quatro pétalas brancas, brotando direto da pedra. Amassada, e já se levantando de novo. Me abaixo. Tem cheiro de mel fraco e de pedra molhada.', 'A whitebloom, four white petals, growing straight out of the stone. Crushed, and already rising again. I crouch. It smells of faint honey and wet stone.'),
-        T('Arranco e guardo no bolso.', 'I pick it and put it in my pocket.'),
-      ] }, // NOVO (Brancarda plantada; todo leitor a vê)
+      ],
+      seq: [{ escolha: { id: 'flor', pergunta: T('A brancarda', 'The whitebloom'), opcoes: [ // v28 · P20: o jogador decide se leva (o IV lê `brancarda`)
+        { id: 'levar', flag: 'brancarda', txt: T('Arrancar e guardar no bolso.', 'Pick it and put it in my pocket.'),
+          resultado: [T('Arranco e guardo no bolso.', 'I pick it and put it in my pocket.')] },
+        { id: 'deixar', txt: T('Deixar onde está.', 'Leave it where it is.'),
+          resultado: [T('Endireito uma pétala com o dedo e deixo onde está. Quando olho de novo da porta, ela já se levantou inteira.', 'I straighten one petal with a finger and leave it where it is. When I look back from the door, it has stood up whole.')] },
+      ] } }] }, // NOVO (Brancarda plantada; todo leitor a vê, quem leva é o jogador)
 
     { id: 'c08', zona: 'quarto', fundo: { img: 'assets/images/quarto-cadeira.jpg', kb: 'in', foco: '40% 55%', dim: .5, lado: 'dir' }, fim: true,
       pulso: (st) => (st.duelo && st.duelo.sofridos > 0 ? 2.4 : st.peso >= 3 ? 1.5 : .3), // as marcas do duelo aceleram o coração
@@ -774,7 +814,13 @@ window.LIVRO = {
         se((st) => (st.engoliu || []).length >= 2, T('Quando apago a vela, a garganta ainda dói.', 'When I blow out the candle, my throat still aches.')), // NOVO (o que ela engoliu hoje)
 
       ],
-      seq: [{ cont: true, som: (st) => (st.peso >= 3 || (st.duelo && st.duelo.sofridos >= 2) ? ['silencio', 'sinoLonge'] : st.peso === 0 ? ['silencio', 'sinoDepois'] : ['silencio']), texto: [
+      seq: [{ escolha: { id: 'sinalEscuro', pergunta: T('No escuro', 'In the dark'), opcoes: [ // v28 · I6 (P23, o fecho; o silêncio é uma opção à vista)
+        { id: 'bater', flag: 'sinalNoEscuro', cena: 'batida', txt: T('Bater dois dedos no peito, duas vezes, no escuro.', 'Tap two fingers on my chest, twice, in the dark.'),
+          resultado: [T('Dois toques no peito, no escuro. Ninguém responde, e eu espero um pouco mesmo assim.', 'Two taps on my chest, in the dark. No one answers, and I wait a little anyway.')] },
+        { id: 'aberta', txt: T('Deixar a mão aberta sobre o lençol.', 'Leave my hand open on the sheet.'),
+          resultado: [T('Deixo a mão aberta sobre o lençol, e a palma ainda queima.', 'I leave my hand open on the sheet, and the palm still burns.')] },
+      ] } },
+      { cont: true, som: (st) => (st.peso >= 3 || (st.duelo && st.duelo.sofridos >= 2) ? ['silencio', 'sinoLonge'] : st.peso === 0 ? ['silencio', 'sinoDepois'] : ['silencio']), texto: [
         (st) => (st.peso >= 3 || (st.duelo && st.duelo.sofridos >= 2)
           ? T('Deito de lado, depois do outro, depois de costas. Quando o sino bate longe, meus olhos já estão fechando.', 'I lie on one side, then the other, then on my back. When the bell rings far away, my eyes are already closing.')
           : st.peso === 0
@@ -791,7 +837,7 @@ window.LIVRO = {
     justine: { perto: st.escolhas.perto || null, desconfia: !!st.f.justineDesconfia, lenco: st.escolhas.lenco || null, afeto: afeto(st), faixa: faixa(st), noiva: 'joseph' },
     ronda: st.escolhas.ronda || null, visto: !!st.f.visto, esconderijo: st.esconderijo || null, pontos: st.pontos || null,
     duelo: st.duelo || null, marca: !!(st.duelo && st.duelo.sofridos),
-    simon: st.escolhas.simon || null, brancarda: !!st.f.brancarda, arsenalTrancado: !!st.f.arsenalTrancado,
+    simon: st.escolhas.simon || null, brancarda: !!st.f.brancarda, sinalNoEscuro: !!st.f.sinalNoEscuro, simonSabeLenco: !!st.f.simonSabeLenco, arsenalTrancado: !!st.f.arsenalTrancado,
     aula: st.aula ? { venceu: st.aula.venceu || null, laura: st.aula.laura || 0, justine: st.aula.justine || 0, leu: st.aula.leu || [], olhouJustine: !!st.f.olhouJustine } : null,
     lumae: lumae(), viuMerrow: !!st.f.viuMerrow, engoliu: st.engoliu || [],
     jantar: { lei: (st.pensas || {}).lei || null, markus: st.escolhas.markus || null, brinde: (st.pensas || {}).noiva || null, derramou: !!(st.taca && st.taca.derramou), joseph: (st.pensas || {}).joseph || null, corredor: st.escolhas.corredor || null, defendeuLei: !!st.f.defendeuLei },
@@ -810,6 +856,8 @@ window.LIVRO = {
     notas.push(st.f.justineDesconfia ? L('Justine desconfia de alguma coisa.', 'Justine suspects something.') : st.escolhas.perto === 'levantar' ? L('Justine chegou perto. Nenhuma das duas recuou.', 'Justine came close. Neither of them stepped back.') : st.escolhas.perto === 'esconder' ? L('Justine saiu sem tocar em Laura.', 'Justine left without touching Laura.') : L('Justine pegou as mãos de Laura e não perguntou nada.', 'Between Laura and Justine, everything as it always was.'));
     if (tendencia(st) >= 3) notas.push(L('Laura deixou ver mais do que devia.', 'Laura let more show than she should have.'));
     else if (tendencia(st) < 0) notas.push(L('Laura escondeu quase tudo hoje. Até as mãos.', 'Laura hid almost everything today. Even her hands.')); // v26 · O3
+    if (st.escolhas.lencoSimon) notas.push(st.escolhas.lencoSimon === 'sim' ? L('Simon viu o J no lenço e não fez piada.', 'Simon saw the J on the handkerchief and made no joke.') : L('Simon viu o J no lenço e deixou para lá.', 'Simon saw the J on the handkerchief and let it go.'));
+    if (st.f.sinalNoEscuro) notas.push(L('No escuro, sozinha, Laura fez o sinal do laranjal.', 'In the dark, alone, Laura made the orangery sign.'));
     if (st.f.visto) notas.push(L('Um guarda viu duas sombras no jardim.', 'A guard saw two shadows in the garden.'));
     const a = st.aula || {};
     if (a.venceu) notas.push(a.venceu === 'laura' ? L(`Laura venceu Justine na aula, ${a.laura} a ${a.justine}.`, `Laura beat Justine in the lesson, ${a.laura} to ${a.justine}.`) : a.venceu === 'empate' ? L('Empate na aula. Justine não gostou.', 'A tie in the lesson. Justine didn’t like it.') : L('Justine venceu a aula, como costuma vencer.', 'Justine won the lesson, as she usually does.'));

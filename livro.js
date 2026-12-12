@@ -572,11 +572,12 @@ const ICO_BOCA = '<svg viewBox="0 0 32 20"><path d="M2 9c5-5 9-6 14-3 5-3 9-2 14
 const ICO_ENGOLIR = '<svg viewBox="0 0 24 28"><path d="M12 2v18M5 13l7 8 7-8"/><path d="M4 26h16"/></svg>';
 function mgEtapa(tipo, p, next) {
   const key = 'mg:' + p.id + ':' + tipo;
-  if (st.feitos[key]) { const dep = p[tipo] && p[tipo].depois; if (dep) appendParas(val(dep)); return next(); }
+  if (st.feitos[key] || (p.id === 'b01c' && st.feitos['mg:b01c'])) { const dep = p[tipo] && p[tipo].depois; if (dep) appendParas(val(dep)); return next(); }
   box.innerHTML = `<p class="eyebrow">${U('momento')}</p><button class="opt jogar" id="mgGo"><span class="k">▶</span>${U('mg')[tipo]}</button><p class="dica">${val(U('dica')[tipo])}</p>`;
   $('#mgGo').onclick = () => { box.innerHTML = ''; A.solta(); MG[tipo](p).then(() => {
     st.feitos[key] = 1; salvar();
     const dep = p[tipo] && p[tipo].depois; if (dep) appendParas(val(dep));
+    if (p.avancaDepois && p.seq && p.seq[p.seq.length - 1].mg === tipo) return irProxima();
     later(next, dep ? paras(val(dep)).length * 450 + 700 : 200);
   }); };
 }
@@ -821,6 +822,7 @@ const MG = {
       fundo: p.duelo.fundo,
       janela: ((st.aula && st.aula.leu) || []).includes('janela'),
       derrotas: st.tentativas || 0,
+      abertura: st.escolhas.abertura || null,
     }).then((res) => {
       if (res.resultado === 'perdeu') { registrar('duelo_tentativa', 'perdeu'); st.tentativas = (st.tentativas || 0) + 1; salvar(); return MG.duelo(p); } // vencer é canon: perdeu, tenta de novo
       st.duelo = res; st.duelo.tentativas = st.tentativas || 0; registrar('duelo', res.resultado); if (res.resultado === 'deixou') mudaPeso(1);
