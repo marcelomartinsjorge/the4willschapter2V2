@@ -13,6 +13,17 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
 const H264 = !!document.createElement('video').canPlayType('video/mp4; codecs="avc1.42E01E"');
 const vsrc = (u) => (H264 || !/\.mp4$/.test(u) ? u : u.replace(/\.mp4$/, '.webm'));
+// v29 · celular: tela estreita ou baixa recebe a versão leve (1280 px, WebP) das imagens grandes
+const TELA_PEQ = matchMedia('(max-width: 900px), (max-height: 500px)').matches;
+const LEVES = new Set(["alfaiate-espelho.jpg", "alfaiate-olhar.jpg", "aula-sala.jpg", "aula.jpg", "brancarda.jpg", "capa.jpg", "codex-apagar-das-luzes.webp", "codex-general-rei.webp", "codex-guerra-eterna.webp", "codex-mae-rainha.webp", "codex-redom.webp", "codex-torneio-real.webp", "corredor-noite.jpg", "dolores-maos.jpg", "esconderijo.jpg", "jantar-brinde.jpg", "jantar-joseph.jpg", "jantar-markus.jpg", "jantar-salao.jpg", "joseph-corredor.jpg", "justine-pena.jpg", "laranjal-cruzado.jpg", "laranjal-descalca.jpg", "laranjal-largo.jpg", "laranjal-lua.jpg", "laranjal-sinal.jpg", "laura-escada.jpg", "mesa-estudos.jpg", "oratorio-de-pe.jpg", "oratorio-justine.jpg", "oratorio-lenco.jpg", "oratorio-maos.jpg", "quarto-cadeira.jpg", "taca.jpg", "vidro-maos.jpg"]);
+const leve = (u) => { if (!TELA_PEQ || !u) return u; const m = /^assets\/images\/([^/]+)$/.exec(u); return m && LEVES.has(m[1]) ? 'assets/images/m/' + m[1].replace(/\.[^.]+$/, '.webp') : u; };
+const RETRATO = () => matchMedia('(max-width: 820px), (orientation: portrait)').matches;
+// v29 · relógio de jogo: o tempo em que o app fica fora da tela não conta (perguntas, taça, esconderijo, duelo medem por ele)
+(() => {
+  const real = performance.now.bind(performance); let fora = 0, desde = null;
+  try { performance.now = () => real() - fora - (desde != null ? real() - desde : 0); } catch (e) {}
+  document.addEventListener('visibilitychange', () => { if (document.hidden) desde = real(); else if (desde != null) { fora += real() - desde; desde = null; } });
+})();
 const SAVE_KEY = 'livro_' + L.id;
 let LANG = 'en'; try { LANG = localStorage.getItem('livro_lang') || 'en'; } catch (e) {}
 const EN = window.LIVRO_EN || {};
@@ -140,6 +151,7 @@ const Coracao = (() => {
     t = setTimeout(bater, 60000 / bpm);
   };
   const desenha = () => {
+    if (document.hidden || document.body.classList.contains('mg-on')) { requestAnimationFrame(desenha); return; } // v29
     nivel += (alvo - nivel) * .03;
     const pesoN = clamp(st.peso / 6, 0, 1);
     document.body.classList.toggle('nervosa', st.peso >= NERV);
@@ -190,14 +202,15 @@ function setFundo(f) {
   const layer = document.createElement('div');
   layer.className = 'bgl kb-' + (f.kb || 'in') + (f.tint ? ' tint-' + f.tint : '') + (f.retrato ? ' retrato' : '');
   layer.style.setProperty('--dim', f.dim != null ? f.dim : .5);
-  layer.style.setProperty('--foco', f.foco || '50% 40%');
-  const src = f.img;
-  const bgs = `url("${src}")` + (f.alt ? `, url("${f.alt}")` : '');
+  const foco = (RETRATO() && f.focoRetrato) || f.foco || '50% 40%';
+  layer.style.setProperty('--foco', foco);
+  const src = leve(f.img);
+  const bgs = `url("${src}")` + (f.alt ? `, url("${leve(f.alt)}")` : '');
   if (f.retrato) { const b = document.createElement('div'); b.className = 'blur'; b.style.backgroundImage = bgs; layer.appendChild(b); }
   if (f.video || f.clip) {
     const v = document.createElement('video'); v.src = vsrc(f.video || f.clip); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.autoplay = true;
-    v.style.objectPosition = f.foco || '50% 40%'; v.className = 'img';
-    if (f.img) v.poster = f.img; layer.appendChild(v); v.play().catch(() => {});
+    v.style.objectPosition = foco; v.className = 'img';
+    if (f.img) v.poster = src; layer.appendChild(v); v.play().catch(() => {});
   } else { const im = document.createElement('div'); im.className = 'img'; im.style.backgroundImage = bgs; layer.appendChild(im); }
   bgWrap.appendChild(layer);
   document.body.classList.toggle('lado-dir', f.lado === 'dir');
@@ -221,6 +234,7 @@ const Clima = (() => {
   const novo = (pf) => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: rnd(pf.vx), vy: rnd(pf.vy), r: rnd(pf.r), a: rnd(pf.a), ph: Math.random() * 6.28 });
   let last = performance.now();
   const loop = (now) => {
+    if (document.hidden || document.body.classList.contains('mg-on')) { last = now; requestAnimationFrame(loop); return; } // v29
     const dt = Math.max(0, Math.min((now - last) / 1000, .05)); last = now;
     dens = Math.max(0, dens + (alvo - dens) * Math.min(1, dt * 1.5));
     cx.clearRect(0, 0, innerWidth, innerHeight);
@@ -625,8 +639,15 @@ function verCena(src) {
 
 // ---------------------------------------------------------------- minijogos e momentos de jogo
 const overlay = $('#mg');
-function abreOverlay(cls) { overlay.className = 'show ' + cls; overlay.innerHTML = ''; document.body.classList.add('mg-on'); return overlay; }
-function fechaOverlay() { overlay.className = ''; overlay.innerHTML = ''; document.body.classList.remove('mg-on'); }
+// v29 · com jogo aberto, o livro para: vídeo de fundo, partículas e o laço do coração
+const fundoVideos = (tocar) => document.querySelectorAll('#bg video').forEach((v) => { if (tocar) v.play().catch(() => {}); else v.pause(); });
+function abreOverlay(cls) { overlay.className = 'show ' + cls; overlay.innerHTML = ''; document.body.classList.add('mg-on'); fundoVideos(false); return overlay; }
+function fechaOverlay() { overlay.className = ''; overlay.innerHTML = ''; document.body.classList.remove('mg-on'); if (!document.hidden) fundoVideos(true); }
+// v29 · app fora da tela: vídeos param e o som suspende; ao voltar, retomam
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { fundoVideos(false); if (A.ctx && A.ctx.state === 'running') A.ctx.suspend().catch(() => {}); }
+  else { if (!document.body.classList.contains('mg-on')) fundoVideos(true); if (A.ctx && A.on && A.ctx.state === 'suspended') A.ctx.resume().catch(() => {}); }
+});
 function renderMinijogo(p) {
   const tipo = p.minijogo, done = st.feitos['mg:' + p.id];
   if (tipo === 'prece') return MG.prece(p, done);
@@ -650,7 +671,7 @@ const MG = {
       const reg = st.olhar[p.id] = st.olhar[p.id] || { vistos: [] };
       const max = ol.olhares;
       const OLHO = '<svg viewBox="0 0 32 20"><path d="M1.5 10C5.5 4 10.5 1.5 16 1.5S26.5 4 30.5 10C26.5 16 21.5 18.5 16 18.5S5.5 16 1.5 10z"/><circle cx="16" cy="10" r="4.6"/></svg>';
-      o.innerHTML = `<div class="ex-rolo"><div class="ex-caixa" style="--r:${ol.proporcao};background-image:url('${ol.img}')"><div class="ol-foco"></div></div></div>
+      o.innerHTML = `<div class="ex-rolo"><div class="ex-caixa" style="--r:${ol.proporcao};background-image:url('${leve(ol.img)}')"><div class="ol-foco"></div></div></div>
         <div class="ol-cont"><div class="ol-olhos">${Array.from({ length: max }, () => `<i>${OLHO}</i>`).join('')}</div><p class="ex-instr"></p></div>
         <div class="ex-texto"><div class="ex-corpo"></div><div class="ex-acoes"></div></div>`;
       const caixa = o.querySelector('.ex-caixa'), corpo = o.querySelector('.ex-corpo'), acoes = o.querySelector('.ex-acoes'), instr = o.querySelector('.ex-instr'), rolo = o.querySelector('.ex-rolo'), foco = o.querySelector('.ol-foco');
@@ -823,6 +844,7 @@ const MG = {
       janela: ((st.aula && st.aula.leu) || []).includes('janela'),
       derrotas: st.tentativas || 0,
       abertura: st.escolhas.abertura || null,
+      toque: IS_TOUCH,
     }).then((res) => {
       if (res.resultado === 'perdeu') { registrar('duelo_tentativa', 'perdeu'); st.tentativas = (st.tentativas || 0) + 1; salvar(); return MG.duelo(p); } // vencer é canon: perdeu, tenta de novo
       st.duelo = res; st.duelo.tentativas = st.tentativas || 0; registrar('duelo', res.resultado); if (res.resultado === 'deixou') mudaPeso(1);
@@ -901,7 +923,7 @@ const MG = {
         o.querySelector('.pq-num').textContent = `${k + 1} / ${Q.lista.length}`; qEl.textContent = tr(q.q);
         const embaralha = q.ops.map((t, i) => ({ t, i })).sort(() => Math.random() - .5);
         ops.innerHTML = embaralha.map((x) => `<button class="opt" data-i="${x.i}">${esc(tr(x.t))}</button>`).join('');
-        const reduzQ = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1.4 : 1;
+        const reduzQ = (matchMedia('(prefers-reduced-motion: reduce)').matches ? 1.4 : 1) * (IS_TOUCH ? 1.25 : 1); // v29 · toque: a mão da Justine sobe 25% mais devagar
         const t0 = performance.now() + 1200, dur = q.justine * 1000 * reduzQ; let fechado = false; // Justine também lê a pergunta antes de erguer a mão
         const durs = { justine: dur, cecily: dur * (1.35 + Math.random() * .45), maud: dur * (1.35 + Math.random() * .45) };
         if (k === surpresa.k) durs[surpresa.g] = dur * (.5 + Math.random() * .15);
@@ -957,7 +979,7 @@ const MG = {
         <g class="tc-gotas"></g></svg></div>
         <div class="tc-lado tc-esq" data-d="-1"><span>◀</span></div><div class="tc-lado tc-dir" data-d="1"><span>▶</span></div>
         <div class="tc-medidor" aria-hidden="true"><i class="tc-seguro"></i><b class="tc-ponteiro"></b></div>
-        <p class="tc-ajuda">${U('tacaAjuda')}</p>
+        <p class="tc-ajuda">${U(IS_TOUCH ? 'tacaAjudaToque' : 'tacaAjuda')}</p>
         <div class="tc-barra"><i></i></div>
         <div class="tc-intro"><h2>${U('mg').taca}</h2><p>${U('tacaRegra')}</p><button class="cta tc-go">${U('tacaGo')}</button></div>`;
       const g = o.querySelector('.tc-g'), vinho = o.querySelector('.tc-vinho'), barra = o.querySelector('.tc-barra i'), gotas = o.querySelector('.tc-gotas'), pont = o.querySelector('.tc-ponteiro');

@@ -373,3 +373,33 @@ Regra nova do Marcelo (Prompt v3, D9): **nenhuma opção aparece só para quem e
 **O `quieto` (o "…" que surge para quem espera) continua no motor, sem uso.** Não usar mais.
 
 Testes: 40 páginas em PT/desktop e EN/celular sem erro; 19 verificações nas rotas novas (os dois polos do eixo, o duelo com cada abertura, a brancarda levada e deixada, a tela final); o avanço automático depois das perguntas.
+
+## v29 · clareza e celular (Prompts Mestres de Clareza v2 e Mobile v1)
+
+Diagnóstico completo: `claude/CAP2_CLAREZA_E_MOBILE_v1_PROPOSTAS.md` no Projeto.
+
+**Clareza (texto, PT e EN; nenhuma fala dublada mudou):**
+- a02: "enquanto Gideon, o alfaiate, faz seu trabalho".
+- a03 (as duas variantes): "Depois do cavalo, não tem para onde ir: toda Redom sabe quem eu sou."
+- b01b, item da janela: "meu irmão Simon … para Anthony, o Mestre das Armas".
+- d01: "Sir Joseph, que também vai disputar o Torneio"; "Simon, meu irmão, ficou na outra ponta".
+- c02: "a balança da Juíza, pelo rosto de pedra dela".
+- c06: "Toda vez que ele pede essa rodada, eu digo sim."
+- c08 (quem vence o duelo levando dois golpes): **cinco dias**, não três. O Cap. IV repete o número ("três dias depois do laranjal") e precisa da mesma troca (MD à parte).
+- A frase na ponta da língua fica como está (o Marcelo decidiu).
+
+**Tela final:** só as decisões de maior impacto. Cinco linhas com porcentagem (promessa, lenço, brinde, Justine na janela, a pergunta de Simon) e até quatro notas (eixo, Justine desconfia, o guarda que viu, o que ela engoliu). Saíram da tela as linhas da aula, da ronda e do duelo, e as notas repetidas ou de fato da história. O `estadoFinal` para o Cap. IV não mudou.
+
+**Celular:**
+- Vídeo de fundo com altura de 62vh no retrato (`.bgl video.img`; o vídeo também tem a classe `img`, e a regra das imagens vencia). Acabou a faixa preta nas nove telas com vídeo.
+- `focoRetrato` no fundo (motor): c04 `40% 45%` (os dois no duelo), c07 `62% 50%` (a brancarda; o foco de PC mostrava a borda preta do arquivo).
+- Imagens leves: 35 versões de 1280 px em WebP em `assets/images/m/` (7,8 MB → 2,3 MB), servidas a telas estreitas ou baixas (`leve()` no motor; o PC recebe as originais).
+- Relógio de jogo: `performance.now()` não conta o tempo com o app fora da tela (perguntas, taça, esconderijo, duelo). O prazo de defesa do duelo confere esse relógio antes de dar o golpe como perdido.
+- Com jogo aberto, o vídeo de fundo pausa, e as partículas e o laço do coração param. Com o app fora da tela, vídeos pausam e o som suspende.
+- Toque: a mão da Justine sobe 25% mais devagar nas perguntas; a janela de defesa do duelo é 30% maior.
+- Teclas escondidas por `(pointer: coarse)` no duelo. Textos de toque novos: taça "Segure um dos lados da tela." / "Hold one side of the screen."; esconderijo "Toque no coração e segure." / "Touch the heart and hold."
+- Áreas de toque de 48 px (ícones, Voltar e Próxima, fechar do estudo, botões do duelo; as palavras do codex ganham só altura).
+- Painel de texto até 55% da altura no retrato.
+- Celular deitado (altura até 480 px): o estudo encolhe os cartões e cabe inteiro; nas perguntas, o placar vai para o canto e a pergunta fica toda à vista.
+
+Testes (emulador): 40 páginas em PT e EN no PC sem erro; 40 telas em 360 × 740, 390 × 844 e 844 × 390 sem erro e sem faixa sob o vídeo; os minijogos em retrato e paisagem; o relógio de jogo parado com o app fora da tela; a tela final nas duas línguas; o PC sem mudança visual. Desempenho, som e calor só no aparelho.

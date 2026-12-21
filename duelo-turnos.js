@@ -184,7 +184,9 @@ function start(root, opts) {
     // espera uma entrada até o limite; devolve { tipo, dt } (dt = ms em relação ao alvo; negativo = cedo)
     const aguarda = (alvo, limite, aceita) => new Promise((res) => {
       let fim = false;
-      const t = setTimeout(() => { if (fim) return; fim = true; entrada = null; res({ tipo: null, dt: Infinity }); }, Math.max(0, alvo + limite - performance.now()));
+      // v29 · o prazo confere o relógio de jogo: se o app saiu da tela, o tempo de fora não conta
+      let t; const prazo = () => { if (fim) return; const falta = alvo + limite - performance.now(); if (falta > 4) { t = setTimeout(prazo, falta); return; } fim = true; entrada = null; res({ tipo: null, dt: Infinity }); };
+      t = setTimeout(prazo, Math.max(0, alvo + limite - performance.now()));
       entrada = (tipo) => { if (fim || !aceita.includes(tipo)) return; fim = true; clearTimeout(t); entrada = null; res({ tipo, dt: performance.now() - alvo }); };
     });
 
@@ -262,6 +264,7 @@ function start(root, opts) {
       // o aviso do corpo: na primeira vez de cada um, a palavra acompanha a pose (e dá um respiro). Quem leu a janela no estudo vê a palavra a luta inteira.
       if (!sinaisVistos.has(tipo) || opts.janela) { mostra(T.sinal[tipo], 'dica'); if (!sinaisVistos.has(tipo)) dur += 200; sinaisVistos.add(tipo); }
       if (primeiroGolpe) { primeiroGolpe = false; if (opts.abertura === 'ir') dur *= 1.18; } // v28 · quem foi primeiro pega o Simon ainda se firmando
+      if (opts.toque) dur *= 1.3; // v29 · no toque, o olho vai do anel ao botão: janela 30% maior
       if (derrotas >= 2 && i0) dur *= 1.1; // a partir da terceira tentativa, o primeiro golpe do turno vem um pouco mais devagar
       botoesAcao([['desviar', T.desviar, '↓'], ['aparar', T.aparar, '↑']]);
       const alvo = anelEm(figL, .55, .4, dur, 'def ' + tipo);

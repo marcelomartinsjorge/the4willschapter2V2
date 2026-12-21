@@ -9,7 +9,7 @@
       titulo: 'Prender o coração', sub: 'Atrás da estátua da Juíza',
       r1: ['Toque quando o anel encontrar o coração', 'cada batida no tempo acalma'],
       r4: ['Quando a luz da tocha chegar', 'segure até ela passar'],
-      regra: 'Tenho que ficar calma. Meu coração não pode disparar.', comecar: 'Encostar na pedra', teclas: 'Barra de espaço ou toque no coração. Para segurar, mantenha pressionado.',
+      regra: 'Tenho que ficar calma. Meu coração não pode disparar.', comecar: 'Encostar na pedra', teclas: 'Barra de espaço ou toque no coração. Para segurar, mantenha pressionado.', teclasToque: 'Toque no coração e segure.',
       dica: 'Toque quando o anel encontrar o coração.', luz: 'A luz chega. Segure!', solta: 'Pode soltar.',
       soltouCedo: 'Solto o ar alto demais.', soltaJa: 'Solte. Ainda não.', naoSegurou: 'A luz passa por nós e eu esqueço de respirar.',
       firme: 'firme', quase: 'quase', fora: 'fora de hora', perdeu: 'perdida',
@@ -19,7 +19,7 @@
       titulo: 'Hold your heart', sub: 'Behind the statue of the Judge',
       r1: ['Tap when the ring meets the heart', 'every beat on time calms it'],
       r4: ['When the torchlight comes', 'hold until it passes'],
-      regra: 'I have to stay calm. My heart can’t start racing.', comecar: 'Press against the stone', teclas: 'Space bar or tap the heart. To hold, keep it pressed.',
+      regra: 'I have to stay calm. My heart can’t start racing.', comecar: 'Press against the stone', teclas: 'Space bar or tap the heart. To hold, keep it pressed.', teclasToque: 'Touch the heart and hold.',
       dica: 'Tap when the ring meets the heart.', luz: 'The light is here. Hold!', solta: 'You can let go.',
       soltouCedo: 'I let my breath out too loud.', soltaJa: 'Let go. Not yet.', naoSegurou: 'The light passes over us and I forget to breathe.',
       firme: 'steady', quase: 'almost', fora: 'off beat', perdeu: 'missed',
@@ -51,7 +51,7 @@
           <ul>${[T.r1, T.r4].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
           <p class="ez-regra">${T.regra}</p>
           <button class="cta ez-go">${T.comecar}</button>
-          <p class="ez-teclas">${T.teclas}</p>
+          <p class="ez-teclas">${matchMedia('(pointer: coarse)').matches ? T.teclasToque : T.teclas}</p>
         </div>`;
       const $ = (q) => o.querySelector(q);
       const vid = $('.ez-vid'), btn = $('.ez-coracao'), anel = $('.ez-anel'), fol = $('.ez-fol'), msg = $('.ez-msg'), bpmEl = $('.ez-bpm b'), fogo = $('.ez-fogo');
