@@ -18,11 +18,20 @@ const TELA_PEQ = matchMedia('(max-width: 900px), (max-height: 500px)').matches;
 const LEVES = new Set(["alfaiate-espelho.jpg", "alfaiate-olhar.jpg", "aula-sala.jpg", "aula.jpg", "brancarda.jpg", "capa.jpg", "codex-apagar-das-luzes.webp", "codex-general-rei.webp", "codex-guerra-eterna.webp", "codex-mae-rainha.webp", "codex-redom.webp", "codex-torneio-real.webp", "corredor-noite.jpg", "dolores-maos.jpg", "esconderijo.jpg", "jantar-brinde.jpg", "jantar-joseph.jpg", "jantar-markus.jpg", "jantar-salao.jpg", "joseph-corredor.jpg", "justine-pena.jpg", "laranjal-cruzado.jpg", "laranjal-descalca.jpg", "laranjal-largo.jpg", "laranjal-lua.jpg", "laranjal-sinal.jpg", "laura-escada.jpg", "mesa-estudos.jpg", "oratorio-de-pe.jpg", "oratorio-justine.jpg", "oratorio-lenco.jpg", "oratorio-maos.jpg", "quarto-cadeira.jpg", "taca.jpg", "vidro-maos.jpg"]);
 const leve = (u) => { if (!TELA_PEQ || !u) return u; const m = /^assets\/images\/([^/]+)$/.exec(u); return m && LEVES.has(m[1]) ? 'assets/images/m/' + m[1].replace(/\.[^.]+$/, '.webp') : u; };
 const RETRATO = () => matchMedia('(max-width: 820px), (orientation: portrait)').matches;
-// v29 · relógio de jogo: o tempo em que o app fica fora da tela não conta (perguntas, taça, esconderijo, duelo medem por ele)
+// v30 · app fora da tela: relógio, quadros e temporizadores congelam juntos e continuam de onde pararam
 (() => {
-  const real = performance.now.bind(performance); let fora = 0, desde = null;
-  try { performance.now = () => real() - fora - (desde != null ? real() - desde : 0); } catch (e) {}
-  document.addEventListener('visibilitychange', () => { if (document.hidden) desde = real(); else if (desde != null) { fora += real() - desde; desde = null; } });
+  const real = performance.now.bind(performance), raf = window.requestAnimationFrame.bind(window), setT = window.setTimeout.bind(window), clrT = window.clearTimeout.bind(window);
+  let fora = 0, desde = document.hidden ? real() : null, seq = 1e6; const vivos = new Map();
+  const agora = () => (desde != null ? desde : real()) - fora;
+  try { performance.now = agora; } catch (e) { return; }
+  window.requestAnimationFrame = (cb) => raf(() => cb(agora()));   // o quadro usa o mesmo relógio que o jogo
+  const arma = (id, o) => { o.ini = real(); o.nat = setT(() => { vivos.delete(id); o.fn(...o.args); }, o.resta); };
+  window.setTimeout = (fn, ms, ...args) => { if (typeof fn !== 'function') return setT(fn, ms); const id = ++seq, o = { fn, args, resta: Math.max(0, +ms || 0), nat: null, ini: 0 }; vivos.set(id, o); if (desde == null) arma(id, o); return id; };
+  window.clearTimeout = (id) => { const o = vivos.get(id); if (o) { clrT(o.nat); vivos.delete(id); } else clrT(id); };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { if (desde == null) { desde = real(); vivos.forEach((o) => { clrT(o.nat); o.resta = Math.max(0, o.resta - (desde - o.ini)); }); } }
+    else if (desde != null) { fora += real() - desde; desde = null; vivos.forEach((o, id) => arma(id, o)); }
+  });
 })();
 const SAVE_KEY = 'livro_' + L.id;
 let LANG = 'en'; try { LANG = localStorage.getItem('livro_lang') || 'en'; } catch (e) {}
@@ -142,12 +151,14 @@ const A = {
 const Coracao = (() => {
   let alvo = 0, nivel = 0, t = null, extra = 0;
   const root = document.documentElement;
+  // v30 · o esconderijo bate o próprio coração: o do livro cala
+  const jogoComCoracao = () => { const m = document.getElementById('mg'); return !!m && m.classList.contains('show') && m.classList.contains('esconderijo'); };
   const bater = () => {
     const pesoN = clamp(st.peso / 6, 0, 1);
     const n = clamp(nivel + extra, 0, 4);
     const bpm = 58 + n * 20 + pesoN * 10;
     document.body.classList.remove('bate'); void document.body.offsetWidth; document.body.classList.add('bate');
-    if (A.ctx && A.on && (n >= 1 || pesoN > .5)) A.batida(clamp(n / 4 + pesoN * .3, 0, 1));
+    if (A.ctx && A.on && !jogoComCoracao() && (n >= 1 || pesoN > .5)) A.batida(clamp(n / 4 + pesoN * .3, 0, 1));
     t = setTimeout(bater, 60000 / bpm);
   };
   const desenha = () => {
@@ -644,9 +655,10 @@ const fundoVideos = (tocar) => document.querySelectorAll('#bg video').forEach((v
 function abreOverlay(cls) { overlay.className = 'show ' + cls; overlay.innerHTML = ''; document.body.classList.add('mg-on'); fundoVideos(false); return overlay; }
 function fechaOverlay() { overlay.className = ''; overlay.innerHTML = ''; document.body.classList.remove('mg-on'); if (!document.hidden) fundoVideos(true); }
 // v29 · app fora da tela: vídeos param e o som suspende; ao voltar, retomam
+let videosJogo = [];
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { fundoVideos(false); if (A.ctx && A.ctx.state === 'running') A.ctx.suspend().catch(() => {}); }
-  else { if (!document.body.classList.contains('mg-on')) fundoVideos(true); if (A.ctx && A.on && A.ctx.state === 'suspended') A.ctx.resume().catch(() => {}); }
+  if (document.hidden) { fundoVideos(false); videosJogo = [...overlay.querySelectorAll('video')].filter((v) => !v.paused && !v.ended); videosJogo.forEach((v) => v.pause()); if (A.ctx && A.ctx.state === 'running') A.ctx.suspend().catch(() => {}); }
+  else { if (!document.body.classList.contains('mg-on')) fundoVideos(true); videosJogo.forEach((v) => { if (v.isConnected) v.play().catch(() => {}); }); videosJogo = []; if (A.ctx && A.on && A.ctx.state === 'suspended') A.ctx.resume().catch(() => {}); }
 });
 function renderMinijogo(p) {
   const tipo = p.minijogo, done = st.feitos['mg:' + p.id];

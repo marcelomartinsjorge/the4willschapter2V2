@@ -40,7 +40,9 @@ const TX = {
     congela: 'A costela dele, aberta.', tocar: 'Tocar a costela', baixar: 'Baixar a espada',
     guarda: 'Guarda', toques: 'Toques', coracao: 'Coração', marcas: 'Marcas',
     venceu: 'Você venceu Simon.', marcasFim: 'Você venceu Simon, mas ele te acertou.', deixou: 'Você deixou Simon ganhar.', perdeu: 'Simon venceu.',
-    perdeuSub: 'Não pode ser assim. Falta um mês.', seguir: 'Continuar', denovo: 'Tentar de novo',
+    perdeuSub: 'Não pode ser assim. Falta um mês.',
+    motivo: { cedo: 'Eu me mexi antes dele. Preciso esperar o golpe vir.', tarde: 'Eu vi o golpe e demorei.', parada: 'Fiquei parada. Desviar é mais fácil que aparar.', pernas: 'Ele veio nas pernas, e eu tentei aparar. Ali, só desviando.' }, // v30
+    seguir: 'Continuar', denovo: 'Tentar de novo',
     nervo: 'O coração já chega acelerado. As janelas começam mais estreitas.',
   },
   en: {
@@ -69,7 +71,9 @@ const TX = {
     congela: 'His ribs, wide open.', tocar: 'Touch his ribs', baixar: 'Lower the sword',
     guarda: 'Guard', toques: 'Touches', coracao: 'Heart', marcas: 'Marks',
     venceu: 'You beat Simon.', marcasFim: 'You beat Simon, but he landed a hit.', deixou: 'You let Simon win.', perdeu: 'Simon won.',
-    perdeuSub: 'It can’t go like this. A month left.', seguir: 'Continue', denovo: 'Try again',
+    perdeuSub: 'It can’t go like this. A month left.',
+    motivo: { cedo: 'I moved before he did. I have to wait for the strike to come.', tarde: 'I saw the strike and took too long.', parada: 'I stood still. Dodging is easier than parrying.', pernas: 'He went for my legs, and I tried to parry. Down there, I can only dodge.' }, // v30
+    seguir: 'Continue', denovo: 'Try again',
     nervo: 'Her heart is already racing. The windows start narrower.',
   },
 };
@@ -167,7 +171,8 @@ function start(root, opts) {
     // ---- janelas de tempo (o coração as estreita)
     const janela = () => {
       const x = clamp((bpm - 76) / 70, 0, 1);
-      return { aparar: 125 - 60 * x, desviar: 240 - 95 * x, perfeito: 85 - 30 * x, bom: 185 - 55 * x };
+      const f = (opts.toque ? 1.35 : 1) * [1, 1.15, 1.35, 1.55][Math.min(3, opts.derrotas || 0)]; // v30 · toque e derrotas alargam a janela de verdade
+      return { aparar: (125 - 60 * x) * f, desviar: (240 - 95 * x) * f, perfeito: (85 - 30 * x) * f, bom: (185 - 55 * x) * f };
     };
 
     // ---- o anel: fecha sobre um ponto; a resposta é medida contra o instante em que ele fecha
@@ -183,11 +188,11 @@ function start(root, opts) {
 
     // espera uma entrada até o limite; devolve { tipo, dt } (dt = ms em relação ao alvo; negativo = cedo)
     const aguarda = (alvo, limite, aceita) => new Promise((res) => {
-      let fim = false;
+      let fim = false; const abre = performance.now() + 150; // v30 · o toque que escolheu o golpe não vale como golpe
       // v29 · o prazo confere o relógio de jogo: se o app saiu da tela, o tempo de fora não conta
       let t; const prazo = () => { if (fim) return; const falta = alvo + limite - performance.now(); if (falta > 4) { t = setTimeout(prazo, falta); return; } fim = true; entrada = null; res({ tipo: null, dt: Infinity }); };
       t = setTimeout(prazo, Math.max(0, alvo + limite - performance.now()));
-      entrada = (tipo) => { if (fim || !aceita.includes(tipo)) return; fim = true; clearTimeout(t); entrada = null; res({ tipo, dt: performance.now() - alvo }); };
+      entrada = (tipo) => { if (fim || performance.now() < abre || !aceita.includes(tipo)) return; fim = true; clearTimeout(t); entrada = null; res({ tipo, dt: performance.now() - alvo }); };
     });
 
     // ---- botões de ação
@@ -216,7 +221,7 @@ function start(root, opts) {
       for (let b = 0; b < beats.length; b++) {
         const [dur, dano] = beats[b];
         pose('laura', b === 0 && beats.length > 1 ? 'aparar' : 'guarda', 6);
-        botoesAcao([['golpe', T.agora, 'Espaço']]);
+        botoesAcao([['golpe', T.agora, opts.lang === 'pt' ? 'Espaço' : 'Space']]);
         const alvo = anelEm(figS, .55, .38, dur, 'atq');
         const j = janela(); const r = await aguarda(alvo, j.bom, ['golpe']); someAnel(); limpaCmd();
         const d = Math.abs(r.dt);
@@ -246,7 +251,7 @@ function start(root, opts) {
     const abertura = async () => {
       pose('simon', 'desequilibrado', 10); msg(T.quebrou); som.passo(); await espera(500);
       if (S.toques >= 2) return 'final';
-      botoesAcao([['golpe', T.toque, 'Espaço']]);
+      botoesAcao([['golpe', T.toque, opts.lang === 'pt' ? 'Espaço' : 'Space']]);
       const alvo = anelEm(figS, .56, .32, 640, 'atq costela'); const j = janela();
       const r = await aguarda(alvo, j.bom + 40, ['golpe']); someAnel(); limpaCmd();
       if (r.tipo && Math.abs(r.dt) <= j.bom + 40) {
@@ -273,7 +278,7 @@ function start(root, opts) {
       pose('simon', at.golpe, -70);
       const d = Math.abs(r.dt);
       const cedo = r.tipo && r.dt < -(r.tipo === 'aparar' ? j.aparar : j.desviar);
-      if (r.tipo === 'aparar' && tipo === 'baixo' && !cedo) { pose('laura', 'atingida', -14); som.dor(); mostra(T.pernas, 'ruim'); return 'hit'; }
+      if (r.tipo === 'aparar' && tipo === 'baixo' && !cedo) { pose('laura', 'atingida', -14); som.dor(); mostra(T.pernas, 'ruim'); S.motivo = 'pernas'; return 'hit'; }
       if (r.tipo === 'aparar' && !cedo && d <= j.aparar) {
         pose('laura', 'aparar', 4); som.aco(); clarao('azul');
         const c = tipo === 'alto' ? 36 : 18; guarda -= c; S.aparos++; S.leituras++; bpm = Math.max(68, bpm - 4);
@@ -282,7 +287,7 @@ function start(root, opts) {
       if (r.tipo === 'desviar' && !cedo && d <= j.desviar) {
         pose('laura', tipo === 'estocada' ? 'inclinar' : 'recuar', -30); som.passo(); S.leituras++; mostra(T.desviou); return 'ok';
       }
-      pose('laura', 'atingida', -16); som.dor(); clarao('vermelho'); treme(figL); mostra(cedo ? T.cedo : (r.tipo ? T.tarde : T.acertou), 'ruim'); return 'hit';
+      pose('laura', 'atingida', -16); som.dor(); clarao('vermelho'); treme(figL); mostra(cedo ? T.cedo : (r.tipo ? T.tarde : T.acertou), 'ruim'); S.motivo = cedo ? 'cedo' : r.tipo ? 'tarde' : 'parada'; S.semResposta = r.tipo ? 0 : performance.now(); return 'hit';
     };
     const turnoSimon = async () => {
       const n = fase === 3 ? 3 : fase === 2 && Math.random() < .55 ? 2 : 1;
@@ -316,8 +321,8 @@ function start(root, opts) {
       setTimeout(() => {
         const t = document.createElement('div'); t.className = 'dl-tela on fim';
         const tit = { limpo: T.venceu, marcas: T.marcasFim, deixou: T.deixou, perdeu: T.perdeu }[resultado];
-        t.innerHTML = `<h2>${tit}</h2>` + (resultado === 'perdeu' ? `<p class="dl-sub">${T.perdeuSub}</p><button class="cta dl-seguir">${T.denovo}</button>` : `<button class="cta dl-seguir">${T.seguir}</button>`);
-        root.appendChild(t);
+        t.innerHTML = `<h2>${tit}</h2>` + (resultado === 'perdeu' ? `<p class="dl-sub">${T.perdeuSub}</p>${T.motivo[S.motivo] ? `<p class="dl-sub dl-motivo">${T.motivo[S.motivo]}</p>` : ''}<button class="cta dl-seguir">${T.denovo}</button>` : `<button class="cta dl-seguir">${T.seguir}</button>`);
+        root.appendChild(t); t.querySelector('.dl-seguir').focus({ preventScroll: true }); // v30 · Enter recomeça
         t.querySelector('.dl-seguir').onclick = () => {
           removeEventListener('keydown', kd, true); removeEventListener('resize', parado);
           resolve({ resultado, toques: S.toques, sofridos: S.sofridos, leituras: S.leituras, maxCombo: S.maxCombo, aparos: S.aparos, maos: S.maos, fintasLidas: S.fintasLidas, perfeitos: S.perfeitos, modo: 'turnos' });
@@ -354,8 +359,12 @@ function start(root, opts) {
     };
 
     // ---- teclado
+    // v30 · quem responde logo depois da hora demorou, não ficou parada
+    const atrasou = () => { if (S.motivo === 'parada' && S.semResposta && performance.now() - S.semResposta < 650) S.motivo = 'tarde'; };
+    root.addEventListener('pointerdown', atrasou, true);
     const kd = (e) => {
       if (e.repeat) return;
+      if (['ArrowUp', 'ArrowDown', 'w', 'W', 's', 'S'].includes(e.key)) atrasou();
       const k = e.key;
       if (entradaMenu && /^[1-4]$/.test(k)) { e.preventDefault(); entradaMenu(+k - 1); return; }
       if (!entrada) return;

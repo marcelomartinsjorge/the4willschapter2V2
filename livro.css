@@ -274,7 +274,11 @@ body.lado-dir #toasts { right: auto; left: 18px; align-items: flex-start; }
   .pes button { width: 44vw; max-width: 170px; }
 }
 @media (max-height: 480px) and (orientation: landscape) {
-  #page { left: auto; right: 0; top: 56px; bottom: 0; width: 56vw; max-height: none; border-radius: 0; }
+  #page { left: 0; right: auto; top: 48px; bottom: 0; width: 52vw; max-height: none; border-radius: 0; }
+  body.lado-dir #page { left: auto; right: 0; top: 48px; bottom: 0; width: 52vw; max-height: none; border-radius: 0; }
+  .bgl .img, .bgl video, .bgl video.img { top: 0; bottom: 0; height: 100%; }
+  .bgl::after { background: linear-gradient(90deg, rgba(14,10,9,.85) 0%, rgba(14,10,9,.55) 50%, rgba(14,10,9,.05) 78%); }
+  body.lado-dir .bgl::after { background: linear-gradient(-90deg, rgba(14,10,9,.85) 0%, rgba(14,10,9,.55) 50%, rgba(14,10,9,.05) 78%); }
 }
 @media (prefers-reduced-motion: reduce) { .bgl .img { animation: none !important; } #veias { animation: none; } }
 [hidden] { display: none !important; }

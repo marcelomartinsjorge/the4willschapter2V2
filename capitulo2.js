@@ -302,7 +302,7 @@ window.LIVRO = {
     { id: 'b01d', zona: 'castelo', fundo: { video: 'assets/video/aula-sala.mp4', img: 'assets/images/aula-sala.jpg', alt: 'assets/images/aula.jpg', kb: 'in', dim: .55, foco: '50% 40%', lado: 'dir' }, pulso: 1,
       texto: [
         T('A Mestra fecha o livro com as duas mãos.', 'The Mistress closes the book with both hands.'),
-        T('— E não esqueçam a rainha Aldis, que passou três dias em vigília no oratório velho antes do Torneio do marido.', '— And don’t forget Queen Aldis, who kept a three-day vigil in the old oratory before her husband’s Tournament.'),
+        T('— E não esqueçam a rainha Aldis, que fez vigília na capela velha antes do Torneio do marido.', '— And don’t forget Queen Aldis, who kept vigil in the old oratory before her husband’s Tournament.'),
         T('— Depois da morte do marido, Mestra — diz Justine, sem levantar a mão. — A vigília foi pelo marido morto.', '— After her husband’s death, Mistress — Justine says, without raising her hand. — The vigil was for her dead husband.'),
         T('A Mestra demora um pouco para responder.', 'The Mistress takes a moment to answer.'),
         T('— Pelo morto, sim. Obrigada, Justine.', '— For the dead one, yes. Thank you, Justine.'),
@@ -769,7 +769,7 @@ window.LIVRO = {
           ] }, // NOVO
       ] } }] },
 
-    { id: 'c07', zona: 'laranjal', fundo: { video: 'assets/video/brancarda.mp4', img: 'assets/images/brancarda.jpg', kb: 'none', foco: '75% 60%', focoRetrato: '62% 50%', dim: .45 }, pulso: (st) => (st.f.visto ? 2 : .4),
+    { id: 'c07', zona: 'laranjal', fundo: { video: 'assets/video/brancarda.mp4', img: 'assets/images/brancarda.jpg', kb: 'none', foco: '75% 60%', focoRetrato: '78% 50%', dim: .45 }, pulso: (st) => (st.f.visto ? 2 : .4),
       texto: [
         T('Simon vai na frente, para não chegarmos juntos. Fico para trás guardando as espadas no esconderijo, atrás das prateleiras vazias dos vasos.', 'Simon goes ahead, so we don’t arrive together. I stay behind to hide the swords, behind the empty shelves where the pots go.'), // NOVO
         se((st) => st.f.visto, T('Na porta do laranjal, na poeira, há marcas de bota maiores que as de Simon. Não estavam lá quando chegamos.', 'At the orangery door, in the dust, there are boot prints bigger than Simon’s. They weren’t there when we arrived.')), // NOVO (gancho)

@@ -403,3 +403,25 @@ Diagnóstico completo: `claude/CAP2_CLAREZA_E_MOBILE_v1_PROPOSTAS.md` no Projeto
 - Celular deitado (altura até 480 px): o estudo encolhe os cartões e cabe inteiro; nas perguntas, o placar vai para o canto e a pergunta fica toda à vista.
 
 Testes (emulador): 40 páginas em PT e EN no PC sem erro; 40 telas em 360 × 740, 390 × 844 e 844 × 390 sem erro e sem faixa sob o vídeo; os minijogos em retrato e paisagem; o relógio de jogo parado com o app fora da tela; a tela final nas duas línguas; o PC sem mudança visual. Desempenho, som e calor só no aparelho.
+
+## v30 · ajustes vindos do Cap. IV (v13), Parte 1
+
+Origem: `claude/CAP2_AJUSTES_VINDOS_DO_CAP4_v13.md` no Projeto. Diff aplicado inteiro sobre a v29 publicada (3ae8e56).
+
+- **Pausa (`livro.js`):** com o app fora da tela, relógio, quadros e `setTimeout` congelam juntos e continuam de onde estavam; o vídeo de dentro do minijogo também pausa. O bloco tem de ficar no topo do arquivo, antes de qualquer `setTimeout`.
+- **Esconderijo:** o coração do livro cala; só o do jogo soa.
+- **Celular deitado (`livro.css`, `tema.css`):** painel do mesmo lado do computador, imagem na altura toda; no duelo, os quatro golpes numa fileira. Não mexer no fundo das telas com `retrato: true`.
+- **Celular em pé:** o menu do duelo mostra o que cada golpe faz.
+- **Duelo (`duelo-turnos.js`):** entradas nos primeiros 150 ms não contam; margem de acerto +35% no toque; +15%, +35% e +55% a cada derrota; Enter recomeça; "Space" em inglês.
+- Telas de instrução altas rolam em vez de perder o topo.
+
+Testes (emulador): 40 páginas em PT e EN sem erro; temporizador de 600 ms com 1,5 s fora da tela disparou em 2,1 s, com o som suspenso e retomado; esconderijo com 0 batidas do livro em 5 s; toque duplo, derrota + Enter e "Space" em inglês; capturas do duelo em pé, deitado e no PC, e de oito telas deitadas. Falta o aparelho de verdade e a dificuldade com gente jogando.
+
+
+
+**v30, segunda rodada (aprovada em 21/12/2026):**
+- b01d: a Mestra diz "fez vigília na capela velha", sem o número (o Marcelo não quer mais um "três dias"). O número da vigília continua só no Cap. IV, onde é dublado; os dois textos combinam.
+- Derrota no duelo: embaixo de "Não pode ser assim. Falta um mês." entra uma linha com o motivo do último golpe (`S.motivo`: cedo, tarde, parada, pernas). Quem responde até 650 ms depois da hora conta como "tarde", não como "parada".
+- `brancarda.mp4` e `.webm` recortados sem a barra preta (crop 1062x598 em 107,70, de volta a 1280x720). Foco de retrato da c07: `78% 50%`.
+- `laranjal-duelo.mp4` e `laranjal-largo.jpg` conferidos quadro a quadro: não é borda, é a parede na sombra. Ficam como estão.
+- Nada pendente das Partes 1, 2 e 3.
