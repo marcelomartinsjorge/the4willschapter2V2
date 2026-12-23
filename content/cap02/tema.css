@@ -621,3 +621,9 @@ body.respira #coracao { opacity: .35; transition: opacity 2.6s ease; }
 
 /* v30 · derrota: o que deu errado, na voz da Laura */
 .dl-tela .dl-motivo { font-style: normal; color: #eadcc3; margin-top: -10px; max-width: 520px; }
+
+/* v31 · olhar no toque: um toque só, com os nomes sempre à vista */
+#mg.olhar.toque .ex-rolo { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+#mg.olhar.toque .ex-pt span { opacity: .92; }
+#mg.olhar.toque .ex-pt.visto span { opacity: .45; }
+#mg.olhar.toque .ex-caixa.fechado .ex-pt span { opacity: 0; }

@@ -598,7 +598,7 @@ const ICO_ENGOLIR = '<svg viewBox="0 0 24 28"><path d="M12 2v18M5 13l7 8 7-8"/><
 function mgEtapa(tipo, p, next) {
   const key = 'mg:' + p.id + ':' + tipo;
   if (st.feitos[key] || (p.id === 'b01c' && st.feitos['mg:b01c'])) { const dep = p[tipo] && p[tipo].depois; if (dep) appendParas(val(dep)); return next(); }
-  box.innerHTML = `<p class="eyebrow">${U('momento')}</p><button class="opt jogar" id="mgGo"><span class="k">▶</span>${U('mg')[tipo]}</button><p class="dica">${val(U('dica')[tipo])}</p>`;
+  box.innerHTML = `<p class="eyebrow">${U('momento')}</p><button class="opt jogar" id="mgGo"><span class="k">▶</span>${U('mg')[tipo]}</button><p class="dica">${val((IS_TOUCH && U('dica')[tipo + 'T']) || U('dica')[tipo])}</p>`;
   $('#mgGo').onclick = () => { box.innerHTML = ''; A.solta(); MG[tipo](p).then(() => {
     st.feitos[key] = 1; salvar();
     const dep = p[tipo] && p[tipo].depois; if (dep) appendParas(val(dep));
@@ -664,7 +664,7 @@ function renderMinijogo(p) {
   const tipo = p.minijogo, done = st.feitos['mg:' + p.id];
   if (tipo === 'prece') return MG.prece(p, done);
   if (done) { appendParas(typeof p.depois === 'function' ? p.depois(st) : p.depois); return true; }
-  const dica = typeof U('dica')[tipo] === 'function' ? U('dica')[tipo](st) : U('dica')[tipo];
+  const dica = IS_TOUCH && U('dica')[tipo + 'T'] ? U('dica')[tipo + 'T'] : typeof U('dica')[tipo] === 'function' ? U('dica')[tipo](st) : U('dica')[tipo];
   box.innerHTML = `<p class="eyebrow">${U('momento')}</p><button class="opt jogar" id="mgGo"><span class="k">▶</span>${U('mg')[tipo]}</button><p class="dica">${dica}</p>`;
   $('#mgGo').onclick = () => { box.innerHTML = ''; MG[tipo](p).then(() => {
     st.feitos['mg:' + p.id] = 1; salvar();
@@ -679,7 +679,7 @@ const MG = {
   // ---------- o olhar: Laura não pode se mexer enquanto o alfaiate mede; só os olhos andam
   olhar(p) {
     return new Promise((resolve) => {
-      const ol = p.olhar, o = abreOverlay('explorar olhar');
+      const ol = p.olhar, o = abreOverlay('explorar olhar' + (IS_TOUCH ? ' toque' : '')); // v31 · no toque os nomes ficam à vista e um toque basta
       const reg = st.olhar[p.id] = st.olhar[p.id] || { vistos: [] };
       const max = ol.olhares;
       const OLHO = '<svg viewBox="0 0 32 20"><path d="M1.5 10C5.5 4 10.5 1.5 16 1.5S26.5 4 30.5 10C26.5 16 21.5 18.5 16 18.5S5.5 16 1.5 10z"/><circle cx="16" cy="10" r="4.6"/></svg>';
@@ -723,6 +723,7 @@ const MG = {
       const fim = () => {
         if (acabou) return; acabou = true;
         caixa.classList.add('fechado');
+        const dz = o.querySelector('.ex-deslize'); if (dz) dz.classList.add('some');
         const botao = () => {
           paras(ol.fecho).forEach((t) => corpo.insertAdjacentHTML('beforeend', `<p class="novo">${linkify(t)}</p>`));
           acoes.innerHTML = `<button class="cta porta">${esc(tr(ol.porta))}</button>`;
@@ -738,7 +739,6 @@ const MG = {
         b.innerHTML = `<i></i><span>${esc(tr(pt.rotulo))}</span>`;
         b.onclick = (e) => {
           e.stopPropagation(); if (acabou || reg.vistos.includes(pt.id)) { if (reg.vistos.includes(pt.id)) mostra(pt.texto); return; }
-          if (IS_TOUCH && !b.classList.contains('mira')) { caixa.querySelectorAll('.ex-pt.mira').forEach((x) => x.classList.remove('mira')); b.classList.add('mira'); return; }
           reg.vistos.push(pt.id); if (pt.flag) st.f[pt.flag] = true; if (pt.rota) (st.f.rotas = st.f.rotas || []).push(pt.rota);
           b.classList.add('visto'); salvar();
           foco.style.setProperty('--fx', pt.x + '%'); foco.style.setProperty('--fy', pt.y + '%'); foco.classList.add('on');
@@ -751,10 +751,17 @@ const MG = {
         caixa.appendChild(b);
       });
       requestAnimationFrame(() => {
-        rolo.scrollLeft = (rolo.scrollWidth - rolo.clientWidth) / 2;
+        // v31 · em pé, a sala abre com a janela e a mesa à vista (no centro não há ponto nenhum)
+        const pts = [...caixa.querySelectorAll('.ex-pt')], meio = (b) => b.offsetLeft + b.offsetWidth / 2, centro = (rolo.scrollWidth - rolo.clientWidth) / 2;
+        const naTela = (s) => pts.filter((b) => meio(b) > s + 20 && meio(b) < s + rolo.clientWidth - 20).length;
+        const mesa = Math.max(...pts.filter((b) => meio(b) < centro + rolo.clientWidth * 1.4).map(meio));
+        rolo.scrollLeft = naTela(centro) ? centro : mesa - rolo.clientWidth + 76;
+        const ini = rolo.scrollLeft;
+        const nomes = () => { const w = rolo.clientWidth; pts.forEach((b) => { const s = b.querySelector('span'), x = meio(b) - rolo.scrollLeft, h = s.offsetWidth / 2 + 6; s.style.marginLeft = x > 0 && x < w ? (clamp(x, h, w - h) - x) + 'px' : ''; }); };
+        if (IS_TOUCH) { nomes(); rolo.addEventListener('scroll', nomes, { passive: true }); addEventListener('resize', nomes); }
         if (IS_TOUCH && rolo.scrollWidth > rolo.clientWidth + 20) {
           const d = document.createElement('p'); d.className = 'ex-deslize'; d.textContent = '‹  ' + U('deslize') + '  ›'; o.appendChild(d);
-          rolo.addEventListener('scroll', () => d.classList.add('some'), { once: true });
+          rolo.addEventListener('scroll', () => { if (Math.abs(rolo.scrollLeft - ini) > 14) d.classList.add('some'); }); // v31 · a centralização não conta como arrasto
         }
       });
       mostra(ol.abertura);

@@ -425,3 +425,12 @@ Testes (emulador): 40 páginas em PT e EN sem erro; temporizador de 600 ms com 1
 - `brancarda.mp4` e `.webm` recortados sem a barra preta (crop 1062x598 em 107,70, de volta a 1280x720). Foco de retrato da c07: `78% 50%`.
 - `laranjal-duelo.mp4` e `laranjal-largo.jpg` conferidos quadro a quadro: não é borda, é a parede na sombra. Ficam como estão.
 - Nada pendente das Partes 1, 2 e 3.
+
+## v31 · "Olhar sem se mexer" no celular e menos "três"
+
+- **a02 no toque:** um toque observa (antes, o primeiro só mirava, sem explicação). Os nomes dos pontos ficam sempre à vista e não saem da tela. No computador nada muda.
+- **a02 em pé:** a sala abre com a janela e a mesa à vista; no centro da imagem não havia ponto nenhum.
+- **Aviso de arrastar:** sumia sozinho, porque a centralização da imagem disparava o evento `scroll`. Agora só some depois de um arrasto de verdade, ou quando os olhares acabam.
+- **Celular deitado:** a sala também pode ser arrastada (a porta ficava na borda, sem como chegar).
+- **Instrução própria do toque:** chave `dica.olharT`. Qualquer minijogo pode ter uma versão de toque com `<tipo>T`.
+- **Textos:** b01a "Leio a mesma linha de novo, e de novo."; ronda "O guarda passa tão perto que sinto o cheiro de resina queimada da tocha."
