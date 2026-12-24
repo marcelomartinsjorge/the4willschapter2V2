@@ -443,3 +443,15 @@ Testes (emulador): 40 páginas em PT e EN sem erro; temporizador de 600 ms com 1
 - **Tab:** Enter e Espaço acionam o botão escolhido com Tab (`porTab`).
 - **Inglês como língua principal:** já era; a descrição de compartilhamento estava em português e passou para o inglês, com `og:title` e `og:description`.
 - **Texto (as 14 propostas aprovadas em 23/12/2026):** fins de conversa em d03 (Markus agora faz a pergunta que o botão responde), d05, b05, d04 e b01e; contradições em a07, b01e e c08; a regra da sucessão dita no b03; quatro vícios (c04, d01 duas vezes, b02a). Antes e depois de cada uma: `claude/CAP2_FINS_DE_CONVERSA_E_VICIOS_v32_PROPOSTAS.md`. Nenhuma fala dublada mudou.
+
+## v33 · três cenas vivas e a taça
+
+- **Peça separada:** `cena-viva.js` (e o bloco "cena viva" no fim de `livro.css`). Para tirar: apague o arquivo, a linha dele no `index.html` e os `viva:`/`preve:` de `capitulo2.js`; as imagens comuns voltam sozinhas.
+- **O espelho (a04):** `espelho-antes` → Continuar → `espelho-vestido` (0 s) → `maos-calos-abertas` (4,2 s) → `maos-calos-fechadas` (6,9 s). Antes, o vestido verde aparecia na Laura antes de o Gideon pegá-lo.
+- **O brinde (d04):** `jantar-brinde` → `foco1` → `foco2` (só a Justine nítida). `jantar-justine-olha` entra se o vinho derrama ou se a Laura diz "Ela merecia escolher". No celular a Justine aparecia cortada ao meio.
+- **O vidro (d05, encostar a mão), com gesto:** o dedo do jogador é a mão da Laura (`seguraVidro` em `cena-viva.js`, `vidroEtapa` em `livro.js`). Segurar no vidro, no botão ou na barra de espaço: `corredor-noite` → `vidro-perto-aceso` em 2 s; a vela queima 9 s, só com a mão lá; treme aos 74%; apaga em `vidro-perto-apagado`. Soltar: a imagem se afasta em 3,8 s, e encostar de novo continua de onde parou; afastou de vez, ela foi embora. Toque curto (menos de 0,9 s) não conta. Sem prazo antes do primeiro toque.
+- **O vidro, consequência:** ficou = afeto +2; saiu = +1 (`afetoSaiu`). Resultado em `st.feitos['vidro:d05:1']` (`ficou` ou `saiu`), com linha própria na tela final. Textos novos aprovados pelo Marcelo em 24/12/2026; as palavras antigas só foram divididas em duas.
+- **Quem volta à página** encontra a cena terminada. "Próxima" e "Continuar" nunca esperam. Com movimento reduzido, ficam só as trocas de imagem.
+- **`fundo` novo:** `viva` (nome da cena) e `preve` (carrega antes). `taca.fundoDepois` e `pensa.dizer.fundo` também aceitam fundo.
+- **Depois do "Continuar" de uma cena viva,** o painel rola até o texto novo se ele não couber.
+- **Taça (d04):** mão parada agora derrama sempre (antes, 11 a 17 vezes em 100 não derramava). O primeiro toque desliga esse empurrão, freia o vinho e deixa o balanço 20% mais leve. O balanço ficou igual em telas de 60 e 120 Hz.

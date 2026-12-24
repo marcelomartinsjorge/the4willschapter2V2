@@ -125,12 +125,12 @@ window.LIVRO = {
           resultado: [T('Uma lágrima chega ao queixo. Gideon decide que precisa de mais alfinetes e se vira para a mesa, para me dar tempo.', 'One tear reaches my chin. Gideon decides he needs more pins and turns to his table, to give me time.')] },
       ] } }] },
 
-    { id: 'a04', zona: 'alfaiataria', seda: 'leve', fundo: { img: 'assets/images/alfaiate-espelho.jpg', kb: 'in', foco: '60% 40%', dim: .5 }, pulso: .8, // v26: o espelho
+    { id: 'a04', zona: 'alfaiataria', seda: 'leve', fundo: { viva: 'espelho0', preve: 'espelho', img: 'assets/images/espelho-antes.jpg', kb: 'none', foco: '80% 40%', dim: .5 }, pulso: .8, // v33 · cena viva: o vestido só chega depois do Continuar
       texto: [
         T('— Ah — o alfaiate se afasta e me olha dos pés à cabeça. — A senhora vai ser a Mãe-Rainha mais bela da história. Sem dúvida, o vestido com os adornos de esmeralda é a melhor escolha. Combina com os olhos esverdeados da senhora, e o dourado do cabelo fica ainda mais vivo ao lado dele.',
           '— Ah — the tailor steps back and looks me over, head to foot. — You’ll be the most beautiful Mother-Queen in history. No question, the gown with the emerald trim is the finest choice. It matches your green eyes, and the gold in your hair looks brighter still beside it.'),
       ],
-      seq: [{ cont: true, som: 'tema1', voz: 'vestido', vozAtraso: 350, texto: [T('Ele tira o vestido do manequim e segura na frente do meu corpo, diante do espelho. Do pescoço para baixo, sou o vestido. Fecho as mãos, para sentir os calos.', 'He takes the gown off the mannequin and holds it in front of my body, before the mirror. From the neck down, I am the gown. I close my hands, to feel the calluses.'), // v25 · L2
+      seq: [{ cont: true, som: 'tema1', voz: 'vestido', vozAtraso: 350, fundo: { viva: 'espelho', img: 'assets/images/espelho-vestido.jpg', kb: 'none', foco: '80% 40%', dim: .5 }, texto: [T('Ele tira o vestido do manequim e segura na frente do meu corpo, diante do espelho. Do pescoço para baixo, sou o vestido. Fecho as mãos, para sentir os calos.', 'He takes the gown off the mannequin and holds it in front of my body, before the mirror. From the neck down, I am the gown. I close my hands, to feel the calluses.'), // v25 · L2
         T('— Você é muito gentil, senhor Gideon.', '— You’re very kind, Master Gideon.'),
         se((st) => st.escolhas.lagrimas === 'deixar', T('Ele não responde. Também não olha para o meu rosto, e eu agradeço isso mais do que ao elogio.', 'He doesn’t answer. He doesn’t look at my face, either, and I’m more grateful for that than for the compliment.'))] }, // v26 · voz vestido.mp3 · v28 · I1
         { cont: true, som: 'dobradica', fundo: { img: 'assets/images/alfaiate-reverencia.jpg', kb: 'out', foco: '40% 40%', dim: .5, lado: 'dir' }, texto: [(st) => (st.f.viuPorta
@@ -566,22 +566,23 @@ window.LIVRO = {
         { texto: [T('Passo o pão para ele. Os dedos dele param um instante sobre os meus, na altura dos calos. Ele pega o pão e não comenta, nem nessa hora nem no resto do jantar.', 'I pass him the bread. His fingers pause on mine for an instant, right over the calluses. He takes the bread and makes no remark, not then and not for the rest of the dinner.')] },
       ] }, // NOVO
 
-    { id: 'd04', zona: 'salao', fundo: { img: 'assets/images/jantar-brinde.jpg', alt: 'assets/images/oratorio-justine.jpg', kb: 'in', dim: .5, foco: '25% 40%', clima: 'velas', lado: 'dir' }, pulso: 2.6, frio: true, quente: true,
+    { id: 'd04', zona: 'salao', fundo: { viva: 'brinde0', preve: 'brinde', img: 'assets/images/jantar-brinde.jpg', alt: 'assets/images/oratorio-justine.jpg', kb: 'none', dim: .5, foco: '25% 40%', focoRetrato: '0% 40%', clima: 'velas', lado: 'dir' }, pulso: 2.6, frio: true, quente: true,
       texto: [
         T('Lorde Avellan se levanta com a taça. Justine tem a testa dele e mais nada.', 'Lord Avellan stands with his cup. Justine has his forehead and nothing else of him.'),
         T('— Ao Torneio. E ao contrato que se assina depois dele. — Ergue a taça para Joseph. — A Casa Avellan dá a mão de Justine a Sir Joseph, depois do Torneio, com a bênção da Mãe-Rainha.', '— To the Tournament. And to the contract to be signed after it. — He raises his cup to Joseph. — House Avellan gives Justine’s hand to Sir Joseph, after the Tournament, with the Mother-Queen’s blessing.'),
       ],
       taca: {
         img: 'assets/images/taca.jpg', alt: 'assets/images/dolores-maos.jpg',
+        fundoDepois: (st) => (st.taca && st.taca.derramou ? { viva: 'justine', img: 'assets/images/jantar-justine-olha.jpg', kb: 'none', dim: .5, foco: '25% 40%', focoRetrato: '0% 40%', clima: 'velas', lado: 'dir' } : null), // v33 · o olhar da Justine
         depois: (st) => (st.taca && st.taca.derramou
           ? [T('O vinho escorre pela borda e mancha a toalha branca até o meu prato. Minha mãe vê. Justine levanta os olhos do prato pela primeira vez, e é para mim.', 'The wine runs over the rim and stains the white cloth all the way to my plate. My mother sees. Justine lifts her eyes from her plate for the first time, and it’s to look at me.')]
           : [T('Ergo a taça junto com os outros. O vinho nem se mexe. As minhas mãos estão frias.', 'I raise my cup with the others. The wine doesn’t even move. My hands are cold.')]),
       },
       seq: [
-        { cont: true, som: ['brinde', 'silencioAbafa'], frio: true, texto: [T('As taças sobem. Justine segura a dela junto do peito e não ergue. Olha para o prato.', 'The cups rise. Justine holds hers against her chest and doesn’t lift it. She looks at her plate.'), T('Agora eu sei o que ela pedia à Juíza.', 'Now I know what she was asking the Judge for.')] }, // v23 · S1
+        { cont: true, som: ['brinde', 'silencioAbafa'], frio: true, fundo: { viva: 'brinde', preve: 'justine', img: 'assets/images/jantar-brinde-foco2.jpg', kb: 'none', dim: .5, foco: '25% 40%', focoRetrato: '0% 40%', clima: 'velas', lado: 'dir' }, texto: [T('As taças sobem. Justine segura a dela junto do peito e não ergue. Olha para o prato.', 'The cups rise. Justine holds hers against her chest and doesn’t lift it. She looks at her plate.'), T('Agora eu sei o que ela pedia à Juíza.', 'Now I know what she was asking the Judge for.')] }, // v23 · S1
         { mg: 'taca' },
         { pensa: { id: 'noiva', quem: T('Minha mãe', 'My mother'), t: T('Ela não pode.', 'She can’t.'),
-          dizer: { voz: 'jantar-escolher', afeto: 2, peso: 1, pulso: 3.2, flag: 'justineDesconfia', aviso: T('Justine guardou isso.', 'Justine kept that.'), resultado: [
+          dizer: { fundo: { viva: 'justine', img: 'assets/images/jantar-justine-olha.jpg', kb: 'none', dim: .5, foco: '25% 40%', focoRetrato: '0% 40%', clima: 'velas', lado: 'dir' }, voz: 'jantar-escolher', afeto: 2, peso: 1, pulso: 3.2, flag: 'justineDesconfia', aviso: T('Justine guardou isso.', 'Justine kept that.'), resultado: [
             T('— Ela merecia escolher.', '— She deserved to choose.'),
             T('Acho que falei baixo. Depois vejo que todos ouviram. Justine me olha como se eu tivesse derrubado alguma coisa dela no chão.', 'I think I said it quietly. Then I see that everyone heard. Justine looks at me as if I had knocked something of hers onto the floor.'),
             T('— Ninguém nesta mesa escolheu, Laura — diz minha mãe, sem levantar a voz. — Beba.', '— No one at this table chose, Laura — my mother says, without raising her voice. — Drink.'),
@@ -599,7 +600,7 @@ window.LIVRO = {
           engolir: { resultado: [T('Baixo a cabeça e passo junto da parede. A tapeçaria raspa no meu ombro.', 'I lower my head and pass along the wall. The tapestry scrapes my shoulder.')] } } },
       ] }, // v17: Joseph no corredor ganha página e imagem
 
-    { id: 'd05', zona: 'noite', fundo: { img: 'assets/images/corredor-noite.jpg', alt: 'assets/images/quarto-cadeira.jpg', kb: 'in', dim: .5, foco: '58% 45%' }, pulso: 2, frio: true,
+    { id: 'd05', zona: 'noite', fundo: { preve: 'vidro', img: 'assets/images/corredor-noite.jpg', alt: 'assets/images/quarto-cadeira.jpg', kb: 'in', dim: .5, foco: '58% 45%' }, pulso: 2, frio: true,
       texto: [
         T('Justine está na janela do fim do corredor, de costas, com a palma encostada no vidro.', 'Justine is at the window at the end of the corridor, her back to me, her palm pressed to the glass.'),
         (st) => ({ rival: T('— Não me olhe assim, Laura. Ninguém perguntou a você também.', '— Don’t look at me like that, Laura. No one asked you either.'),
@@ -608,14 +609,23 @@ window.LIVRO = {
       ],
       seq: [
         { escolha: { id: 'corredor', pergunta: T('Justine', 'Justine'), opcoes: [
-          { id: 'ficar', afeto: 2, quente: true, cena: 'tema2', fundo: { img: 'assets/images/vidro-maos.jpg', alt: 'assets/images/corredor-noite.jpg', kb: 'in', dim: .45, foco: '62% 45%', lado: 'esq' }, txt: T('Encostar a mão no vidro, ao lado da dela', 'Rest my hand on the glass, beside hers'),
-            resultado: [T('Fico. O vidro está frio. Ficamos as duas com a mão nele até a vela do corredor apagar.', 'I stay. The glass is cold. We both keep our hands on it until the corridor candle goes out.')] },
+          { id: 'ficar', afeto: 2, quente: true, txt: T('Encostar a mão no vidro, ao lado da dela', 'Rest my hand on the glass, beside hers'),
+            resultado: [] }, // v33 · o texto desta opção está no gesto, logo abaixo
           { id: 'mes', afeto: 1, flag: 'justineDesconfia', aviso: T('Justine guardou isso.', 'Justine kept that.'), voz: 'corredor-mes', txt: T('— Ainda falta um mês. Muita coisa acontece em um mês.', '— There’s still a month. A lot can happen in a month.'),
             resultado: [T('Ela vira devagar.', 'She turns slowly.'), T('— O que você está fazendo, Laura?', '— What are you doing, Laura?'), T('Eu não respondo. Ela espera mais um pouco, tira a mão do vidro e vai embora.', 'I don’t answer. She waits a little longer, takes her hand off the glass, and leaves.')] },
           { id: 'bom', afeto: -2, peso: 1, lagrimas: true, voz: 'corredor-bom', travaSe: (st) => faixa(st) === 'semnome', travaTxt: T('Não para ela. Não agora.', 'Not to her. Not now.'),
             txt: T('— Joseph é um bom cavaleiro.', '— Joseph is a good knight.'),
             resultado: [T('Ela tira a mão do vidro.', 'She takes her hand off the glass.'), T('— É. Todo mundo diz.', '— Yes. Everyone says so.'), T('E vai embora.', 'And she leaves.')] },
         ] } },
+        { se: (st) => st.escolhas.corredor === 'ficar', vidro: { // v33 · segurar o dedo é ficar; soltar é ir embora
+          fundo: { viva: 'vidro', img: 'assets/images/vidro-perto-apagado.jpg', alt: 'assets/images/corredor-noite.jpg', kb: 'none', dim: .45, foco: '50% 45%', lado: 'esq' }, cena: 'tema2', afetoSaiu: -1,
+          botao: T('Encostar a mão', 'Touch the glass'),
+          dica: T('Clique no vidro e segure, ou segure a barra de espaço. Soltar é tirar a mão.', 'Click the glass and hold, or hold the space bar. Letting go takes your hand away.'),
+          dicaToque: T('Encoste o dedo no vidro e segure. Soltar é tirar a mão.', 'Put your finger on the glass and hold. Letting go takes your hand away.'),
+          antes: [T('Fico. O vidro está frio.', 'I stay. The glass is cold.')],
+          ficou: [T('Ficamos as duas com a mão nele até a vela do corredor apagar.', 'We both keep our hands on it until the corridor candle goes out.')],
+          saiu: [T('Tiro a mão antes de a vela apagar. A marca dos meus dedos fica no vidro, embaçada. Justine olha para a marca. Vou embora antes que ela olhe para mim.', 'I take my hand away before the candle goes out. The marks of my fingers stay on the glass, fogged. Justine looks at them. I leave before she looks at me.')],
+        } },
       ] }, // NOVO
 
     { id: 'parte-V', parte: 'V', zona: 'noite', fundo: { img: 'assets/images/laranjal-lua.jpg', kb: 'in', dim: .66, foco: '50% 40%', clima: 'poeira-azul' },
@@ -868,7 +878,7 @@ window.LIVRO = {
       { id: 'promessa', opcao: pr, q: L('A promessa à mãe', 'The promise to her mother'), a: { prometer: L('Prometeu', 'Promised'), calar: L('Ficou calada', 'Kept silent'), recusar: L('Recusou', 'Refused') }[pr] || '—' },
       { id: 'lenco', opcao: st.escolhas.lenco, q: L('O lenço de Justine', 'Justine’s handkerchief'), a: st.escolhas.lenco === 'guardar' ? L('Guardou no bolso do vestido', 'Kept it in her dress pocket') : st.escolhas.perto === 'esconder' ? L('Deixou no chão', 'Left it on the floor') : L('Devolveu', 'Gave it back') },
       { id: 'pensa_noiva', opcao: pz.noiva, q: L('O brinde do noivado', 'The betrothal toast'), a: pz.noiva === 'disse' ? L('Disse que Justine merecia escolher', 'Said Justine deserved to choose') : pz.noiva === 'engoliu' ? L('Engoliu e bebeu', 'Swallowed it and drank') : '—' },
-      { id: 'corredor', opcao: st.escolhas.corredor, q: L('Justine na janela', 'Justine at the window'), a: { ficar: L('Ficou ao lado dela', 'Stayed beside her'), mes: L('Disse que muita coisa acontece em um mês', 'Said a lot can happen in a month'), bom: L('Disse que Joseph é um bom cavaleiro', 'Said Joseph is a good knight') }[st.escolhas.corredor] || '—' },
+      { id: 'corredor', opcao: st.escolhas.corredor, q: L('Justine na janela', 'Justine at the window'), a: { ficar: st.feitos['vidro:d05:1'] === 'saiu' ? L('Encostou a mão no vidro e foi embora antes de a vela apagar', 'Touched the glass and left before the candle went out') : L('Ficou ao lado dela', 'Stayed beside her'), mes: L('Disse que muita coisa acontece em um mês', 'Said a lot can happen in a month'), bom: L('Disse que Joseph é um bom cavaleiro', 'Said Joseph is a good knight') }[st.escolhas.corredor] || '—' },
       { id: 'simon', opcao: st.escolhas.simon, q: L('A pergunta de Simon', 'Simon’s question'), a: { verdade: L('Contou a verdade, e ele riu', 'Told the truth, and he laughed'), mentira: L('Mentiu', 'Lied'), ataque: L('Atacou em vez de responder', 'Attacked instead of answering') }[st.escolhas.simon] || '—' },
     ];
     return { frase, notas, linhas };

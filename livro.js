@@ -15,7 +15,7 @@ const H264 = !!document.createElement('video').canPlayType('video/mp4; codecs="a
 const vsrc = (u) => (H264 || !/\.mp4$/.test(u) ? u : u.replace(/\.mp4$/, '.webm'));
 // v29 · celular: tela estreita ou baixa recebe a versão leve (1280 px, WebP) das imagens grandes
 const TELA_PEQ = matchMedia('(max-width: 900px), (max-height: 500px)').matches;
-const LEVES = new Set(["alfaiate-espelho.jpg", "alfaiate-olhar.jpg", "aula-sala.jpg", "aula.jpg", "brancarda.jpg", "capa.jpg", "codex-apagar-das-luzes.webp", "codex-general-rei.webp", "codex-guerra-eterna.webp", "codex-mae-rainha.webp", "codex-redom.webp", "codex-torneio-real.webp", "corredor-noite.jpg", "dolores-maos.jpg", "esconderijo.jpg", "jantar-brinde.jpg", "jantar-joseph.jpg", "jantar-markus.jpg", "jantar-salao.jpg", "joseph-corredor.jpg", "justine-pena.jpg", "laranjal-cruzado.jpg", "laranjal-descalca.jpg", "laranjal-largo.jpg", "laranjal-lua.jpg", "laranjal-sinal.jpg", "laura-escada.jpg", "mesa-estudos.jpg", "oratorio-de-pe.jpg", "oratorio-justine.jpg", "oratorio-lenco.jpg", "oratorio-maos.jpg", "quarto-cadeira.jpg", "taca.jpg", "vidro-maos.jpg"]);
+const LEVES = new Set(["alfaiate-espelho.jpg", "alfaiate-olhar.jpg", "aula-sala.jpg", "aula.jpg", "brancarda.jpg", "capa.jpg", "codex-apagar-das-luzes.webp", "codex-general-rei.webp", "codex-guerra-eterna.webp", "codex-mae-rainha.webp", "codex-redom.webp", "codex-torneio-real.webp", "corredor-noite.jpg", "dolores-maos.jpg", "esconderijo.jpg", "jantar-brinde.jpg", "jantar-joseph.jpg", "jantar-markus.jpg", "jantar-salao.jpg", "joseph-corredor.jpg", "justine-pena.jpg", "laranjal-cruzado.jpg", "laranjal-descalca.jpg", "laranjal-largo.jpg", "laranjal-lua.jpg", "laranjal-sinal.jpg", "laura-escada.jpg", "mesa-estudos.jpg", "oratorio-de-pe.jpg", "oratorio-justine.jpg", "oratorio-lenco.jpg", "oratorio-maos.jpg", "quarto-cadeira.jpg", "taca.jpg", "vidro-maos.jpg", "espelho-antes.jpg", "espelho-vestido.jpg", "maos-calos-abertas.jpg", "maos-calos-fechadas.jpg", "jantar-brinde-foco1.jpg", "jantar-brinde-foco2.jpg", "jantar-justine-olha.jpg", "vidro-perto-aceso.jpg", "vidro-perto-apagado.jpg"]);
 const leve = (u) => { if (!TELA_PEQ || !u) return u; const m = /^assets\/images\/([^/]+)$/.exec(u); return m && LEVES.has(m[1]) ? 'assets/images/m/' + m[1].replace(/\.[^.]+$/, '.webp') : u; };
 const RETRATO = () => matchMedia('(max-width: 820px), (orientation: portrait)').matches;
 // v30 · app fora da tela: relógio, quadros e temporizadores congelam juntos e continuam de onde pararam
@@ -208,8 +208,9 @@ const val = (v) => (typeof v === 'function' ? v(st) : v);
 const bgWrap = $('#bg');
 let bgKey = '';
 const resolveFundo = (p) => (st.fundoPag && st.fundoPag[p.id]) || (typeof p.fundo === 'function' ? p.fundo(st) : p.fundo);
-function setFundo(f) {
+function setFundo(f, anda) { // anda: o leitor acabou de tocar (a cena viva corre); sem ele, ela já aparece terminada
   if (!f) return; const key = JSON.stringify(f); if (key === bgKey) return; bgKey = key;
+  const VIVA = window.CENA_VIVA; if (VIVA) { VIVA.desmonta(); if (f.preve) VIVA.preve(f.preve, leve); }
   const layer = document.createElement('div');
   layer.className = 'bgl kb-' + (f.kb || 'in') + (f.tint ? ' tint-' + f.tint : '') + (f.retrato ? ' retrato' : '');
   layer.style.setProperty('--dim', f.dim != null ? f.dim : .5);
@@ -225,6 +226,7 @@ function setFundo(f) {
   } else { const im = document.createElement('div'); im.className = 'img'; im.style.backgroundImage = bgs; layer.appendChild(im); }
   bgWrap.appendChild(layer);
   document.body.classList.toggle('lado-dir', f.lado === 'dir');
+  if (f.viva && VIVA && VIVA.monta(layer, f.viva, { anda: !!anda, leve, A })) { const im = layer.querySelector('.img'); if (im) im.remove(); }
   Clima.set(f.clima || null);
   requestAnimationFrame(() => requestAnimationFrame(() => layer.classList.add('on')));
   const olds = [...bgWrap.children].filter((c) => c !== layer);
@@ -463,7 +465,7 @@ function aplicar(o) {
 function escolher(p, id) {
   const e = p.escolha; if (st.escolhas[e.id]) return;
   const o = e.opcoes.find((x) => x.id === id); marcaNervosa(o, e.id); st.escolhas[e.id] = id;
-  if (o.fundo) { (st.fundoPag = st.fundoPag || {})[p.id] = o.fundo; setFundo(o.fundo); }
+  if (o.fundo) { (st.fundoPag = st.fundoPag || {})[p.id] = o.fundo; setFundo(o.fundo, true); }
   box.classList.remove('sobPressao'); Coracao.extra(0);
   const sel = box.querySelector(`.opt[data-id="${id}"]`);
   box.querySelectorAll('.opt').forEach((b) => { b.disabled = true; b.classList.toggle('sel', b.dataset.id === id); });
@@ -486,6 +488,7 @@ function renderSeq(p) {
     if (it.se && !it.se(st)) return next();
     if (it.cont) return contEtapa(it, p, k, next);
     if (it.sinal) return sinalEtapa(it, p, k, next);
+    if (it.vidro) return vidroEtapa(it, p, k, next);
     if (it.texto) { appendParas(it.texto); return later(next, Math.min(2400, paras(it.texto).length * 450 + 300)); }
     if (it.pensa) return pensaEtapa(it.pensa, next);
     if (it.escolha) return escolhaEtapa(it.escolha, next);
@@ -503,7 +506,23 @@ function contEtapa(it, p, k, next) {
   const chave = 'cont:' + p.id + ':' + k, segue = () => later(next, Math.min(2400, paras(it.texto).length * 450 + 300));
   if (st.feitos[chave]) { if (it.fundo) setFundo(it.fundo); appendParas(it.texto); return next(); }
   box.innerHTML = `<button class="cta cont">${U('continuar')}</button>`;
-  box.querySelector('.cont').onclick = () => { st.feitos[chave] = 1; salvar(); box.innerHTML = ''; const som = typeof it.som === 'function' ? it.som(st) : it.som; if (A.ctx && A.on && som) A.cena(som); if (it.voz) fala(it.voz, it.vozAtraso || 250); if (it.fundo) setFundo(it.fundo); if (it.frio) Sensa.frio(true); appendParas(it.texto); segue(); };
+  box.querySelector('.cont').onclick = () => { st.feitos[chave] = 1; salvar(); box.innerHTML = ''; const som = typeof it.som === 'function' ? it.som(st) : it.som; if (A.ctx && A.on && som) A.cena(som); if (it.voz) fala(it.voz, it.vozAtraso || 250); if (it.fundo) setFundo(it.fundo, true); if (it.frio) Sensa.frio(true); const nP = txt.children.length; appendParas(it.texto); if (it.fundo && it.fundo.viva) later(() => { const el = txt.children[nP]; if (el && panel.scrollHeight > panel.clientHeight + 8) panel.scrollTo({ top: panel.scrollTop + el.getBoundingClientRect().top - panel.getBoundingClientRect().top - 22, behavior: 'smooth' }); }, 260); segue(); };
+}
+// v33 · a mão no vidro: segurar o dedo é ficar; soltar antes de a vela apagar é ir embora (cena-viva.js)
+function vidroEtapa(it, p, k, next) {
+  const chave = 'vidro:' + p.id + ':' + k, V = it.vidro, VIVA = window.CENA_VIVA, feito = st.feitos[chave];
+  const guarda = (r) => { (st.fundoPag = st.fundoPag || {})[p.id] = r === 'ficou' ? V.fundo : p.fundo; };
+  if (feito) { appendParas(V.antes); appendParas(feito === 'saiu' ? V.saiu : V.ficou); return next(); }
+  box.innerHTML = `<button class="cta vidro">${esc(tr(V.botao))}</button><p class="dica">${esc(tr(IS_TOUCH ? V.dicaToque : V.dica))}</p>`;
+  setFundo(V.fundo, true);
+  const rola = () => later(() => panel.scrollTo({ top: panel.scrollHeight, behavior: 'smooth' }), 120);
+  const fim = (r) => {
+    st.feitos[chave] = r; guarda(r); if (r === 'saiu' && V.afetoSaiu) st.afeto = (st.afeto || 0) + V.afetoSaiu; registrar('vidro', r); salvar();
+    box.innerHTML = ''; appendParas(r === 'saiu' ? V.saiu : V.ficou); if (r === 'saiu' && A.ctx) A.paraTema(2.5); rola(); later(next, 1100);
+  };
+  const s = VIVA && VIVA.seguraVidro({ botao: box.querySelector('.vidro'), A, encostou: () => { appendParas(V.antes); rola(); if (A.ctx && A.on && V.cena) A.cena(V.cena); }, fim });
+  if (!s) { appendParas(V.antes); fim('ficou'); } // sem a peça da cena, a página segue como antes
+  window.__VIDRO = s;
 }
 // o sinal do laranjal: o jogador bate dois dedos no peito, duas vezes (cada toque, uma batida do coração)
 function sinalEtapa(it, p, k, next) {
@@ -525,7 +544,7 @@ function escolhaEtapa(e, next) {
   box.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
     const o = e.opcoes.find((x) => x.id === b.dataset.id); if (!o || st.escolhas[e.id]) return;
     marcaNervosa(o, e.id); st.escolhas[e.id] = o.id;
-    if (o.fundo) { const pg = P[st.i]; (st.fundoPag = st.fundoPag || {})[pg.id] = o.fundo; setFundo(o.fundo); }
+    if (o.fundo) { const pg = P[st.i]; (st.fundoPag = st.fundoPag || {})[pg.id] = o.fundo; setFundo(o.fundo, true); }
     box.querySelectorAll('.opt').forEach((x) => { x.disabled = true; x.classList.toggle('sel', x === b); });
     if (o.pulso != null) Coracao.extra(o.pulso);
     if (o.cena && A.ctx && A.on) A.cena(o.cena);
@@ -545,7 +564,7 @@ function aplicaNo() {
 function pensaEtapa(pz, next) {
   st.pensas = st.pensas || {};
   const ja = st.pensas[pz.id];
-  if (ja) { appendParas(ja === 'disse' ? pz.dizer.resultado : pz.engolir.resultado); return next(); }
+  if (ja) { if (ja === 'disse' && pz.dizer.fundo) setFundo(pz.dizer.fundo); appendParas(ja === 'disse' ? pz.dizer.resultado : pz.engolir.resultado); return next(); }
   // decisão com tempo: só abre quando o leitor diz que terminou de ler. O texto lido sai da frente, e a frase fica sozinha.
   if (!pz._liberada) {
     box.innerHTML = `<button class="opt pz-seguir" id="pzSeguir">${U('seguirLeitura')}</button>`;
@@ -580,7 +599,7 @@ function pensaEtapa(pz, next) {
     registrar('pensa_' + pz.id, qual);
     if (qual === 'disse') {
       fr.classList.add('dita'); if (vez) vez.classList.add('parou');
-      aplicar(pz.dizer); fala(pz.dizer.voz, 300);
+      aplicar(pz.dizer); fala(pz.dizer.voz, 300); if (pz.dizer.fundo) setFundo(pz.dizer.fundo, true);
       if (pz.dizer.pulso != null) Coracao.extra(pz.dizer.pulso);
     } else {
       fr.classList.add('engolida'); if (vez) vez.classList.add(porTempo ? 'falou' : 'parou');
@@ -597,11 +616,11 @@ const ICO_BOCA = '<svg viewBox="0 0 32 20"><path d="M2 9c5-5 9-6 14-3 5-3 9-2 14
 const ICO_ENGOLIR = '<svg viewBox="0 0 24 28"><path d="M12 2v18M5 13l7 8 7-8"/><path d="M4 26h16"/></svg>';
 function mgEtapa(tipo, p, next) {
   const key = 'mg:' + p.id + ':' + tipo;
-  if (st.feitos[key] || (p.id === 'b01c' && st.feitos['mg:b01c'])) { const dep = p[tipo] && p[tipo].depois; if (dep) appendParas(val(dep)); return next(); }
+  if (st.feitos[key] || (p.id === 'b01c' && st.feitos['mg:b01c'])) { const dep = p[tipo] && p[tipo].depois; if (p[tipo] && p[tipo].fundoDepois) setFundo(val(p[tipo].fundoDepois)); if (dep) appendParas(val(dep)); return next(); }
   box.innerHTML = `<p class="eyebrow">${U('momento')}</p><button class="opt jogar" id="mgGo"><span class="k">▶</span>${U('mg')[tipo]}</button><p class="dica">${val((IS_TOUCH && U('dica')[tipo + 'T']) || U('dica')[tipo])}</p>`;
   $('#mgGo').onclick = () => { box.innerHTML = ''; A.solta(); MG[tipo](p).then(() => {
     st.feitos[key] = 1; salvar();
-    const dep = p[tipo] && p[tipo].depois; if (dep) appendParas(val(dep));
+    const dep = p[tipo] && p[tipo].depois; if (p[tipo] && p[tipo].fundoDepois) setFundo(val(p[tipo].fundoDepois), true); if (dep) appendParas(val(dep));
     if (p.avancaDepois && p.seq && p.seq[p.seq.length - 1].mg === tipo) return irProxima();
     later(next, dep ? paras(val(dep)).length * 450 + 700 : 200);
   }); };
@@ -1003,7 +1022,7 @@ const MG = {
         <div class="tc-intro"><h2>${U('mg').taca}</h2><p>${U('tacaRegra')}</p><button class="cta tc-go">${U('tacaGo')}</button></div>`;
       const g = o.querySelector('.tc-g'), vinho = o.querySelector('.tc-vinho'), barra = o.querySelector('.tc-barra i'), gotas = o.querySelector('.tc-gotas'), pont = o.querySelector('.tc-ponteiro');
       const amp = 1.15 + Math.min(st.peso, 4) * .14 + (document.body.classList.contains('frio') ? .2 : 0);
-      let tilt = 0, vel = 0, gust = 0, dir = 0, t0 = 0, raf = 0, fora = 0, acabou = false, last = 0, teclas = new Set(), toques = new Set();
+      let tilt = 0, vel = 0, gust = 0, dir = 0, t0 = 0, raf = 0, fora = 0, acabou = false, last = 0, quieto = 0, jogou = false, lado = Math.random() < .5 ? -1 : 1, teclas = new Set(), toques = new Set();
       const DUR = 7000, LIM = 1, MAXT = 1.8;
       const recalcula = () => { const l = teclas.has(-1) || toques.has(-1), r = teclas.has(1) || toques.has(1); dir = l && !r ? -1 : r && !l ? 1 : 0; o.querySelector('.tc-esq').classList.toggle('on', dir === -1); o.querySelector('.tc-dir').classList.toggle('on', dir === 1); };
       o.querySelectorAll('.tc-lado').forEach((el) => {
@@ -1023,8 +1042,12 @@ const MG = {
       };
       const anda = (now) => {
         const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
-        gust = clamp(gust + (Math.random() - .5) * dt * 9, -1, 1);
-        vel += (gust * amp + tilt * .55 - dir * 3.4) * dt; vel *= (1 - 1.3 * dt); tilt = clamp(tilt + vel * dt, -MAXT, MAXT);
+        gust = clamp(gust + (Math.random() - .5) * Math.sqrt(dt / 60) * 9, -1, 1); // v33: igual em telas de 60 e de 120 Hz
+        // v33 · mão parada derrama sempre: sem nenhum toque, o vinho pende cada vez mais. O primeiro toque desliga isso.
+        if (dir && !jogou) { jogou = true; vel *= .5; } else if (!dir) quieto += dt;
+        if (Math.abs(tilt) > .25) lado = Math.sign(tilt);
+        const pende = jogou ? 0 : lado * 1.4 * clamp(quieto - 3.4, 0, 2);
+        vel += (gust * amp * (jogou ? .8 : 1) + tilt * .55 + pende - dir * 3.4) * dt; vel *= (1 - 1.3 * dt); tilt = clamp(tilt + vel * dt, -MAXT, MAXT);
         vinho.setAttribute('transform', `rotate(${(tilt * 26).toFixed(2)})`); g.setAttribute('transform', `rotate(${(-dir * 4).toFixed(2)})`);
         pont.style.left = (50 + tilt / MAXT * 50).toFixed(1) + '%';
         fora = Math.abs(tilt) > LIM ? fora + dt : Math.max(0, fora - dt * 2);
