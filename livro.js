@@ -1057,16 +1057,23 @@ function irAnterior() {
 }
 btnNext.onclick = () => { if (!btnNext.disabled) irProxima(); };
 btnPrev.onclick = irAnterior;
+// v32 · quem chega a um botão com Tab aciona o botão com Enter ou Espaço; o clique desliga a marca
+let porTab = false;
+addEventListener('keydown', (e) => { if (e.key === 'Tab') porTab = true; }, true);
+addEventListener('pointerdown', () => { porTab = false; }, true);
 addEventListener('keydown', (e) => {
   if (document.body.classList.contains('mg-on') || !$('#cover').classList.contains('hide')) return;
+  if (porTab && (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('button, a, [tabindex]')) return;
   if ($('#codex').classList.contains('show')) { if (e.key === 'Escape') $('#codex').classList.remove('show'); return; }
   if (['ArrowRight', 'Enter', ' '].includes(e.key)) { e.preventDefault(); if (!btnNext.disabled) irProxima(); }
   else if (e.key === 'ArrowLeft') irAnterior();
   else if (/^[1-4]$/.test(e.key)) { const b = box.querySelectorAll('.opt:not(:disabled)')[+e.key - 1]; b && b.click(); }
 });
 let sx = null, sy = null;
-panel.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-panel.addEventListener('touchend', (e) => {
+// v32 · deslizar vale na tela inteira (a capa promete), menos nos jogos, no codex, na capa e na tela final
+const semDeslize = (e) => e.touches.length > 1 || document.body.classList.contains('mg-on') || (e.target.closest && e.target.closest('#cover, #codex, #mg, #resumo'));
+addEventListener('touchstart', (e) => { if (semDeslize(e)) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchend', (e) => {
   if (sx == null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
   if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0 && !btnNext.disabled) irProxima(); else if (dx > 0) irAnterior(); }
 });
@@ -1178,7 +1185,7 @@ function aplicaIdioma() {
   document.documentElement.lang = LANG === 'pt' ? 'pt-BR' : 'en';
   document.querySelectorAll('.lang').forEach((b) => { b.textContent = LANG === 'pt' ? 'EN' : 'PT'; b.setAttribute('aria-label', LANG === 'pt' ? 'Read in English' : 'Ler em português'); });
   $('#cvEye').textContent = U('coverEye'); $('#cvSub').textContent = LANG === 'en' ? L.subtituloEn : L.subtitulo; $('#cvLede').textContent = U('coverLede');
-  $('#cvGo').textContent = salvo && salvo.i > 0 ? U('coverRestart') : U('coverGo'); $('#cvCont').textContent = U('coverCont'); $('#cvHint').textContent = U('coverHint');
+  $('#cvGo').textContent = salvo && salvo.i > 0 ? U('coverRestart') : U('coverGo'); $('#cvCont').textContent = U('coverCont'); $('#cvHint').textContent = U(IS_TOUCH ? 'coverHintToque' : 'coverHint');
   $('.tl .cap').textContent = U('capN'); $('#rhead').textContent = `${L.titulo} · ${LANG === 'en' ? L.subtituloEn : L.subtitulo}`;
   $('#rsEye').textContent = U('fimCap'); $('#rsH').textContent = U('ficou'); $('#rsSuas').textContent = U('suas'); $('#rsReler').textContent = U('reler');
   $('#rsProx').textContent = (LANG === 'en' ? L.proximo.tituloEn : L.proximo.titulo) + ' →';

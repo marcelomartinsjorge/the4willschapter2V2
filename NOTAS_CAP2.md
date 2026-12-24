@@ -434,3 +434,12 @@ Testes (emulador): 40 páginas em PT e EN sem erro; temporizador de 600 ms com 1
 - **Celular deitado:** a sala também pode ser arrastada (a porta ficava na borda, sem como chegar).
 - **Instrução própria do toque:** chave `dica.olharT`. Qualquer minijogo pode ter uma versão de toque com `<tipo>T`.
 - **Textos:** b01a "Leio a mesma linha de novo, e de novo."; ronda "O guarda passa tão perto que sinto o cheiro de resina queimada da tocha."
+
+## v32 · capa no padrão de todos os capítulos
+
+- **Capa:** rosto da Laura no centro em pé (fração 0,513 da largura), título abaixo do rosto também em 360 × 640, e texto à esquerda dela com o celular deitado. O botão de idioma volta ao canto direito (um `left: 0` o prendia em cima do cabelo).
+- **Instrução padrão** (`coverHint` no PC, `coverHintToque` no toque), nas duas línguas.
+- **Deslizar vale na tela inteira**, não só no painel de texto (fora: jogos, codex, capa, tela final). →, Espaço e Enter avançam.
+- **Tab:** Enter e Espaço acionam o botão escolhido com Tab (`porTab`).
+- **Inglês como língua principal:** já era; a descrição de compartilhamento estava em português e passou para o inglês, com `og:title` e `og:description`.
+- **Texto (as 14 propostas aprovadas em 23/12/2026):** fins de conversa em d03 (Markus agora faz a pergunta que o botão responde), d05, b05, d04 e b01e; contradições em a07, b01e e c08; a regra da sucessão dita no b03; quatro vícios (c04, d01 duas vezes, b02a). Antes e depois de cada uma: `claude/CAP2_FINS_DE_CONVERSA_E_VICIOS_v32_PROPOSTAS.md`. Nenhuma fala dublada mudou.

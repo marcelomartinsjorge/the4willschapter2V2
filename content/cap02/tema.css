@@ -627,3 +627,32 @@ body.respira #coracao { opacity: .35; transition: opacity 2.6s ease; }
 #mg.olhar.toque .ex-pt span { opacity: .92; }
 #mg.olhar.toque .ex-pt.visto span { opacity: .45; }
 #mg.olhar.toque .ex-caixa.fechado .ex-pt span { opacity: 0; }
+
+/* ---------- v32 · capa (padrão de todos os capítulos) ---------- */
+#cover .ic.lang { left: auto; }
+#cover .hint { max-width: 34em; line-height: 1.45; color: rgba(236,226,210,.78); }
+/* em pé: o rosto da Laura (51,3% da largura da imagem 16:9) no meio da tela */
+@media (max-width: 820px), (orientation: portrait) {
+  #cover::after { --H: 100vh; height: 100vh; background-size: auto var(--H); background-position: min(0px, max(calc(50vw - .513 * 1.777 * var(--H)), calc(100vw - 1.777 * var(--H)))) 0; }
+}
+@media (max-width: 820px) and (orientation: portrait) and (max-height: 740px) {
+  #cover::after { --H: 109vh; height: 102vh; background-position-y: -8vh; }
+  #cover { padding-bottom: 26px; }
+  #cover .eyebrow { font-size: 10px; margin-bottom: 4px; }
+  #cover h1 { font-size: 50px; }
+  #cover .sub { margin: 4px 0 12px; }
+  #cover .lede { font-size: 17px; line-height: 1.4; margin-bottom: 16px; }
+  #cover .hint { font-size: 13.5px; margin-top: 14px; }
+}
+/* deitado: o texto fica à esquerda dela e cabe na altura */
+@media (max-height: 480px) and (orientation: landscape) {
+  #cover { padding: 0 24px 18px calc(24px + env(safe-area-inset-left,0px)); }
+  #cover::after { height: 100vh; background-size: cover; background-position: 60% 16%; }
+  #cover::before { background: linear-gradient(90deg, rgba(14,10,9,.94) 0%, rgba(14,10,9,.72) 34%, rgba(14,10,9,0) 56%); }
+  #cover .cvin { max-width: 42vw; }
+  #cover .eyebrow { font-size: 10px; margin-bottom: 4px; }
+  #cover h1 { font-size: 46px; }
+  #cover .sub { margin: 2px 0 10px; }
+  #cover .lede { font-size: 16px; line-height: 1.35; margin-bottom: 14px; }
+  #cover .hint { font-size: 13px; margin-top: 12px; }
+}

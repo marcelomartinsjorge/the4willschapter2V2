@@ -36,7 +36,7 @@ window.LIVRO_UI = {
     mg: { olhar: 'Olhar sem se mexer', duelo: 'Ler Simon', esconderijo: 'Prender o coração', estudo: 'Estudar antes do sino', perguntas: 'Responder antes de Justine', taca: 'Segurar a taça' },
     dica: { estudo: 'Leia o que puder antes de a vela acabar. Não dá tempo para tudo.', perguntas: 'Responda antes que a mão de Justine termine de subir.', taca: 'Mantenha o vinho na taça.', olhar: 'Passe os olhos pela sala. São quatro olhares antes de Gideon terminar.', olharT: 'Arraste para ver a sala e toque no que quer observar. São quatro olhares antes de Gideon terminar.', duelo: 'Por turnos. No seu, escolha o golpe e acerte o tempo. No dele, leia o corpo de Simon e desvie ou apare na hora. Três toques vencem.', esconderijo: 'Acompanhe cada batida para acalmar o coração, e prenda o fôlego quando a luz chegar.', preceT: 'Toque e segure. Solte quando quiser parar de rezar.', preceK: 'Segure o botão ou a barra de espaço. Solte quando quiser parar de rezar.' },
     olhares: (n) => (n === 1 ? 'resta 1 olhar' : `restam ${n} olhares`), deslize: 'Deslize para ver a sala inteira',
-    coverEye: 'As Quatro Vontades · Livro I · Capítulo II', coverLede: 'Um mês antes do Torneio, a filha da Mãe-Rainha é medida para o vestido.', coverGo: 'Entrar na Casa D’Orrose', coverCont: 'Continuar de onde parei', coverRestart: 'Começar do início', coverHint: 'Use fones. Avance com o botão, com a seta → ou deslizando para o lado.',
+    coverEye: 'As Quatro Vontades · Livro I · Capítulo II', coverLede: 'Um mês antes do Torneio, a filha da Mãe-Rainha é medida para o vestido.', coverGo: 'Entrar na Casa D’Orrose', coverCont: 'Continuar de onde parei', coverRestart: 'Começar do início', coverHint: 'Use fones para uma experiência melhor. Leia com atenção, no seu tempo. Avance deslizando a tela ou com as teclas →, Espaço ou Enter.', coverHintToque: 'Use fones para uma experiência melhor. Leia com atenção, no seu tempo. Avance deslizando a tela.',
     confirm: 'Recomeçar o capítulo? Suas escolhas serão apagadas.', capN: 'Capítulo II', fimCap: 'Fim do Capítulo II', ficou: 'O que ficou atrás do peito', suas: 'O que você escolheu', reler: 'Reler e escolher diferente', mesmo: (p) => `${p}% dos leitores fizeram o mesmo`,
     pontos: 'Pontuação do capítulo', jornada: 'Jornada (Capítulos I e II)', posicao: (p, n) => `${p}º de ${n} leitores`, ptsDuelo: 'O duelo', ptsEsconde: 'O esconderijo', ptsCap1: 'Capítulo I (o hino do gelo)', semCap1: 'Jogue o Capítulo I neste navegador para somar a jornada.',
   },
@@ -45,7 +45,7 @@ window.LIVRO_UI = {
     mg: { olhar: 'Look without moving', duelo: 'Read Simon', esconderijo: 'Hold your heart', estudo: 'Study before the bell', perguntas: 'Answer before Justine', taca: 'Hold the cup' },
     dica: { estudo: 'Read what you can before the candle burns down. There isn’t time for everything.', perguntas: 'The first hand raised answers. Justine’s is already rising.', taca: 'Keep the wine in the cup.', olhar: 'Let your eyes move around the room. Four looks before Gideon finishes.', olharT: 'Drag to see the room and tap what you want to look at. You have four looks before Gideon finishes.', duelo: 'Turn by turn. On yours, pick a move and hit the timing. On his, read Simon’s body and dodge or parry in time. Three touches win.', esconderijo: 'Keep time with each beat to calm her heart, and hold your breath when the light comes.', preceT: 'Touch and hold. Let go when you want to stop praying.', preceK: 'Hold the button or the space bar. Let go when you want to stop praying.' },
     olhares: (n) => (n === 1 ? '1 look left' : `${n} looks left`), deslize: 'Swipe to see the whole room',
-    coverEye: 'The Four Wills · Book I · Chapter II', coverLede: 'A month before the Tournament, the Mother-Queen’s daughter is measured for the gown.', coverGo: 'Enter House D’Orrose', coverCont: 'Continue where I left off', coverRestart: 'Start from the beginning', coverHint: 'Wear headphones. Move on with the button, the → key, or a swipe.',
+    coverEye: 'The Four Wills · Book I · Chapter II', coverLede: 'A month before the Tournament, the Mother-Queen’s daughter is measured for the gown.', coverGo: 'Enter House D’Orrose', coverCont: 'Continue where I left off', coverRestart: 'Start from the beginning', coverHint: 'Wear headphones for a better experience. Read closely, at your own pace. Move on by swiping, or with the →, Space or Enter keys.', coverHintToque: 'Wear headphones for a better experience. Read closely, at your own pace. Swipe to move on.',
     confirm: 'Restart the chapter? Your choices will be erased.', capN: 'Chapter II', fimCap: 'End of Chapter II', ficou: 'What stayed behind her ribs', suas: 'What you chose', reler: 'Read again and choose differently', mesmo: (p) => `${p}% of readers did the same`,
     pontos: 'Chapter score', jornada: 'Journey (Chapters I and II)', posicao: (p, n) => `#${p} of ${n} readers`, ptsDuelo: 'The duel', ptsEsconde: 'The hiding place', ptsCap1: 'Chapter I (the ice hymn)', semCap1: 'Play Chapter I in this browser to add up the journey.',
   },
@@ -184,7 +184,7 @@ window.LIVRO = {
         { id: 'recusar', aviso: T('Minha mãe guardou a chave.', 'My mother kept the key.'), eixo: 'mostra', flag: 'arsenalTrancado', pulso: 3, voz: 'nao-posso-prometer', vozAtraso: 500, txt: T('Recusar', 'Refuse'),
           resultado: [
             T('— Não posso prometer isso, mãe.', '— I can’t promise that, mother.'),
-            T('Ela solta minha mão de uma vez.', 'She lets go of my hand all at once.'),
+            T('Ela dá um passo para trás.', 'She takes a step back.'),
             T('— Então não precisa. Hoje mesmo mando trancar o arsenal do Pátio das Armas, e a chave fica comigo até o Torneio.', '— Then you needn’t. Today I’ll have the armory in the Weapons Yard locked, and the key stays with me until the Tournament.'),
             T('Os dedos tremem. Os olhos, desta vez, ficam secos.', 'My fingers shake. My eyes, this time, stay dry.'),
             T('— Você vai ser muito feliz, minha filha — ela diz, já de costas. — Markus vai vencer o Torneio, com certeza. É um homem honrado. Vocês vão governar melhor do que eu e seu falecido pai.', '— You’ll be very happy, my daughter — she says, already turning away. — Markus will win the Tournament, without question. He’s an honorable man. The two of you will govern better than your late father and I ever did.'),
@@ -320,7 +320,8 @@ window.LIVRO = {
             T('— Desde quando você lê?', '— Since when do you read?')];
           if (r === 'empate') return [
             T('— Empate — diz a Mestra. Justine franze a testa como se a palavra fosse de outra língua.', '— A tie — says the Mistress. Justine frowns as if the word were in another language.'),
-            T('— Na próxima, a balança é minha — ela diz, para mim, não para a Mestra.', '— Next time, the balance is mine — she says, to me, not to the Mistress.')];
+            T('— Na próxima, a balança é minha — ela diz, para mim, não para a Mestra.', '— Next time, the balance is mine — she says, to me, not to the Mistress.'),
+            T('Faço que sim com a cabeça, e ela começa a arrumar as penas.', 'I nod, and she starts tidying her quills.')];
           return [
             T('A Mestra marca o placar na lousa. A coluna de Justine fica cheia. A minha, quase vazia.', 'The Mistress marks the score on the slate. Justine’s column fills. Mine stays almost empty.'),
             T('— Você estava no Pátio das Armas de novo — Justine diz, baixo. — Com a cabeça.', '— You were in the Weapons Yard again — Justine says, quietly. — In your head.')];
@@ -333,7 +334,7 @@ window.LIVRO = {
           { id: 'afiada', se: (st) => aulaRes(st) === 'laura', afeto: 1, voz: 'aula-ganhar', txt: T('— Desde que você começou a ganhar.', '— Since you started winning.'),
             resultado: [T('— Então você começou tarde.', '— Then you started late.')] },
           { id: 'gabar', se: (st) => aulaRes(st) === 'laura', afeto: -1, voz: 'aula-sempre', txt: T('— Desde sempre. Você é que nunca reparou.', '— Always. You just never noticed.'),
-            resultado: [T('Ela vira para a janela.', 'She turns to the window.')] },
+            resultado: [T('Ela abre a boca para responder, desiste e vira para a janela.', 'She opens her mouth to answer, gives up, and turns to the window.')] },
           { id: 'honesta', se: (st) => aulaRes(st) === 'justine', voz: 'aula-estava', txt: T('— Estava.', '— I was.'),
             resultado: [T('Ela assente uma vez e volta a arrumar as penas.', 'She nods once and goes back to tidying her quills.')] },
           { id: 'outra', se: (st) => aulaRes(st) === 'justine', afeto: (st) => (st.f.olhouJustine ? 2 : 1), quente: true, voz: 'aula-outra', txt: T('— Estava olhando outra coisa.', '— I was looking at something else.'),
@@ -342,7 +343,7 @@ window.LIVRO = {
             resultado: [T('Ela espera uma resposta que não vem e volta a arrumar as penas.', 'She waits for an answer that doesn’t come and goes back to tidying her quills.')] },
         ] } },
         { se: (st) => aulaRes(st) === 'laura', pensa: { id: 'aula', quem: T('Justine', 'Justine'), t: T('Eu podia ganhar dela em tudo.', 'I could beat her at everything.'),
-          dizer: { voz: 'aula-tudo', afeto: -1, resultado: [T('— Em tudo — digo, baixo, para mim.', '— At everything — I say, quietly, to myself.'), T('Justine ouve.', 'Justine hears.'), T('Ela molha a pena e não diz nada.', 'She dips her quill and says nothing.')] },
+          dizer: { voz: 'aula-tudo', afeto: -1, resultado: [T('— Em tudo — digo, baixo, para mim.', '— At everything — I say, quietly, to myself.'), T('Justine ouve. Para de arrumar as penas e me encara até eu fechar o caderno.', 'Justine hears. She stops tidying her quills and stares at me until I close my notebook.')] },
           engolir: { resultado: [T('Fecho o caderno.', 'I close my notebook.')] } } },
         { se: (st) => aulaRes(st) === 'justine', pensa: { id: 'aula', quem: T('Justine', 'Justine'), t: T('Se fosse com espada, você não ganhava.', 'If it were swords, you wouldn’t win.'),
           dizer: { voz: 'aula-espada', afeto: 1, flag: 'justineDesconfia', aviso: T('Justine guardou isso.', 'Justine kept that.'), resultado: [T('— Se fosse com espada, você não ganhava.', '— If it were swords, you wouldn’t win.'), T('Justine ri baixo, pela primeira vez na tarde.', 'Justine laughs quietly, for the first time all afternoon.'), T('— Com espada? Você é muito estranha, Laura.', '— Swords? You’re very strange, Laura.')] },
@@ -356,7 +357,7 @@ window.LIVRO = {
       texto: [
         T('A Mestra nos dispensa. Cecily e Maud descem a escada de braço dado, já discutindo se Markus é mais bonito de perto.', 'The Mistress dismisses us. Cecily and Maud go down the stairs arm in arm, already arguing over whether Markus is handsomer up close.'),
         T('A mesa de Justine já está vazia, com as penas arrumadas em fila.', 'Justine’s desk is already empty, her quills lined up in a row.'),
-        T('Desço sozinha. São setenta e dois degraus da torre leste até o pátio. No meio deles, o cheiro do refeitório sobe pela escada: pão quente, cebola, carne.', 'I go down alone. Seventy-two steps from the east tower to the courtyard. Halfway down, the smell of the dining hall comes up the stairwell: warm bread, onion, meat.'),
+        T('Desço sozinha. São setenta e dois degraus da torre leste até o pátio. No meio deles, o cheiro do refeitório sobe pela escada: pão quente e cebola.', 'I go down alone. Seventy-two steps from the east tower to the courtyard. Halfway down, the smell of the dining hall comes up the stairwell: warm bread and onion.'),
       ] }, // v17
 
     { id: 'b02', zona: 'oratorio', fundo: { video: 'assets/video/maos-prece.mp4', img: 'assets/images/oratorio-maos.jpg', kb: 'none', foco: '50% 55%', dim: .45, lado: 'dir', clima: 'velas' }, pulso: .6,
@@ -410,7 +411,7 @@ window.LIVRO = {
         { id: 'j1', opcoes: [
           { id: 'naoquero', afeto: 1, voz: 'naoquero', vozNervosa: 'naoquero-nervosa', txt: T('Você sabe que eu não quero isso. Se eu pudesse, convenceria Dolores a escolher você, não a mim.', 'You know I don’t want this. If I could, I’d convince Dolores to choose you, not me.'),
             txtNervoso: T('Eu não... Você sabe que eu não quero isso. Se eu pudesse, eu... convenceria Dolores a escolher você.', 'I don’t... You know I don’t want this. If I could, I’d... I’d convince Dolores to choose you.'), // NOVO (versão com o peito apertado)
-            resposta: [T('— O General-Rei morreu antes dela — ela diz, sem deboche nenhum. — Nós estudamos essa regra a vida inteira, Laura.', '— The General-King died before she did — she says, without a trace of mockery. — We studied that rule our whole lives, Laura.')] }, // canon
+            resposta: [T('— O General-Rei morreu antes dela — ela diz, sem deboche nenhum. — Quando é assim, o lugar fica para a filha. Nós estudamos essa regra a vida inteira, Laura.', '— The General-King died before she did — she says, without a trace of mockery. — When that happens, the place goes to the daughter. We studied that rule our whole lives, Laura.')] }, // canon
           { id: 'coragem', eixo: 'mostra', flag: 'justineDesconfia', aviso: T('Justine guardou isso.', 'Justine kept that.'),  pulso: 3, voz: 'coragem', txt: T('Vim pedir coragem.', 'I came to ask for courage.'),
             resposta: [T('Ela inclina a cabeça.', 'She tilts her head.'), T('— Para casar não precisa de coragem, Laura. Precisa de paciência. Coragem é para quem vai fazer alguma coisa.', '— Marriage doesn’t take courage, Laura. It takes patience. Courage is for someone who’s about to do something.')] }, // NOVO
           { id: 'cala1', silencio: true, resposta: [T('— Não precisa responder. Eu também não responderia.', '— You don’t have to answer. I wouldn’t either.')] }, // NOVO
@@ -467,10 +468,11 @@ window.LIVRO = {
     { id: 'b05', zona: 'oratorio', quente: true, fundo: { img: 'assets/images/oratorio-lenco.jpg', kb: 'in', foco: '55% 50%', dim: .45, lado: 'dir', clima: 'velas' }, pulso: 1.6,
       texto: [(st) => (st.escolhas.perto === 'esconder'
         ? T('O lenço está no chão, dobrado.', 'The handkerchief lies on the floor, folded.')
-        : T('Justine já está na porta. O lenço está na minha mão.', 'Justine is already at the door. The handkerchief is in my hand.'))], // NOVO
+        : T('Ela solta as minhas mãos e vai para a porta sem se despedir. O lenço fica comigo.', 'She lets go of my hands and goes to the door without saying goodbye. The handkerchief stays with me.'))], // NOVO
       escolha: { id: 'lenco', pergunta: T('O lenço', 'The handkerchief'), opcoes: [
         { id: 'guardar', afeto: 1, aviso: T('Guardei o lenço dela.', 'I kept her handkerchief.'), txt: (st) => (st.escolhas.perto === 'esconder' ? T('Pegar o lenço e guardar num bolso interno do vestido', 'Pick it up and tuck it in an inner pocket of my dress') : T('Guardar o lenço num bolso interno do vestido', 'Tuck it in an inner pocket of my dress')),
-          resultado: [T('Guardo o lenço no bolso interno do vestido, junto ao peito. Tem um J bordado no canto, em linha branca, e cheiro de cera de vela.', 'I tuck the handkerchief into the inner pocket of my dress, close to my chest. There’s a J embroidered in one corner, in white thread, and it smells of candle wax.')] }, // NOVO (o J bordado é proposta)
+          resultado: [T('Guardo o lenço no bolso interno do vestido, junto ao peito. Tem um J bordado no canto, em linha branca, e cheiro de cera de vela.', 'I tuck the handkerchief into the inner pocket of my dress, close to my chest. There’s a J embroidered in one corner, in white thread, and it smells of candle wax.'),
+            se((st) => st.escolhas.perto !== 'esconder', T('Quando levanto os olhos, ela já foi.', 'When I look up, she’s gone.'))] }, // NOVO (o J bordado é proposta)
         { id: 'devolver', aviso: T('Justine guardou o lenço de volta.', 'Justine took her handkerchief back.'), txt: (st) => (st.escolhas.perto === 'esconder' ? T('Deixar o lenço no chão', 'Leave it on the floor') : T('Chamar Justine e devolver', 'Call Justine back and return it')),
           resultado: [(st) => (st.escolhas.perto === 'esconder'
             ? T('Deixo o lenço onde ela pôs. Quando saio, ele ainda está lá, dobrado, ao lado das velas.', 'I leave the handkerchief where she put it. When I go, it’s still there, folded, beside the candles.')
@@ -492,7 +494,7 @@ window.LIVRO = {
         { escolha: { id: 'atraso', pergunta: T('Minha mãe', 'My mother'), opcoes: [
           { id: 'oratorio', afeto: 1, txt: T('— Estávamos no oratório, mãe.', '— We were in the shrine, Mother.'),
             resultado: [T('Minha mãe olha para Justine, depois para mim.', 'My mother looks at Justine, then at me.'),
-              T('— No oratório. — Ela demora um pouco. — Então está perdoado. Sentem.', '— In the shrine. — She takes a moment. — Then you’re forgiven. Sit.')] },
+              T('— No oratório. — Ela pega a colher de novo. — Então está perdoado. Sentem.', '— In the shrine. — She picks up her spoon again. — Then you’re forgiven. Sit.')] },
           { id: 'culpa', afeto: 2, quente: true, txt: T('— A culpa é minha, mãe.', '— It’s my fault, Mother.'),
             resultado: [T('— Eu sei que é.', '— I know it is.'),
               T('Justine faz uma reverência curta ao meu lado.', 'Beside me, Justine gives a short curtsy.'),
@@ -502,7 +504,7 @@ window.LIVRO = {
           { id: 'cala', silencio: true,
             resultado: [T('Justine responde antes que o silêncio fique comprido.', 'Justine answers before the silence gets too long.'),
               T('— Eu pedi que Laura rezasse comigo no oratório, Mãe-Rainha.', '— We were in the shrine, Mother-Queen. I asked Laura to pray with me.'),
-              T('Ela não pediu nada. Não olha para mim quando diz isso.', 'She didn’t ask me anything. She doesn’t look at me when she says it.'),
+              T('Ela não pediu nada.', 'She didn’t ask me anything.'),
               T('— Rezar não é atraso — minha mãe diz. — Sentem.', '— Praying is never late — my mother says. — Sit.')] },
         ] } },
         { texto: [
@@ -550,7 +552,7 @@ window.LIVRO = {
         T('Tobias serve a nossa mesa desde que eu tinha dez anos. Olho para ele. Tem uma cicatriz de queimadura nas costas da mão, do pulso até os nós dos dedos.', 'Tobias has served our table since I was ten. I look at him. He has a burn scar on the back of his hand, from the wrist to the knuckles.'),
         (st) => ((st.pensas || {}).lei === 'disse'
           ? T('— A senhora acredita mesmo nela — Markus diz, baixo. — Na lei.', '— You truly believe in it — Markus says, quietly. — In the law.')
-          : T('— A senhora está calada desde a sopa — Markus diz, baixo.', '— You’ve been quiet since the soup — Markus says, quietly.')),
+          : T('— A senhora está calada desde a sopa — Markus diz, baixo. — Ainda acredita na lei do Torneio, depois do que ele disse?', '— You’ve been quiet since the soup — Markus says, quietly. — Do you still believe in the law of the Tournament, after what he said?')),
       ],
       seq: [
         { escolha: { id: 'markus', pergunta: T('Markus', 'Markus'), opcoes: [
@@ -582,7 +584,8 @@ window.LIVRO = {
           dizer: { voz: 'jantar-escolher', afeto: 2, peso: 1, pulso: 3.2, flag: 'justineDesconfia', aviso: T('Justine guardou isso.', 'Justine kept that.'), resultado: [
             T('— Ela merecia escolher.', '— She deserved to choose.'),
             T('Acho que falei baixo. Depois vejo que todos ouviram. Justine me olha como se eu tivesse derrubado alguma coisa dela no chão.', 'I think I said it quietly. Then I see that everyone heard. Justine looks at me as if I had knocked something of hers onto the floor.'),
-            T('— Ninguém nesta mesa escolheu, Laura — diz minha mãe, sem levantar a voz. — Beba.', '— No one at this table chose, Laura — my mother says, without raising her voice. — Drink.')] },
+            T('— Ninguém nesta mesa escolheu, Laura — diz minha mãe, sem levantar a voz. — Beba.', '— No one at this table chose, Laura — my mother says, without raising her voice. — Drink.'),
+            T('Bebo.', 'I drink.')] },
           engolir: { resultado: [T('Bebo. O vinho desce frio.', 'I drink. The wine goes down cold.')] } } },
       ] }, // NOVO
 
@@ -608,7 +611,7 @@ window.LIVRO = {
           { id: 'ficar', afeto: 2, quente: true, cena: 'tema2', fundo: { img: 'assets/images/vidro-maos.jpg', alt: 'assets/images/corredor-noite.jpg', kb: 'in', dim: .45, foco: '62% 45%', lado: 'esq' }, txt: T('Encostar a mão no vidro, ao lado da dela', 'Rest my hand on the glass, beside hers'),
             resultado: [T('Fico. O vidro está frio. Ficamos as duas com a mão nele até a vela do corredor apagar.', 'I stay. The glass is cold. We both keep our hands on it until the corridor candle goes out.')] },
           { id: 'mes', afeto: 1, flag: 'justineDesconfia', aviso: T('Justine guardou isso.', 'Justine kept that.'), voz: 'corredor-mes', txt: T('— Ainda falta um mês. Muita coisa acontece em um mês.', '— There’s still a month. A lot can happen in a month.'),
-            resultado: [T('Ela vira devagar.', 'She turns slowly.'), T('— O que você está fazendo, Laura?', '— What are you doing, Laura?'), T('Eu não respondo.', 'I don’t answer.')] },
+            resultado: [T('Ela vira devagar.', 'She turns slowly.'), T('— O que você está fazendo, Laura?', '— What are you doing, Laura?'), T('Eu não respondo. Ela espera mais um pouco, tira a mão do vidro e vai embora.', 'I don’t answer. She waits a little longer, takes her hand off the glass, and leaves.')] },
           { id: 'bom', afeto: -2, peso: 1, lagrimas: true, voz: 'corredor-bom', travaSe: (st) => faixa(st) === 'semnome', travaTxt: T('Não para ela. Não agora.', 'Not to her. Not now.'),
             txt: T('— Joseph é um bom cavaleiro.', '— Joseph is a good knight.'),
             resultado: [T('Ela tira a mão do vidro.', 'She takes her hand off the glass.'), T('— É. Todo mundo diz.', '— Yes. Everyone says so.'), T('E vai embora.', 'And she leaves.')] },
@@ -689,7 +692,7 @@ window.LIVRO = {
     { id: 'c04', zona: 'laranjal', fundo: { video: 'assets/video/laranjal-duelo.mp4', img: 'assets/images/laranjal-cruzado.jpg', kb: 'none', foco: '50% 45%', focoRetrato: '40% 45%', dim: .5, clima: 'poeira-azul' }, pulso: .5,
       cena: 'assets/video/laranjal-duelo.mp4',
       texto: [
-        T('Simon gosta de se vangloriar dizendo que Anthony, o Mestre das Armas, sempre o elogia. Chama até de prodígio. Acho estranho, porque para mim é fácil demais. Só lutei com ele a vida inteira, mas prevejo cada movimento seu sem esforço. Ele tem força de verdade, e mesmo assim nunca me acerta.', 'Simon likes to brag that Anthony, the Master of Arms, always praises him, even calls him a prodigy. I find that strange, because for me it’s far too easy. I’ve only ever fought him, my whole life, and yet I predict his every move without effort. He truly has strength, and he still never lands a hit on me.'),
+        T('Simon gosta de se vangloriar dizendo que Anthony, o Mestre das Armas, sempre o elogia. Chama até de prodígio. Acho estranho, porque para mim é fácil demais. Só lutei com ele a vida inteira, mas prevejo cada movimento seu sem esforço. Ele tem força de verdade e nunca me acertou.', 'Simon likes to brag that Anthony, the Master of Arms, always praises him, even calls him a prodigy. I find that strange, because for me it’s far too easy. I’ve only ever fought him, my whole life, and yet I predict his every move without effort. He has real strength, and he has never landed a hit on me.'),
         T('Os pés dele batem no chão de pedra empoeirado do laranjal vazio em passos largos e previsíveis: primeiro o esquerdo, arrastando de leve, depois o direito, que gira o quadril para ganhar impulso. É um movimento que aprendeu com Anthony. O Mestre das Armas já me ensinou muita coisa através de Simon, sem nunca saber disso.', 'His feet strike the dusty stone floor of the empty orangery in wide, predictable steps: left foot first, dragging slightly, then the right, which turns the hip for momentum. It’s a movement he learned from Anthony. The Master of Arms has taught me a great deal, through Simon, without ever knowing it.'),
         T('Quando o pé esquerdo arrasta, ele vai descer de cima. Quando o ombro direito cai, vem uma estocada reta. Quando os joelhos dobram de repente, ele quer as minhas pernas.', 'When the left foot drags, he’s coming down from above. When the right shoulder drops, a straight thrust is coming. When his knees suddenly bend, he wants my legs.'), // NOVO (ensina o jogo)
       ],
@@ -789,7 +792,7 @@ window.LIVRO = {
         T('Volto para o quarto antes do primeiro sino. A cadeira está virada para a janela, do jeito que sempre fica.', 'I’m back in my room before the first bell. The chair is turned toward the window, the way it always is.'),
         se((st) => st.f.brancarda, T('Ponho a brancarda dentro do livro de etiqueta, entre duas páginas que nunca vou reler.', 'I press the whitebloom inside the etiquette book, between two pages I’ll never read again.')),
         (st) => (st.escolhas.lenco === 'guardar'
-          ? T('Desenrolo da mão o lenço de Justine. A bolha abriu por baixo dele: no canto, ao lado do J, uma mancha vermelha.', 'I unwind Justine’s handkerchief from my hand. The blister opened under it: in the corner, beside the J, a red stain.')
+          ? T('Desenrolo da mão o lenço de Justine. A bolha sangrou por baixo dele: no canto, ao lado do J, uma mancha vermelha.', 'I unwind Justine’s handkerchief from my hand. The blister bled under it: in the corner, beside the J, a red stain.')
           : (st.duelo && st.duelo.maos)
             ? T('A bolha da palma abriu. Lavo a mão na bacia, e a água fica rosada.', 'The blister on my palm has opened. I wash my hand in the basin, and the water turns pink.')
             : null), // NOVO (o lenço protegeu a mão no duelo; sem ele, a bolha abre)
