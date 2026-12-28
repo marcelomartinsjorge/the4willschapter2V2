@@ -210,6 +210,7 @@ let bgKey = '';
 const resolveFundo = (p) => (st.fundoPag && st.fundoPag[p.id]) || (typeof p.fundo === 'function' ? p.fundo(st) : p.fundo);
 function setFundo(f, anda) { // anda: o leitor acabou de tocar (a cena viva corre); sem ele, ela já aparece terminada
   if (!f) return; const key = JSON.stringify(f); if (key === bgKey) return; bgKey = key;
+  if (P[st.i] && P[st.i].esconderijo && window.ESCONDERIJO) window.ESCONDERIJO.carrega(); // v34 · as imagens do jogo chegam enquanto se lê
   const VIVA = window.CENA_VIVA; if (VIVA) { VIVA.desmonta(); if (f.preve) VIVA.preve(f.preve, leve); }
   const layer = document.createElement('div');
   layer.className = 'bgl kb-' + (f.kb || 'in') + (f.tint ? ' tint-' + f.tint : '') + (f.retrato ? ' retrato' : '');
@@ -865,7 +866,7 @@ const MG = {
   // ---------- o duelo com Simon (ver duelo.js)
   esconderijo(p) {
     const o = abreOverlay('esconderijo');
-    return window.ESCONDERIJO.start(o, { lang: LANG, A, peso: st.peso, video: p.esconderijo.video, img: p.esconderijo.img }).then((res) => {
+    return window.ESCONDERIJO.start(o, { lang: LANG, A }).then((res) => {
       st.esconderijo = res;
       const id = res.venceu ? 'escondidos' : 'descobertos';
       st.escolhas.ronda = id; if (!res.venceu) aplicar({ flag: 'visto' }); else aplicar({ flag: 'estatua' });
@@ -902,10 +903,10 @@ const MG = {
         <div class="es-tut" aria-hidden="true"><svg class="mao" viewBox="0 0 40 48"><path d="M15 26V7a3.5 3.5 0 0 1 7 0v13l9.5 2.2c2.6.6 4.2 3.1 3.7 5.7l-2.6 12.6A5 5 0 0 1 27.7 44H18a5 5 0 0 1-4-2l-7.4-9.6a3.3 3.3 0 0 1 4.9-4.4z"/></svg><svg class="vela" viewBox="0 0 20 48"><path d="M10 2c3 4 4 7 0 11-4-4-3-7 0-11z"/><rect x="5" y="16" width="10" height="30" rx="2"/></svg></div>
         <div class="es-fim"><p></p><button class="cta">${U('prox')}</button></div>`;
       const vela = o.querySelector('.es-vela i'), chama = o.querySelector('.es-chama'), leitura = o.querySelector('.es-leitura'), card = o.querySelector('.es-card');
-      let aberto = null, t0 = 0, raf = 0, acabou = false, revela = [];
+      let aberto = null, t0 = 0, raf = 0, acabou = false, revela = [], correndo = false;
       const fecha = () => { leitura.classList.remove('on'); aberto = null; Sensa.quente(false); revela.forEach(clearTimeout); revela = []; o.querySelectorAll('.es-it').forEach((b) => b.classList.remove('aberto')); };
       const abre = (it, b) => {
-        if (acabou) return; fecha(); aberto = it.id; b.classList.add('aberto', 'lido'); leu.add(it.id);
+        if (acabou) return; if (!correndo) { correndo = true; comeca(); } fecha(); aberto = it.id; b.classList.add('aberto', 'lido'); leu.add(it.id);
         if (it.flag) st.f[it.flag] = true;
         A.sfx('pagina', .25, () => A.hiss(.25, 2600, .7, .04));
         const img = it.img ? val(it.img) : null; const im = card.querySelector('.es-img');
@@ -937,7 +938,7 @@ const MG = {
         fim.querySelector('.cta').onclick = () => { fechaOverlay(); resolve(); };
       };
       const comeca = () => { o.querySelector('.es-tut').classList.add('some'); t0 = performance.now(); raf = requestAnimationFrame(anda); A.sfx('pena-papel', .2); };
-      if (!st.f.tutEstudo) { st.f.tutEstudo = true; o.querySelector('.es-tut').classList.add('on'); setTimeout(comeca, 2600); } else setTimeout(comeca, 500);
+      if (!st.f.tutEstudo) { st.f.tutEstudo = true; o.querySelector('.es-tut').classList.add('on'); setTimeout(() => o.querySelector('.es-tut').classList.add('some'), 2600); } // v34 · a vela só começa a queimar quando o leitor abre o primeiro item
     });
   },
 
@@ -962,7 +963,8 @@ const MG = {
         const embaralha = q.ops.map((t, i) => ({ t, i })).sort(() => Math.random() - .5);
         ops.innerHTML = embaralha.map((x) => `<button class="opt" data-i="${x.i}">${esc(tr(x.t))}</button>`).join('');
         const reduzQ = (matchMedia('(prefers-reduced-motion: reduce)').matches ? 1.4 : 1) * (IS_TOUCH ? 1.25 : 1); // v29 · toque: a mão da Justine sobe 25% mais devagar
-        const t0 = performance.now() + 1200, dur = q.justine * 1000 * reduzQ; let fechado = false; // Justine também lê a pergunta antes de erguer a mão
+        const palavras = [q.q, ...q.ops].map((t) => tr(t)).join(' ').split(/\s+/).length; // v34 · ninguém levanta a mão antes de dar tempo de ler
+        const t0 = performance.now() + 1200 + palavras * 260, dur = q.justine * 1000 * reduzQ; let fechado = false; // Justine também lê a pergunta antes de erguer a mão
         const durs = { justine: dur, cecily: dur * (1.35 + Math.random() * .45), maud: dur * (1.35 + Math.random() * .45) };
         if (k === surpresa.k) durs[surpresa.g] = dur * (.5 + Math.random() * .15);
         const fora = new Set(); // quem já levantou a mão e errou nesta pergunta
@@ -1127,6 +1129,7 @@ function pontosDuelo(d) {
 }
 function pontosEsconderijo(e) {
   if (!e) return 0;
+  if (e.jogo === 'ar') return Math.max(0, Math.round(1700 * e.limpas - 1200 * e.arfadas + (e.venceu ? 8000 : 0) + 6000 * (1 - e.luzMax))); // v34 · sem respirar: paradas em silêncio (mesmo teto do jogo antigo)
   const p = 600 * e.firmes + 150 * e.quase - 200 * e.falhas - 150 * e.fora + 4000 * e.holdsOk - 1500 * e.holdsFail
     + (e.venceu ? 8000 : 0) + Math.max(0, 150 - e.bpmFinal) * 80;
   return Math.max(0, Math.round(p));

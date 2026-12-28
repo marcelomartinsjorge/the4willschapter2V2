@@ -455,3 +455,13 @@ Testes (emulador): 40 páginas em PT e EN sem erro; temporizador de 600 ms com 1
 - **`fundo` novo:** `viva` (nome da cena) e `preve` (carrega antes). `taca.fundoDepois` e `pensa.dizer.fundo` também aceitam fundo.
 - **Depois do "Continuar" de uma cena viva,** o painel rola até o texto novo se ele não couber.
 - **Taça (d04):** mão parada agora derrama sempre (antes, 11 a 17 vezes em 100 não derramava). O primeiro toque desliga esse empurrão, freia o vinho e deixa o balanço 20% mais leve. O balanço ficou igual em telas de 60 e 120 Hz.
+
+## v34 · sem respirar, o duelo gasta chão, e textos
+
+- **O esconderijo (c02) é outro jogo:** `esconderijo.js` refeito ("Sem respirar"). Segurar prende o ar, soltar respira; andando, as botas cobrem o som; parado, ele ouve; cada som traz a luz para mais perto da Laura. Regras (`cria`, `passo`) separadas do desenho. Lição com o relógio parado. Imagens em `assets/images/esconderijo/` (22 quadros do gesto, 2 do guarda, 3 da tocha, recortados do vídeo). Som pelo `A.ctx`/`A.master` do livro. Nada mudou para outros capítulos: `ronda` (`escondidos`/`descobertos`), `visto`, `estatua`.
+- **Resultado novo:** `st.esconderijo = { jogo: 'ar', venceu, paradas, limpas, arfadas, luzMax }`. `pontosEsconderijo` lê os dois formatos (saves antigos continuam valendo).
+- **Sem uso agora:** `assets/video/esconderijo.*`, `assets/images/esconderijo.jpg` e a versão leve. Podem ficar.
+- **O duelo gasta chão:** cada desvio tira 1 de 3 lajes; aparar devolve 1; tocar o Simon devolve todas. Sem chão, a janela de desviar cai a 30%, menos no golpe das pernas. `--recuo` move fundo e caixotes (`duelo/caixotes.webp`, recorte de `laranjal-largo.jpg`). No PC as janelas ficaram 18% maiores.
+- **Regras do duelo, uma por vez:** saíram do painel. Cada uma aparece quando acontece pela primeira vez; o primeiro golpe do Simon espera o "Em guarda". Quem tenta de novo não vê as lições outra vez.
+- **Estudo:** a vela só começa quando o leitor abre o primeiro item. **Perguntas:** a mão da Justine espera 1,2 s mais 0,26 s por palavra.
+- **Textos (aprovados em 28/12/2026):** `claude/CAP2_v34_APLICADO.md` no Projeto. Nenhuma linha dublada mudou.

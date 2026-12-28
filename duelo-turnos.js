@@ -17,9 +17,10 @@ const TX = {
   pt: {
     titulo: 'O Laranjal', sub: 'Antes da alvorada. Três toques vencem.',
     regras: [
-      ['Seu turno', 'escolha o golpe e acerte o tempo quando o anel fechar'],
-      ['Turno dele', 'Simon avisa com o corpo. Desviar é mais fácil; aparar devolve o golpe'],
-      ['O coração', 'quanto mais alto, menos tempo para responder. Respirar acalma'],
+      'Escolha o golpe e acerte o tempo quando o anel fechar.',
+      'Simon avisa com o corpo. Desviar é mais fácil; aparar devolve o golpe.',
+      'Quanto mais alto o coração, menos tempo para responder. Respirar acalma.',
+      'Cada desvio é um passo para trás. Aparar devolve o passo.',
     ],
     comecar: 'Em guarda', teclas: 'Teclado: 1 a 4 escolhem · Espaço golpeia · ↑ apara · ↓ desvia.',
     fala0: '— Você vai ver, irmã.',
@@ -33,6 +34,7 @@ const TX = {
     agora: 'Agora', desviar: 'Desviar', aparar: 'Aparar',
     perfeito: 'Perfeito', bom: 'Entrou', errou: 'Ele defende', cedo: 'Cedo demais', tarde: 'Tarde demais',
     desviou: 'Desviou', aparou: 'Aparado', contra: 'Aparado. Ele perde o pé.', acertou: 'Simon acerta', pernas: 'Não dá para aparar nas pernas',
+    semChao: 'Sem chão para recuar',
     simonVem: 'Simon ataca.', furia: 'Simon perde a paciência.', mordeu: 'Ele morde a finta.',
     intencao: { alto: 'Ele vai vir por cima.', estocada: 'Ele vai estocar.', baixo: 'Ele vai buscar as pernas.' },
     peDeTras: 'O pé de trás.', sinal: { alto: 'O pé arrasta: vem de cima.', estocada: 'O ombro cai: vem a estocada.', baixo: 'Os joelhos dobram: só desviar.' }, respirou: 'Laura respira. O coração desce.',
@@ -41,16 +43,17 @@ const TX = {
     guarda: 'Guarda', toques: 'Toques', coracao: 'Coração', marcas: 'Marcas',
     venceu: 'Você venceu Simon.', marcasFim: 'Você venceu Simon, mas ele te acertou.', deixou: 'Você deixou Simon ganhar.', perdeu: 'Simon venceu.',
     perdeuSub: 'Não pode ser assim. Falta um mês.',
-    motivo: { cedo: 'Eu me mexi antes dele. Preciso esperar o golpe vir.', tarde: 'Eu vi o golpe e demorei.', parada: 'Fiquei parada. Desviar é mais fácil que aparar.', pernas: 'Ele veio nas pernas, e eu tentei aparar. Ali, só desviando.' }, // v30
+    motivo: { cedo: 'Eu me mexi antes dele. Preciso esperar o golpe vir.', tarde: 'Eu vi o golpe e demorei.', parada: 'Fiquei parada. Desviar é mais fácil que aparar.', pernas: 'Ele veio nas pernas, e eu tentei aparar. Ali, só desviando.', chao: 'Não tinha mais chão atrás de mim. Eu precisava aparar.' }, // v30
     seguir: 'Continuar', denovo: 'Tentar de novo',
     nervo: 'O coração já chega acelerado. As janelas começam mais estreitas.',
   },
   en: {
     titulo: 'The Orangery', sub: 'Before dawn. Three touches win.',
     regras: [
-      ['Your turn', 'pick a move and hit the timing when the ring closes'],
-      ['His turn', 'Simon warns you with his body. Dodging is easier; parrying strikes back'],
-      ['Your heart', 'the higher it runs, the less time you have. Breathing calms it'],
+      'Pick a move and hit the timing when the ring closes.',
+      'Simon warns you with his body. Dodging is easier; parrying strikes back.',
+      'The higher your heart runs, the less time you have. Breathing calms it.',
+      'Every dodge is a step back. A parry wins the step back.',
     ],
     comecar: 'En garde', teclas: 'Keyboard: 1 to 4 choose · Space strikes · ↑ parries · ↓ dodges.',
     fala0: '— You’ll see, sister.',
@@ -64,6 +67,7 @@ const TX = {
     agora: 'Now', desviar: 'Dodge', aparar: 'Parry',
     perfeito: 'Perfect', bom: 'It lands', errou: 'He blocks it', cedo: 'Too soon', tarde: 'Too late',
     desviou: 'Dodged', aparou: 'Parried', contra: 'Parried. He loses his footing.', acertou: 'Simon lands it', pernas: 'You can’t parry at the legs',
+    semChao: 'No room to step back',
     simonVem: 'Simon attacks.', furia: 'Simon loses his patience.', mordeu: 'He bites on the feint.',
     intencao: { alto: 'He’ll come from above.', estocada: 'He’ll thrust.', baixo: 'He’ll go for the legs.' },
     peDeTras: 'The back foot.', sinal: { alto: 'His foot drags: from above.', estocada: 'His shoulder drops: the thrust.', baixo: 'His knees bend: dodge only.' }, respirou: 'Laura breathes. Her heart slows.',
@@ -72,7 +76,7 @@ const TX = {
     guarda: 'Guard', toques: 'Touches', coracao: 'Heart', marcas: 'Marks',
     venceu: 'You beat Simon.', marcasFim: 'You beat Simon, but he landed a hit.', deixou: 'You let Simon win.', perdeu: 'Simon won.',
     perdeuSub: 'It can’t go like this. A month left.',
-    motivo: { cedo: 'I moved before he did. I have to wait for the strike to come.', tarde: 'I saw the strike and took too long.', parada: 'I stood still. Dodging is easier than parrying.', pernas: 'He went for my legs, and I tried to parry. Down there, I can only dodge.' }, // v30
+    motivo: { cedo: 'I moved before he did. I have to wait for the strike to come.', tarde: 'I saw the strike and took too long.', parada: 'I stood still. Dodging is easier than parrying.', pernas: 'He went for my legs, and I tried to parry. Down there, I can only dodge.', chao: 'There was no floor left behind me. I had to parry.' }, // v30
     seguir: 'Continue', denovo: 'Try again',
     nervo: 'Her heart is already racing. The windows start narrower.',
   },
@@ -98,7 +102,8 @@ function start(root, opts) {
     root.innerHTML = `
       <div class="dl-bg" style="background-image:url('${opts.fundo}')"></div>
       <div class="dt-palco">
-        <div class="dt-chao"></div>
+        <div class="dt-chao"><span class="dt-lajes"><i></i><i></i><i></i></span></div>
+        <img class="dt-caixotes" src="assets/images/duelo/caixotes.webp" alt="">
         <div class="dt-fig dt-simon"><img alt=""></div>
         <div class="dt-fig dt-laura"><img alt=""></div>
         <div class="dt-anel" hidden><i></i><b></b></div>
@@ -114,7 +119,6 @@ function start(root, opts) {
       </div>
       <div class="dl-tela on dt-intro">
         <h2>${T.titulo}</h2><p class="dl-sub">${T.sub}</p>
-        <ul class="dt-regras">${T.regras.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
         ${bpm0 >= 96 ? `<p class="dt-nervo">${T.nervo}</p>` : ''}
         <button class="cta dl-go">${T.comecar}</button>
         <p class="dt-teclas">${T.teclas}</p>
@@ -125,7 +129,7 @@ function start(root, opts) {
 
     // ---- estado
     const S = { toques: 0, sofridos: 0, leituras: 0, maxCombo: 0, combo: 0, aparos: 0, fintasLidas: 0, maos: 0, perfeitos: 0 };
-    let primeiroGolpe = true; let guarda = 100, bpm = bpm0, fase = 1, intencao = null, acabou = false; const sinaisVistos = new Set(); let derrotas = opts.derrotas || 0;
+    let primeiroGolpe = true; let guarda = 100, bpm = bpm0, fase = 1, intencao = null, acabou = false; const sinaisVistos = new Set(), ditas = new Set(); let chao = 3; let derrotas = opts.derrotas || 0;
     let musica = null, entrada = null, ultimoAlvo = 0, ultimoTipo = ''; // entrada: o que o jogo espera agora (função que recebe 'golpe' | 'aparar' | 'desviar')
 
     // ---- sprites
@@ -158,6 +162,11 @@ function start(root, opts) {
     const treme = (el) => { if (reduz) return; el.classList.remove('treme'); void el.offsetWidth; el.classList.add('treme'); };
     const clarao = (cor) => { const f = document.createElement('div'); f.className = 'dt-clarao ' + cor; palco.appendChild(f); setTimeout(() => f.remove(), 420); };
 
+    // ---- v34 · o chão: cada desvio é um passo para trás; aparar devolve um, tocar o Simon devolve todos
+    const poeChao = (n) => { chao = clamp(n, 0, 3); root.style.setProperty('--recuo', 3 - chao); root.querySelectorAll('.dt-lajes i').forEach((l, i) => l.classList.toggle('perdida', i < 3 - chao)); };
+    // as regras vêm uma por vez, na primeira vez em que cada coisa acontece
+    const licao = (n) => { if (ditas.has(n) || derrotas) return null; ditas.add(n); return T.regras[n]; };
+
     // ---- som
     const som = {
       aco() { A && A.sfx && A.sfx(opts.madeira ? 'espada-madeira' : 'espada-aco', .55, () => A.tone && A.tone(opts.madeira ? 320 : 1900, .25, 'triangle', .05)); },
@@ -171,7 +180,7 @@ function start(root, opts) {
     // ---- janelas de tempo (o coração as estreita)
     const janela = () => {
       const x = clamp((bpm - 76) / 70, 0, 1);
-      const f = (opts.toque ? 1.35 : 1) * [1, 1.15, 1.35, 1.55][Math.min(3, opts.derrotas || 0)]; // v30 · toque e derrotas alargam a janela de verdade
+      const f = (opts.toque ? 1.35 : 1.18) * [1, 1.15, 1.35, 1.55][Math.min(3, opts.derrotas || 0)]; // v30 · toque e derrotas alargam a janela de verdade
       return { aparar: (125 - 60 * x) * f, desviar: (240 - 95 * x) * f, perfeito: (85 - 30 * x) * f, bom: (185 - 55 * x) * f };
     };
 
@@ -205,7 +214,8 @@ function start(root, opts) {
 
     // ---- o menu de golpes (estilo Pokémon)
     const menu = () => new Promise((res) => {
-      msg(intencao ? T.pergunta + ' ' + T.intencao[intencao] : T.pergunta);
+      const aula = licao(0) || (chao < 3 && licao(3)) || (bpm >= bpm0 + 18 && licao(2));
+      msg((aula ? aula + ' ' : '') + (intencao ? T.pergunta + ' ' + T.intencao[intencao] : T.pergunta));
       cmd.className = 'dt-cmd menu';
       const ids = ['estocada', 'corte', 'finta', 'respirar'];
       cmd.innerHTML = ids.map((id, i) => `<button class="dt-gl" data-g="${id}"><b><kbd>${i + 1}</kbd>${T.golpes[id][0]}</b><span>${T.golpes[id][1]}</span></button>`).join('');
@@ -213,7 +223,7 @@ function start(root, opts) {
       cmd.querySelectorAll('.dt-gl').forEach((b) => (b.onclick = () => escolhe(b.dataset.g)));
       entradaMenu = (n) => { if (ids[n]) escolhe(ids[n]); };
     });
-    let entradaMenu = null;
+    let entradaMenu = null, pronto = null;
 
     // ---- turno de Laura
     const golpeLaura = async (beats) => {
@@ -256,7 +266,7 @@ function start(root, opts) {
       const r = await aguarda(alvo, j.bom + 40, ['golpe']); someAnel(); limpaCmd();
       if (r.tipo && Math.abs(r.dt) <= j.bom + 40) {
         pose('laura', 'tocar', 80); pose('simon', 'atingido', -12); som.toque(); clarao('ouro'); S.toques++; mostra(T.toque, 'ouro grande'); hud();
-        await espera(900); msg(T.maisUma); await espera(1300); guarda = 100; fase = Math.min(3, fase + 1); musica && musica.fase(fase); parado(); hud(); return 'toque';
+        await espera(900); msg(T.maisUma); await espera(1300); guarda = 100; poeChao(3); fase = Math.min(3, fase + 1); musica && musica.fase(fase); parado(); hud(); return 'toque';
       }
       mostra(T.escapou, 'ruim'); guarda = 34; hud(); await espera(500); parado(); return 'escapou';
     };
@@ -266,6 +276,12 @@ function start(root, opts) {
       const at = ATAQUES[tipo];
       let dur = at.dur * [1, .88, .78][fase - 1] * pressa * (intencao === tipo ? 1.25 : 1);
       pose('simon', at.aviso, -4); som.passo();
+      const aviso = licao(1);
+      if (aviso) { // o primeiro golpe espera no ar até o leitor dizer que está pronto
+        msg(aviso); cmd.className = 'dt-cmd acao'; cmd.innerHTML = `<button class="dt-bt pronto"><span>${T.comecar}</span></button>`;
+        await new Promise((ok) => { const vai = (e) => { e && e.preventDefault(); entradaMenu = null; pronto = null; ok(); }; pronto = vai; cmd.firstChild.onclick = vai; });
+        limpaCmd(); msg(T.simonVem); await espera(260);
+      }
       // o aviso do corpo: na primeira vez de cada um, a palavra acompanha a pose (e dá um respiro). Quem leu a janela no estudo vê a palavra a luta inteira.
       if (!sinaisVistos.has(tipo) || opts.janela) { mostra(T.sinal[tipo], 'dica'); if (!sinaisVistos.has(tipo)) dur += 200; sinaisVistos.add(tipo); }
       if (primeiroGolpe) { primeiroGolpe = false; if (opts.abertura === 'ir') dur *= 1.18; } // v28 · quem foi primeiro pega o Simon ainda se firmando
@@ -273,7 +289,8 @@ function start(root, opts) {
       if (derrotas >= 2 && i0) dur *= 1.1; // a partir da terceira tentativa, o primeiro golpe do turno vem um pouco mais devagar
       botoesAcao([['desviar', T.desviar, '↓'], ['aparar', T.aparar, '↑']]);
       const alvo = anelEm(figL, .55, .4, dur, 'def ' + tipo);
-      const j = janela();
+      const j = janela(), encostada = chao <= 0 && tipo !== 'baixo'; // nas pernas o pulo não precisa de chão
+      const largura = j.desviar * (encostada ? .3 : 1); if (encostada) { const bd = cmd.querySelector('.desviar'); bd && bd.classList.add('sem-chao'); }
       const r = await aguarda(alvo, j.desviar, ['desviar', 'aparar']); someAnel(); limpaCmd();
       pose('simon', at.golpe, -70);
       const d = Math.abs(r.dt);
@@ -282,10 +299,12 @@ function start(root, opts) {
       if (r.tipo === 'aparar' && !cedo && d <= j.aparar) {
         pose('laura', 'aparar', 4); som.aco(); clarao('azul');
         const c = tipo === 'alto' ? 36 : 18; guarda -= c; S.aparos++; S.leituras++; bpm = Math.max(68, bpm - 4);
-        mostra(tipo === 'alto' ? T.contra : T.aparou, 'azul'); treme(figS); return 'ok';
+        mostra(tipo === 'alto' ? T.contra : T.aparou, 'azul'); treme(figS); poeChao(chao + 1); return 'ok';
       }
-      if (r.tipo === 'desviar' && !cedo && d <= j.desviar) {
-        pose('laura', tipo === 'estocada' ? 'inclinar' : 'recuar', -30); som.passo(); S.leituras++; mostra(T.desviou); return 'ok';
+      if (r.tipo === 'desviar' && !cedo && d <= j.desviar && d > largura) { pose('laura', 'atingida', -6); som.dor(); clarao('vermelho'); treme(figL); mostra(T.semChao, 'ruim'); S.motivo = 'chao'; S.semResposta = 0; return 'hit'; }
+      if (r.tipo === 'desviar') poeChao(chao - 1);
+      if (r.tipo === 'desviar' && !cedo && d <= largura) {
+        pose('laura', tipo === 'estocada' ? 'inclinar' : 'recuar', -30); som.passo(); S.leituras++; mostra(chao ? T.desviou : T.semChao, chao ? '' : 'dica'); return 'ok';
       }
       pose('laura', 'atingida', -16); som.dor(); clarao('vermelho'); treme(figL); mostra(cedo ? T.cedo : (r.tipo ? T.tarde : T.acertou), 'ruim'); S.motivo = cedo ? 'cedo' : r.tipo ? 'tarde' : 'parada'; S.semResposta = r.tipo ? 0 : performance.now(); return 'hit';
     };
@@ -366,6 +385,7 @@ function start(root, opts) {
       if (e.repeat) return;
       if (['ArrowUp', 'ArrowDown', 'w', 'W', 's', 'S'].includes(e.key)) atrasou();
       const k = e.key;
+      if (pronto && (k === ' ' || k === 'Enter')) { e.preventDefault(); pronto(); return; }
       if (entradaMenu && /^[1-4]$/.test(k)) { e.preventDefault(); entradaMenu(+k - 1); return; }
       if (!entrada) return;
       if (k === ' ' || k === 'Enter') { e.preventDefault(); entrada('golpe'); }
@@ -376,7 +396,7 @@ function start(root, opts) {
     // tocar no palco também golpeia (no celular é o gesto natural)
     palco.addEventListener('pointerdown', () => { entrada && entrada('golpe'); });
 
-    parado(); hud();
+    parado(); hud(); poeChao(3);
     $('.dl-go').onclick = async () => {
       $('.dt-intro').classList.remove('on');
       msg(T.fala0); som.sino();
@@ -384,7 +404,7 @@ function start(root, opts) {
       await espera(1800);
       luta();
     };
-    window.__DUELO = { S, get guarda() { return guarda; }, set guarda(v) { guarda = v; hud(); }, get bpm() { return bpm; }, get entrada() { return entrada; }, get menu() { return entradaMenu; }, get alvo() { return ultimoAlvo; }, get tipo() { return ultimoTipo; }, get acabou() { return acabou; } };
+    window.__DUELO = { S, get chao() { return chao; }, get pronto() { return pronto; }, get guarda() { return guarda; }, set guarda(v) { guarda = v; hud(); }, get bpm() { return bpm; }, get entrada() { return entrada; }, get menu() { return entradaMenu; }, get alvo() { return ultimoAlvo; }, get tipo() { return ultimoTipo; }, get acabou() { return acabou; } };
   });
 }
 window.DUELO = { start, modo: 'turnos', antigo: ANTIGO };
