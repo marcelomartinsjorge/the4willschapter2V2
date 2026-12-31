@@ -379,13 +379,10 @@ function render(dir = 1) {
   const narr = narrOf(p);
   const narrTag = p.narracaoLang && p.narracaoLang !== LANG ? ` (${p.narracaoLang.toUpperCase()})` : '';
   if (narr) extras.insertAdjacentHTML('beforeend', `<button class="chip" id="narr"><i class="eq"></i>${U('ouvir')}${narrTag}</button>`);
-  const cena = typeof p.cena === 'function' ? p.cena(st) : p.cena;
-  if (cena) extras.insertAdjacentHTML('beforeend', `<button class="chip" id="cena">${U('cena')}</button>`);
   if (narr) {
     ligaNarr(p, narr);
     if (A.ctx && A.on && dir >= 0) { if (p.quadro) txt.classList.add('falando'); later(() => { const b = $('#narr'); if (b && P[st.i] === p && !A.narr) b.click(); }, p.vozAtraso || 700); }
   } else if (p.vozAuto && dir >= 0) { const v = typeof p.vozAuto === 'function' ? p.vozAuto(st) : p.vozAuto; fala(v, p.vozAtraso != null ? p.vozAtraso : (txt.children.length * .35 + 1.2) * 1000); }
-  if (cena) $('#cena').onclick = () => verCena(cena);
   if (p.efeito && !st.feitos['ef:' + p.id]) { st.feitos['ef:' + p.id] = 1; const ef = p.efeito; if (ef.flag) st.f[ef.flag] = true; if (ef.peso) later(() => mudaPeso(ef.peso), 1200); }
   if (p.quieto) renderQuieto(p);
   let livre = true;
@@ -690,11 +687,6 @@ function renderDialogo(p) {
 }
 
 // ----- vídeo em tela cheia
-function verCena(src) {
-  const m = $('#cenaModal'), v = $('#cenaV'); v.src = vsrc(src); m.classList.add('show'); A.duck(true); v.play().catch(() => {});
-  const close = () => { v.pause(); m.classList.remove('show'); A.duck(false); };
-  $('#cenaClose').onclick = close; v.onended = close;
-}
 
 // ---------------------------------------------------------------- minijogos e momentos de jogo
 const overlay = $('#mg');

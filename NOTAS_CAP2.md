@@ -486,3 +486,4 @@ Testes (emulador): 40 páginas em PT e EN sem erro; temporizador de 600 ms com 1
 - As três cenas de b04 (`lenco-na-mao`, `justine-pega-mao`, `lenco-deixado`) rodam uma vez, com o texto sempre à esquerda. `prece-espera` é um ciclo com as mãos juntas: quem aperta é o jogador.
 - Imagens feitas do que já existia: `lenco-mancha`, `botas-porta`, `cao-velho`.
 - Sem som de garfo e sem som de pão, por decisão do autor.
+- Sem botão "Ver a cena": os vídeos só acontecem dentro da própria cena, por decisão do autor.

@@ -70,7 +70,6 @@ const CHEGOU = new Set([
   const b1e = pag('b01e').texto[0], nLousa = (st) => ((st.aula || {}).venceu === 'laura' ? 2 : 1);
   const sinais = ['pe-arrasta', 'ombro-cai', 'joelhos-dobram'].every(tem);
   const duelo = (o) => (st) => (st.f.arsenalTrancado ? vid('laranjal-duelo-azul', Object.assign({ img: I + 'laranjal-azul-cruzado-madeira.jpg', foco: '50% 45%', focoRetrato: '40% 45%', dim: .45, clima: 'poeira-azul' }, o)) : arma('azul-cruzado', o)(st));
-  pag('c04').cena = (st) => (st.f.arsenalTrancado ? 'assets/video/laranjal-duelo-azul.mp4' : null); // o vídeo tem espadas de madeira
   const escuro = img('quarto-escuro', { foco: '45% 45%', dim: .35 }), quarto = (o) => img('quarto-vela', Object.assign({ foco: '55% 45%', dim: .38 }, o));
 
   // em que segundo a voz começa cada frase; sem isso, o livro estima pelo tamanho do texto
