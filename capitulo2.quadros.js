@@ -83,7 +83,7 @@ const CHEGOU = new Set([
   const Q = {
     // telas que já tinham voz e cabem inteiras: só ganham o texto que acende
     abre: [
-      { zona: 'laranjal', texto: T('abre', 0), fundo: img('abre-noite', { empurra: -26, lado: 'dir', foco: '50% 70%', dim: .3, clima: 'poeira-azul' }), sfx: [['espada-aco', 350, .4]], voz: 'abre-noite', vozAtraso: 1500 },
+      { zona: 'laranjal', texto: T('abre', 0), fundo: vid('laranjal-duelo', { empurra: -26, lado: 'dir', foco: '50% 70%', focoRetrato: '44% 50%', dim: 0 }), sfx: [['espada-madeira', 350, .4]], voz: 'abre-noite', vozAtraso: 1500 },
       { zona: 'alfaiataria', texto: T('abre', 1), fundo: img('espelho-antes', { foco: '80% 40%', focoRetrato: '74% 40%', dim: .3 }), voz: 'abre-dia', vozAtraso: 900 },
       { zona: 'alfaiataria', texto: T('abre', 2), fundo: img('maos-calos-abertas', { foco: '50% 100%', focoRetrato: '50% 80%', kb: 'none', dim: .2, lado: undefined }), centro: true, voz: 'abre-maos', vozAtraso: 700,
         seq: [{ maos: { botao: N('Fechar as mãos', 'Close my hands'), dica: N('Clique e segure, ou segure a barra de espaço.', 'Click and hold, or hold the space bar.'), dicaToque: N('Toque e segure.', 'Touch and hold.') } }] },

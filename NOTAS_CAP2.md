@@ -496,3 +496,4 @@ Testes (emulador): 40 páginas em PT e EN sem erro; temporizador de 600 ms com 1
 ## v40 · a abertura da Laura (31/12)
 - Página `abre`, em três quadros, antes da Parte I (`capitulo2.quadros.js`). O gesto é `seq: [{ maos }]` (`maosEtapa` em livro.js).
 - b01a: linha da orelha trocada pela versão aprovada.
+- v41: a primeira tela da abertura usa o vídeo original `laranjal-duelo` (madeira, noite), sem escurecer e sem poeira por cima; o som é `espada-madeira`. A imagem `abre-noite` saiu.
