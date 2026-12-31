@@ -15,7 +15,7 @@ const H264 = !!document.createElement('video').canPlayType('video/mp4; codecs="a
 const vsrc = (u) => (H264 || !/\.mp4$/.test(u) ? u : u.replace(/\.mp4$/, '.webm'));
 // v29 · celular: tela estreita ou baixa recebe a versão leve (1280 px, WebP) das imagens grandes
 const TELA_PEQ = matchMedia('(max-width: 900px), (max-height: 500px)').matches;
-const LEVES = new Set(["prece-espera.jpg", "lenco-na-mao.jpg", "lenco-deixado.jpg", "lenco-mancha.jpg", "botas-porta.jpg", "cao-velho.jpg", "alfaiate-porta.jpg", "alfaiate-janela.jpg", "brancarda-chao.jpg", "esconderijo-pedra.jpg", "jardim-tocha.jpg", "justine-se-levanta.jpg", "patio-cao.jpg", "quarto-vela.jpg", "quarto-escuro.jpg", "sinal-perto.jpg", "tobias-mao.jpg", "laranjal-janelas.jpg", "laranjal-descalca-noite.jpg", "laranjal-descalca-manha.jpg", "laranjal-penumbra-metal.jpg", "laranjal-penumbra-madeira.jpg", "laranjal-azul-metal.jpg", "laranjal-azul-madeira.jpg", "laranjal-azul-cruzado-metal.jpg", "laranjal-azul-cruzado-madeira.jpg", "laranjal-cinza-metal.jpg", "laranjal-cinza-madeira.jpg", "laranjal-cinza-cruzado-metal.jpg", "laranjal-cinza-cruzado-madeira.jpg", ...(window.LIVRO_LEVES || []), "alfaiate-espelho.jpg", "alfaiate-olhar.jpg", "aula-sala.jpg", "aula.jpg", "brancarda.jpg", "capa.jpg", "codex-apagar-das-luzes.webp", "codex-general-rei.webp", "codex-guerra-eterna.webp", "codex-mae-rainha.webp", "codex-redom.webp", "codex-torneio-real.webp", "corredor-noite.jpg", "dolores-maos.jpg", "esconderijo.jpg", "jantar-brinde.jpg", "jantar-joseph.jpg", "jantar-markus.jpg", "jantar-salao.jpg", "joseph-corredor.jpg", "justine-pena.jpg", "laranjal-cruzado.jpg", "laranjal-descalca.jpg", "laranjal-largo.jpg", "laranjal-lua.jpg", "laranjal-sinal.jpg", "laura-escada.jpg", "mesa-estudos.jpg", "oratorio-de-pe.jpg", "oratorio-justine.jpg", "oratorio-lenco.jpg", "oratorio-maos.jpg", "quarto-cadeira.jpg", "taca.jpg", "vidro-maos.jpg", "espelho-antes.jpg", "espelho-vestido.jpg", "maos-calos-abertas.jpg", "maos-calos-fechadas.jpg", "jantar-brinde-foco1.jpg", "jantar-brinde-foco2.jpg", "jantar-justine-olha.jpg", "vidro-perto-aceso.jpg", "vidro-perto-apagado.jpg"]);
+const LEVES = new Set(["abre-noite.jpg", "prece-espera.jpg", "lenco-na-mao.jpg", "lenco-deixado.jpg", "lenco-mancha.jpg", "botas-porta.jpg", "cao-velho.jpg", "alfaiate-porta.jpg", "alfaiate-janela.jpg", "brancarda-chao.jpg", "esconderijo-pedra.jpg", "jardim-tocha.jpg", "justine-se-levanta.jpg", "patio-cao.jpg", "quarto-vela.jpg", "quarto-escuro.jpg", "sinal-perto.jpg", "tobias-mao.jpg", "laranjal-janelas.jpg", "laranjal-descalca-noite.jpg", "laranjal-descalca-manha.jpg", "laranjal-penumbra-metal.jpg", "laranjal-penumbra-madeira.jpg", "laranjal-azul-metal.jpg", "laranjal-azul-madeira.jpg", "laranjal-azul-cruzado-metal.jpg", "laranjal-azul-cruzado-madeira.jpg", "laranjal-cinza-metal.jpg", "laranjal-cinza-madeira.jpg", "laranjal-cinza-cruzado-metal.jpg", "laranjal-cinza-cruzado-madeira.jpg", ...(window.LIVRO_LEVES || []), "alfaiate-espelho.jpg", "alfaiate-olhar.jpg", "aula-sala.jpg", "aula.jpg", "brancarda.jpg", "capa.jpg", "codex-apagar-das-luzes.webp", "codex-general-rei.webp", "codex-guerra-eterna.webp", "codex-mae-rainha.webp", "codex-redom.webp", "codex-torneio-real.webp", "corredor-noite.jpg", "dolores-maos.jpg", "esconderijo.jpg", "jantar-brinde.jpg", "jantar-joseph.jpg", "jantar-markus.jpg", "jantar-salao.jpg", "joseph-corredor.jpg", "justine-pena.jpg", "laranjal-cruzado.jpg", "laranjal-descalca.jpg", "laranjal-largo.jpg", "laranjal-lua.jpg", "laranjal-sinal.jpg", "laura-escada.jpg", "mesa-estudos.jpg", "oratorio-de-pe.jpg", "oratorio-justine.jpg", "oratorio-lenco.jpg", "oratorio-maos.jpg", "quarto-cadeira.jpg", "taca.jpg", "vidro-maos.jpg", "espelho-antes.jpg", "espelho-vestido.jpg", "maos-calos-abertas.jpg", "maos-calos-fechadas.jpg", "jantar-brinde-foco1.jpg", "jantar-brinde-foco2.jpg", "jantar-justine-olha.jpg", "vidro-perto-aceso.jpg", "vidro-perto-apagado.jpg"]);
 const leve = (u) => { if (!TELA_PEQ || !u) return u; const m = /^assets\/images\/([^/]+)$/.exec(u); return m && LEVES.has(m[1]) ? 'assets/images/m/' + m[1].replace(/\.[^.]+$/, '.webp') : u; };
 const RETRATO = () => matchMedia('(max-width: 820px), (orientation: portrait)').matches;
 // v30 · app fora da tela: relógio, quadros e temporizadores congelam juntos e continuam de onde pararam
@@ -334,7 +334,9 @@ const txt = $('#ptext'), box = $('#choices'), btnNext = $('#next'), btnPrev = $(
 // um parágrafo pode ser: 'texto', { se: st => bool, t: 'texto' } ou st => 'texto' | null
 const umPara = (p) => (typeof p === 'string' ? p : typeof p === 'function' ? p(st) : (p && p.se(st) ? p.t : null));
 const paras = (list) => [].concat(list || []).map(umPara).flat().filter(Boolean).map(tr);
-function pHTML(p, extra = '') { const dlg = p.startsWith('—'); return `<p class="${dlg ? 'dlg' : ''} ${extra}">${linkify(p)}</p>`; }
+// v39 · quem fala: o nome vai em cima da fala, fora do texto (capitulo2.quem.js diz de quem é cada linha)
+const nomeAttr = (q) => (q ? ` data-quem="${esc(q.nome)}"` : '');
+function pHTML(p, extra = '') { const dlg = p.startsWith('—'), q = dlg && L.quemFala ? L.quemFala(p, LANG) : null; return `<p class="${dlg ? 'dlg' : ''}${q ? ' q-' + q.id : ''} ${extra}"${nomeAttr(q)}>${linkify(p)}</p>`; }
 let timers = [];
 const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 const later = (fn, ms) => timers.push(setTimeout(fn, ms));
@@ -363,7 +365,7 @@ function render(dir = 1) {
   const vis = P.filter(visivel), n = vis.indexOf(p) + 1; $('#pnum').textContent = `${contaTelas(vis.slice(0, n))}`; // v35: quadros da mesma cena contam como uma página só
   $('#prog').style.setProperty('--p', (n / vis.length).toFixed(3));
   panel.classList.remove('in'); void panel.offsetWidth; panel.classList.add('in');
-  panel.classList.toggle('cartao', !!p.cartao); panel.classList.toggle('quadro', !!p.quadro);
+  panel.classList.toggle('cartao', !!p.cartao); panel.classList.toggle('quadro', !!p.quadro); panel.classList.toggle('centro', !!p.centro);
   if (p.cartao) {
     const c = p.cartao;
     txt.innerHTML = `<div class="ct"><p class="ct-num">${U('parte')} ${c.num}</p><h2 class="ct-nome">${esc(tr(c.nome))}</h2><span class="ct-orn">✦</span>
@@ -514,6 +516,7 @@ function renderSeq(p) {
     if (it.se && !it.se(st)) return next();
     if (it.cont) return contEtapa(it, p, k, next);
     if (it.sinal) return sinalEtapa(it, p, k, next);
+    if (it.maos) return maosEtapa(it, p, k, next);
     if (it.vidro) return vidroEtapa(it, p, k, next);
     if (it.texto) { appendParas(it.texto); return later(next, Math.min(2400, paras(it.texto).length * 450 + 300)); }
     if (it.pensa) return pensaEtapa(it.pensa, next);
@@ -551,6 +554,30 @@ function vidroEtapa(it, p, k, next) {
   window.__VIDRO = s;
 }
 // o sinal do laranjal: o jogador bate dois dedos no peito, duas vezes (cada toque, uma batida do coração)
+// v40 · fechar as mãos: quem segura fecha; quem solta antes do fim vê as mãos abrirem de novo
+function maosEtapa(it, p, k, next) {
+  const chave = 'maos:' + p.id + ':' + k, M = it.maos;
+  const camada = () => { const l = [...document.querySelectorAll('#bg .bgl')].pop(), a = l && l.querySelector('.img'); if (!a) return null; const f = a.cloneNode(false); f.style.backgroundImage = a.style.backgroundImage.replace(/maos-calos-abertas/g, 'maos-calos-fechadas'); f.style.opacity = 0; f.style.transition = 'none'; a.after(f); return f; };
+  const f = camada(), poe = (v) => { if (f) f.style.opacity = v; };
+  if (st.feitos[chave]) { poe(1); return next(); }
+  box.innerHTML = `<button class="segurar" id="maosBt"><span class="anel"><i></i></span><b>${esc(tr(M.botao))}</b></button><p class="dica">${esc(tr(IS_TOUCH ? M.dicaToque : M.dica))}</p>`;
+  const b = box.querySelector('#maosBt'), anel = b.querySelector('.anel'); let on = false, v = 0, ult = performance.now(), fim = false;
+  const pega = (e) => { if (fim) return; if (e && e.preventDefault) e.preventDefault(); if (!on && A.ctx && A.on) A.batida(.6); on = true; b.classList.add('on'); };
+  const larga = () => { on = false; b.classList.remove('on'); };
+  const tecla = (e) => { if ((e.key !== ' ' && e.key !== 'Enter') || P[st.i] !== p) return; const alvo = e.target.closest && e.target.closest('button'); if (alvo && alvo !== b) return; e.preventDefault(); e.stopPropagation(); if (e.type === 'keyup') larga(); else if (!e.repeat) pega(); };
+  const limpa = () => { ['pointerup', 'pointercancel', 'blur'].forEach((n) => removeEventListener(n, larga)); removeEventListener('keydown', tecla, true); removeEventListener('keyup', tecla, true); };
+  b.addEventListener('pointerdown', pega); b.addEventListener('contextmenu', (e) => e.preventDefault()); b.addEventListener('touchstart', (e) => { e.stopPropagation(); e.preventDefault(); }, { passive: false });
+  b.addEventListener('click', (e) => { if (e.detail === 0) pega(); }); // leitor de tela: um acionamento basta
+  ['pointerup', 'pointercancel', 'blur'].forEach((n) => addEventListener(n, larga)); addEventListener('keydown', tecla, true); addEventListener('keyup', tecla, true);
+  const passo = (now) => {
+    if (P[st.i] !== p || !b.isConnected) return limpa();
+    const dt = Math.min(.1, (now - ult) / 1000); ult = now; v = clamp(v + (on ? dt / 1.5 : -dt / .7), 0, 1);
+    poe(v * v * (3 - 2 * v)); anel.style.background = `conic-gradient(var(--gold-hot) ${(v * 360).toFixed(0)}deg, rgba(190,72,60,.22) 0)`;
+    if (v < 1) return requestAnimationFrame(passo);
+    fim = true; limpa(); st.feitos[chave] = 1; salvar(); if (A.ctx && A.on) A.batida(.9); later(() => { box.innerHTML = ''; next(); }, 500);
+  };
+  requestAnimationFrame(passo);
+}
 function sinalEtapa(it, p, k, next) {
   const chave = 'sinal:' + p.id + ':' + k;
   if (st.feitos[chave]) { if (A.ctx) A.solta(); return next(); }
@@ -656,7 +683,8 @@ function mgEtapa(tipo, p, next) {
 function renderDialogo(p) {
   const d = p.dialogo, feito = st.dialogo[p.id] || [];
   const log = document.createElement('div'); log.className = 'dlog'; txt.appendChild(log);
-  const linha = (quem, t, novo) => { log.insertAdjacentHTML('beforeend', `<p class="dlg ${quem} ${novo ? 'novo' : ''}">— ${esc(t)}</p>`); };
+  const linha = (quem, t, novo) => { const q = !L.nomeDe ? null : quem === 'eu' ? { id: 'laura', nome: L.nomeDe('laura', LANG) } : L.quemFala('— ' + t, LANG) || { id: '', nome: tr(d.interlocutor) };
+    log.insertAdjacentHTML('beforeend', `<p class="dlg ${quem} ${q ? 'q-' + q.id : ''} ${novo ? 'novo' : ''}"${nomeAttr(q)}>— ${esc(t)}</p>`); };
   const narra = (t, novo) => { log.insertAdjacentHTML('beforeend', `<p class="nar ${novo ? 'novo' : ''}">${linkify(t)}</p>`); };
   const resp = (r, o) => [].concat(typeof o.resposta === 'function' ? o.resposta(st) : (o.resposta || r.resposta)).filter(Boolean);
   const emite = (lista, novo) => lista.forEach((t) => (t.startsWith('—') ? linha('ele', tr(t).replace(/^—\s*/, ''), novo) : narra(tr(t), novo)));
@@ -666,8 +694,10 @@ function renderDialogo(p) {
     o.silencio ? log.insertAdjacentHTML('beforeend', '<p class="dlg sil">…</p>') : linha('eu', rotulo(o, rid));
     emite(resp(r, o));
   });
+  // v39 · o que acabou de ser dito fica à vista: a fala de Laura sobe para o alto da caixa e a resposta vem embaixo
+  const segue = () => { const e = [...log.querySelectorAll('.eu, .sil')].pop(); if (!e) return; const y = e.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - 34; panel.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); };
   const next = () => {
-    const k = (st.dialogo[p.id] || []).length;
+    const k = (st.dialogo[p.id] || []).length; if (k) later(segue, 60);
     if (k >= d.rodadas.length) { box.innerHTML = ''; appendParas(p.depois); setNext(true); return; }
     const r = d.rodadas[k];
     if (r.antes && !r._dito) { r._dito = true; emite([].concat(r.antes), true); later(next, 1300); return; }
@@ -677,7 +707,7 @@ function renderDialogo(p) {
       marcaNervosa(o, r.id); (st.dialogo[p.id] = st.dialogo[p.id] || []).push([r.id, o.id]); st.escolhas[r.id] = o.id; fala(vozDeOpcao(o, r.id), 150);
       aplicar(o); if (o.pulso != null) Coracao.extra(o.pulso); registrar(r.id, o.id); salvar(); A.escolha(); box.innerHTML = '';
       o.silencio ? log.insertAdjacentHTML('beforeend', '<p class="dlg sil novo">…</p>') : linha('eu', rotulo(o, r.id), true);
-      later(() => { A.tone(196, .4, 'sine', .03); emite(resp(r, o), true); }, 900);
+      later(() => { A.tone(196, .4, 'sine', .03); emite(resp(r, o), true); segue(); }, 900);
       later(next, 2300);
     });
   };
@@ -686,7 +716,8 @@ function renderDialogo(p) {
   return (st.dialogo[p.id] || []).length >= d.rodadas.length;
 }
 
-// ----- vídeo em tela cheia
+// ----- v39 · a caixa tem o tamanho do texto; no celular em pé a imagem desce até onde a caixa começa
+if (window.ResizeObserver) new ResizeObserver(() => { document.documentElement.style.setProperty('--caixa', panel.offsetHeight + 'px'); }).observe($('#page'));
 
 // ---------------------------------------------------------------- minijogos e momentos de jogo
 const overlay = $('#mg');
@@ -984,7 +1015,8 @@ const MG = {
         ops.innerHTML = embaralha.map((x) => `<button class="opt" data-i="${x.i}">${esc(tr(x.t))}</button>`).join('');
         const reduzQ = (matchMedia('(prefers-reduced-motion: reduce)').matches ? 1.4 : 1) * (IS_TOUCH ? 1.25 : 1); // v29 · toque: a mão da Justine sobe 25% mais devagar
         const palavras = [q.q, ...q.ops].map((t) => tr(t)).join(' ').split(/\s+/).length; // v34 · ninguém levanta a mão antes de dar tempo de ler
-        const t0 = performance.now() + 1200 + palavras * 260, dur = q.justine * 1000 * reduzQ; let fechado = false; // Justine também lê a pergunta antes de erguer a mão
+        const t0 = performance.now() + 300, dur = (palavras * 110 + q.justine * 800) * reduzQ; // v39 · as mãos começam a subir na hora; antes ficavam paradas uns 8 segundos
+        let fechado = false; // Justine também lê a pergunta antes de erguer a mão
         const durs = { justine: dur, cecily: dur * (1.35 + Math.random() * .45), maud: dur * (1.35 + Math.random() * .45) };
         if (k === surpresa.k) durs[surpresa.g] = dur * (.5 + Math.random() * .15);
         const fora = new Set(); // quem já levantou a mão e errou nesta pergunta

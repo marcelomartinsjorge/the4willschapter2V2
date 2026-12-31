@@ -238,7 +238,7 @@ window.LIVRO = {
       ],
       seq: [{ escolha: { id: 'olharJ', pergunta: T('Justine', 'Justine'), opcoes: [ // v28 · P10
         { id: 'olhar', afeto: 1, quente: true, eixo: 'mostra', txt: T('Continuar olhando para ela.', 'Keep looking at her.'),
-          resultado: [T('Ela sabe. A orelha dela esquenta primeiro, depois o pescoço, e ela molha a pena de novo sem precisar, e a ponta pinga fora do tinteiro.', 'She knows. Her ear goes warm first, then her neck, and she dips her quill again without needing to, and the tip drips outside the inkwell.')] },
+          resultado: [T('Ela percebe. Fica vermelha, molha a pena de novo sem precisar, e eu acho que fiquei vermelha também...', 'She notices. She goes red and dips her quill again without needing to, and I think I’ve gone red too...')] },
         { id: 'livro', eixo: 'esconde', txt: T('Baixar os olhos para o livro.', 'Lower my eyes to the book.'),
           resultado: [T('Leio a mesma linha de novo, e de novo, e de novo, e não sei dizer do que ela fala, porque na mesa ao lado a pena dela voltou a riscar o papel.', 'I read the same line again, and again, and again, and I couldn’t tell you what it says, because at the next desk her quill has gone back to scratching the page.')] },
       ] } }] }, // NOVO

@@ -33,6 +33,12 @@ const CHEGOU = new Set([
   const VELAS = { clima: 'velas' }, POEIRA = { clima: 'poeira' }, AZUL = { clima: 'poeira-azul' };
 
   L.ordemV34 = L.paginas.map((p) => p.id); // para quem tem leitura salva de antes dos quadros
+  // ----- v40 · a abertura: quem ela é à noite, quem ela é de dia, o que ela esconde
+  const N = (pt, en) => { EN[pt] = en; return pt; };
+  L.paginas.unshift({ id: 'abre', zona: 'laranjal', texto: [
+    N('De noite eu luto descalça, e ninguém me manda endireitar as costas.', 'At night I fight barefoot, and nobody tells me to straighten my back.'),
+    N('De dia me vestem, e eu fico parada.', 'By day they dress me, and I stand still.'),
+    N('A única coisa que o vestido não cobre são as mãos... então eu ando com elas fechadas.', 'The one thing the gown doesn’t cover is my hands... so I keep them closed.')] });
   Object.assign(L.zonas = L.zonas || {}, {
     corredor: { pt: 'O Corredor', en: 'The Corridor', volume: .42, src: 'assets/audio/corredor-noite-loop.mp3' },
     escada: { pt: 'A Escada da Torre', en: 'The Tower Stairs', volume: .12, src: 'assets/audio/corredor-noite-loop.mp3' },
@@ -76,6 +82,12 @@ const CHEGOU = new Set([
   L.temposVoz = {'line1': [0.2, 11.2, 21.64], 'olhos-posso': [0.61, 7.61, 9.6], 'line2-a': [0.09, 5.63, 8.42], 'oratorio-fome': [0.29, 10.01, 12.14], 'line3-trancado-a': [0.0, 6.55, 11.54], 'line3-trancado-b': [0.0, 2.26], 'brancarda': [0.14, 7.27], 'line3-a': [0.14, 6.96], 'line3-b': [0.0, 2.31]};
   const Q = {
     // telas que já tinham voz e cabem inteiras: só ganham o texto que acende
+    abre: [
+      { zona: 'laranjal', texto: T('abre', 0), fundo: img('abre-noite', { empurra: -26, lado: 'dir', foco: '50% 70%', dim: .3, clima: 'poeira-azul' }), sfx: [['espada-aco', 350, .4]], voz: 'abre-noite', vozAtraso: 1500 },
+      { zona: 'alfaiataria', texto: T('abre', 1), fundo: img('espelho-antes', { foco: '80% 40%', focoRetrato: '74% 40%', dim: .3 }), voz: 'abre-dia', vozAtraso: 900 },
+      { zona: 'alfaiataria', texto: T('abre', 2), fundo: img('maos-calos-abertas', { foco: '50% 100%', focoRetrato: '50% 80%', kb: 'none', dim: .2, lado: undefined }), centro: true, voz: 'abre-maos', vozAtraso: 700,
+        seq: [{ maos: { botao: N('Fechar as mãos', 'Close my hands'), dica: N('Clique e segure, ou segure a barra de espaço.', 'Click and hold, or hold the space bar.'), dicaToque: N('Toque e segure.', 'Touch and hold.') } }] },
+    ],
     a01: [{ texto: pag('a01').texto, fundo: fundoDe('a01', { empurra: -26 }) }],
     a02: voz('olhos-posso') && [{ texto: pag('a02').texto, fundo: fundoDe('a02', { empurra: 22 }), voz: 'olhos-posso' }],
     b01c: voz('nem-sentei') && [{ texto: pag('b01c').texto, fundo: pag('b01c').fundo, voz: 'nem-sentei', trecho: [pag('b01c').texto[0], EN[pag('b01c').texto[0]]] }],

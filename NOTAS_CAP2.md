@@ -487,3 +487,12 @@ Testes (emulador): 40 páginas em PT e EN sem erro; temporizador de 600 ms com 1
 - Imagens feitas do que já existia: `lenco-mancha`, `botas-porta`, `cao-velho`.
 - Sem som de garfo e sem som de pão, por decisão do autor.
 - Sem botão "Ver a cena": os vídeos só acontecem dentro da própria cena, por decisão do autor.
+
+## v39 · caixa, nomes e perguntas (31/12)
+- `capitulo2.quem.js` diz de quem é cada fala; o nome vai em `data-quem` (rótulo, não texto). Fala nova sem dono não ganha nome: incluir lá.
+- A caixa tem a altura e a largura do texto, presa embaixo. No celular em pé, `--caixa` faz a imagem descer até ela.
+- Aula: as mãos começam a subir na hora. Justine responde em 7 a 9 segundos no computador (antes, uns 14); no toque, 25% mais.
+
+## v40 · a abertura da Laura (31/12)
+- Página `abre`, em três quadros, antes da Parte I (`capitulo2.quadros.js`). O gesto é `seq: [{ maos }]` (`maosEtapa` em livro.js).
+- b01a: linha da orelha trocada pela versão aprovada.
