@@ -465,3 +465,24 @@ Testes (emulador): 40 páginas em PT e EN sem erro; temporizador de 600 ms com 1
 - **Regras do duelo, uma por vez:** saíram do painel. Cada uma aparece quando acontece pela primeira vez; o primeiro golpe do Simon espera o "Em guarda". Quem tenta de novo não vê as lições outra vez.
 - **Estudo:** a vela só começa quando o leitor abre o primeiro item. **Perguntas:** a mão da Justine espera 1,2 s mais 0,26 s por palavra.
 - **Textos (aprovados em 28/12/2026):** `claude/CAP2_v34_APLICADO.md` no Projeto. Nenhuma linha dublada mudou.
+
+## v35 · quadros, luz, espadas e som (29/12)
+- `capitulo2.quadros.js` divide as telas longas em quadros; o texto continua em `capitulo2.js` e nenhuma frase mudou. Quadros da mesma cena contam como uma página.
+- **Mídia nova da Etapa 3:** pôr o arquivo em `assets/` com o nome combinado e escrever o nome em `CHEGOU`, no topo de `capitulo2.quadros.js`. Até lá a tela usa a imagem de reserva.
+- Espadas: `st.f.arsenalTrancado` escolhe madeira ou metal também nas imagens (`laranjal-*-madeira|metal`) e no duelo (`*-madeira.webp`).
+- Luz: lua em c01/c02, penumbra em c03/c03b, azul em c04/c05, o céu clareia a cada toque no duelo, cinza em c05b/c06, cor em c07.
+- Leitura salva guarda o id da página (`st.pag`); as antigas são convertidas por `L.ordemV34`.
+- Vozes niveladas em −23 LUFS. `line2` e `line3` foram divididas em `-a` e `-b`; os arquivos inteiros não são mais usados.
+
+## v36 · mídias da Etapa 3 (30/12)
+- Entraram 24 imagens, 2 vídeos, 4 sons e 9 falas, registrados em `CHEGOU`. Faltam `justine-pega-mao.mp4` (o antigo `maos-lenco`) e `garfo-para.mp3`.
+- As imagens foram deslocadas para a direita para o painel não cobrir o assunto; no celular vale `focoRetrato`.
+- `justine-de-lado.mp4` e `brancarda-levanta.mp4` têm espera no começo: o olhar e a flor acontecem na frase certa da voz.
+- `lousa-N-M.jpg` mostra o placar que o leitor fez na aula.
+
+## v37 · passada final de mídias (30/12)
+- `empurra: ±N` em um fundo desloca a imagem N% (menos = para a esquerda) fora do celular em pé, para o rosto não ficar atrás do bloco de texto.
+- `L.temposVoz` guarda o segundo em que a voz começa cada frase; `acendePartes` usa isso e só estima quando não há medida.
+- As três cenas de b04 (`lenco-na-mao`, `justine-pega-mao`, `lenco-deixado`) rodam uma vez, com o texto sempre à esquerda. `prece-espera` é um ciclo com as mãos juntas: quem aperta é o jogador.
+- Imagens feitas do que já existia: `lenco-mancha`, `botas-porta`, `cao-velho`.
+- Sem som de garfo e sem som de pão, por decisão do autor.

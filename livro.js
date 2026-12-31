@@ -15,7 +15,7 @@ const H264 = !!document.createElement('video').canPlayType('video/mp4; codecs="a
 const vsrc = (u) => (H264 || !/\.mp4$/.test(u) ? u : u.replace(/\.mp4$/, '.webm'));
 // v29 · celular: tela estreita ou baixa recebe a versão leve (1280 px, WebP) das imagens grandes
 const TELA_PEQ = matchMedia('(max-width: 900px), (max-height: 500px)').matches;
-const LEVES = new Set(["alfaiate-espelho.jpg", "alfaiate-olhar.jpg", "aula-sala.jpg", "aula.jpg", "brancarda.jpg", "capa.jpg", "codex-apagar-das-luzes.webp", "codex-general-rei.webp", "codex-guerra-eterna.webp", "codex-mae-rainha.webp", "codex-redom.webp", "codex-torneio-real.webp", "corredor-noite.jpg", "dolores-maos.jpg", "esconderijo.jpg", "jantar-brinde.jpg", "jantar-joseph.jpg", "jantar-markus.jpg", "jantar-salao.jpg", "joseph-corredor.jpg", "justine-pena.jpg", "laranjal-cruzado.jpg", "laranjal-descalca.jpg", "laranjal-largo.jpg", "laranjal-lua.jpg", "laranjal-sinal.jpg", "laura-escada.jpg", "mesa-estudos.jpg", "oratorio-de-pe.jpg", "oratorio-justine.jpg", "oratorio-lenco.jpg", "oratorio-maos.jpg", "quarto-cadeira.jpg", "taca.jpg", "vidro-maos.jpg", "espelho-antes.jpg", "espelho-vestido.jpg", "maos-calos-abertas.jpg", "maos-calos-fechadas.jpg", "jantar-brinde-foco1.jpg", "jantar-brinde-foco2.jpg", "jantar-justine-olha.jpg", "vidro-perto-aceso.jpg", "vidro-perto-apagado.jpg"]);
+const LEVES = new Set(["prece-espera.jpg", "lenco-na-mao.jpg", "lenco-deixado.jpg", "lenco-mancha.jpg", "botas-porta.jpg", "cao-velho.jpg", "alfaiate-porta.jpg", "alfaiate-janela.jpg", "brancarda-chao.jpg", "esconderijo-pedra.jpg", "jardim-tocha.jpg", "justine-se-levanta.jpg", "patio-cao.jpg", "quarto-vela.jpg", "quarto-escuro.jpg", "sinal-perto.jpg", "tobias-mao.jpg", "laranjal-janelas.jpg", "laranjal-descalca-noite.jpg", "laranjal-descalca-manha.jpg", "laranjal-penumbra-metal.jpg", "laranjal-penumbra-madeira.jpg", "laranjal-azul-metal.jpg", "laranjal-azul-madeira.jpg", "laranjal-azul-cruzado-metal.jpg", "laranjal-azul-cruzado-madeira.jpg", "laranjal-cinza-metal.jpg", "laranjal-cinza-madeira.jpg", "laranjal-cinza-cruzado-metal.jpg", "laranjal-cinza-cruzado-madeira.jpg", ...(window.LIVRO_LEVES || []), "alfaiate-espelho.jpg", "alfaiate-olhar.jpg", "aula-sala.jpg", "aula.jpg", "brancarda.jpg", "capa.jpg", "codex-apagar-das-luzes.webp", "codex-general-rei.webp", "codex-guerra-eterna.webp", "codex-mae-rainha.webp", "codex-redom.webp", "codex-torneio-real.webp", "corredor-noite.jpg", "dolores-maos.jpg", "esconderijo.jpg", "jantar-brinde.jpg", "jantar-joseph.jpg", "jantar-markus.jpg", "jantar-salao.jpg", "joseph-corredor.jpg", "justine-pena.jpg", "laranjal-cruzado.jpg", "laranjal-descalca.jpg", "laranjal-largo.jpg", "laranjal-lua.jpg", "laranjal-sinal.jpg", "laura-escada.jpg", "mesa-estudos.jpg", "oratorio-de-pe.jpg", "oratorio-justine.jpg", "oratorio-lenco.jpg", "oratorio-maos.jpg", "quarto-cadeira.jpg", "taca.jpg", "vidro-maos.jpg", "espelho-antes.jpg", "espelho-vestido.jpg", "maos-calos-abertas.jpg", "maos-calos-fechadas.jpg", "jantar-brinde-foco1.jpg", "jantar-brinde-foco2.jpg", "jantar-justine-olha.jpg", "vidro-perto-aceso.jpg", "vidro-perto-apagado.jpg"]);
 const leve = (u) => { if (!TELA_PEQ || !u) return u; const m = /^assets\/images\/([^/]+)$/.exec(u); return m && LEVES.has(m[1]) ? 'assets/images/m/' + m[1].replace(/\.[^.]+$/, '.webp') : u; };
 const RETRATO = () => matchMedia('(max-width: 820px), (orientation: portrait)').matches;
 // v30 · app fora da tela: relógio, quadros e temporizadores congelam juntos e continuam de onde pararam
@@ -43,12 +43,14 @@ const U = (k) => UI[LANG][k];
 // ---------------------------------------------------------------- estado
 const novoEstado = () => ({ i: 0, peso: 0, perfil: {}, f: {}, escolhas: {}, dialogo: {}, feitos: {}, olhar: {}, duelo: null, sessao: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()) });
 let st = novoEstado();
-const salvar = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(st)); } catch (e) {} };
+const salvar = () => { st.pag = (P[st.i] || {}).id; try { localStorage.setItem(SAVE_KEY, JSON.stringify(st)); } catch (e) {} };
 const carregar = () => { try { const j = JSON.parse(localStorage.getItem(SAVE_KEY)); return j && j.sessao ? j : null; } catch (e) { return null; } };
 // o que capítulos anteriores deixaram (mesmo navegador)
 let ANTES = {}; try { ANTES = JSON.parse(localStorage.getItem('aqv_estado') || '{}') || {}; } catch (e) {}
 window.AQV_ANTES = ANTES;
 const P = L.paginas;
+// v35 · a página salva é achada pelo nome (os quadros mudaram a contagem). Quem salvou antes tinha só o número.
+const achaPagina = (s) => { const id = s.pag || (L.ordemV34 || [])[s.i]; const j = P.findIndex((p) => p.id.replace(/\.\d+$/, '') === String(id).replace(/\.\d+$/, '')), e = P.findIndex((p) => p.id === id); s.i = s.pag && e >= 0 ? e : Math.max(0, j); return s; };
 const visivel = (p) => !p.se || p.se(st);
 const narrOf = (p) => (typeof p.narracao === 'function' ? p.narracao(st) : p.narracao);
 const idxVis = (from, dir) => { let i = from + dir; while (i >= 0 && i < P.length && !visivel(P[i])) i += dir; return i; };
@@ -94,7 +96,7 @@ const A = {
   async narrate(url, onEnd) {
     this.stopNarr(); const b = await this.buf(url); if (!b) return false;
     const s = this.ctx.createBufferSource(); s.buffer = b; s.connect(this.master); s.start();
-    this.duck(true); this.narr = s; s.onended = () => { if (this.narr === s) { this.narr = null; this.duck(false); onEnd && onEnd(); } };
+    this.duck(true); this.narr = s; this.narrDur = b.duration; s.onended = () => { if (this.narr === s) { this.narr = null; this.duck(false); onEnd && onEnd(); } };
     return true;
   },
   stopNarr() { if (this.narr) { const s = this.narr; this.narr = null; try { s.stop(); } catch (e) {} this.duck(false); } },
@@ -103,6 +105,8 @@ const A = {
   no(n) { this._base = [20000, 9000, 5200, 3400, 2500][Math.min(4, n | 0)]; if (this.ctx && !this._abaf) this.lp.frequency.setTargetAtTime(this._base, this.ctx.currentTime, 1.2); },
   engole() { if (!this.ctx) return; this.tone(150, .32, 'sine', .14, 0, -.5); this.hiss(.22, 260, .8, .05, .05, 'lowpass'); },
   duck(on) { if (!this.ctx) return; const t = this.ctx.currentTime; this.bed.gain.cancelScheduledValues(t); this.bed.gain.setTargetAtTime(on ? .25 : 1, t, .25); },
+  // v35: som de fundo que só existe em um quadro
+  async ambiente(a) { if (!this.ctx) return; const k = a ? a.join() : null; if (this.ambK === k) return; this.ambK = k; const velho = this.ambH; this.ambH = null; this.stop(velho, 1.8); if (!a) return; const h = await this.loop('assets/audio/' + a[0] + '.mp3', a[1], 1.6); if (this.ambK === k) this.ambH = h; else this.stop(h, .3); },
   setOn(on) { this.on = on; if (this.master) this.master.gain.setTargetAtTime(on ? 1 : 0, this.ctx.currentTime, .1); },
   tone(f, d, type = 'sine', v = .08, when = 0, bend = 0) {
     if (!this.ctx) return; const t = this.ctx.currentTime + when, o = this.ctx.createOscillator(), g = this.ctx.createGain();
@@ -213,15 +217,16 @@ function setFundo(f, anda) { // anda: o leitor acabou de tocar (a cena viva corr
   if (P[st.i] && P[st.i].esconderijo && window.ESCONDERIJO) window.ESCONDERIJO.carrega(); // v34 · as imagens do jogo chegam enquanto se lê
   const VIVA = window.CENA_VIVA; if (VIVA) { VIVA.desmonta(); if (f.preve) VIVA.preve(f.preve, leve); }
   const layer = document.createElement('div');
-  layer.className = 'bgl kb-' + (f.kb || 'in') + (f.tint ? ' tint-' + f.tint : '') + (f.retrato ? ' retrato' : '');
+  layer.className = 'bgl kb-' + (f.kb || 'in') + (f.tint ? ' tint-' + f.tint : '') + (f.retrato ? ' retrato' : '') + (f.umaVez ? ' uma-vez' : '');
   layer.style.setProperty('--dim', f.dim != null ? f.dim : .5);
   const foco = (RETRATO() && f.focoRetrato) || f.foco || '50% 40%';
   layer.style.setProperty('--foco', foco);
+  if (f.empurra && !RETRATO()) { layer.classList.add('empurrada'); layer.style.setProperty('--ex', Math.abs(f.empurra) + '%'); layer.style.setProperty('--el', (f.empurra < 0 ? f.empurra : 0) + '%'); } // v37 · tira o rosto de trás do bloco de texto
   const src = leve(f.img);
   const bgs = `url("${src}")` + (f.alt ? `, url("${leve(f.alt)}")` : '');
   if (f.retrato) { const b = document.createElement('div'); b.className = 'blur'; b.style.backgroundImage = bgs; layer.appendChild(b); }
   if (f.video || f.clip) {
-    const v = document.createElement('video'); v.src = vsrc(f.video || f.clip); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.autoplay = true;
+    const v = document.createElement('video'); v.src = vsrc(f.video || f.clip); v.muted = true; v.loop = !f.umaVez; v.playsInline = true; v.setAttribute('playsinline', ''); v.autoplay = true;
     v.style.objectPosition = foco; v.className = 'img';
     if (f.img) v.poster = src; layer.appendChild(v); v.play().catch(() => {});
   } else { const im = document.createElement('div'); im.className = 'img'; im.style.backgroundImage = bgs; layer.appendChild(im); }
@@ -345,24 +350,26 @@ const vozDeOpcao = (o, cid) => { const v = nervosa(o, cid) ? o.vozNervosa : o.vo
 const fala = (nome, ms = 0) => { if (!nome) return; later(() => { if (A.ctx && A.on) A.narrate(vozUrl(nome)); }, ms); };
 
 function render(dir = 1) {
-  clearTimers(); A.stopNarr(); linkUsados.clear(); pensaEl.className = ''; aplicaNo();
+  clearTimers(); A.stopNarr(); apagaPartes(); linkUsados.clear(); pensaEl.className = ''; aplicaNo();
   const p = P[st.i]; if (!p) return;
   setFundo(resolveFundo(p));
   document.body.classList.toggle('seda', !!p.seda); document.body.classList.toggle('seda-leve', p.seda === 'leve');
   document.body.classList.remove('respira'); if (p.respira && dir >= 0) { later(() => document.body.classList.add('respira'), 600); later(() => document.body.classList.remove('respira'), 9000); }
-  if (A.ctx) { A.solta(); A.paraTema(); A.setZone(p.zona); if (p.som && dir > 0) A.once(p.som, .55); if (p.silencio != null && dir >= 0) A.silencio(p.silencio); }
+  if (A.ctx) { A.solta(); A.paraTema(); A.setZone(p.zona); if (p.som && dir > 0) A.once(p.som, .55); if (p.silencio != null && dir >= 0) A.silencio(p.silencio); A.ambiente(p.amb || null);
+    if (dir >= 0) (p.sfx || []).forEach(([n, ms, vol]) => later(() => { if (A.on) A.sfx(n, vol); }, ms)); }
   document.body.dataset.zona = p.zona;
   Coracao.set(typeof p.pulso === 'function' ? p.pulso(st) : p.pulso); Coracao.extra(0);
   { let k = st.i; while (k > 0 && !P[k].parte) k--; $('#parte').textContent = U('parte') + ' ' + (P[k].parte || 'I'); }
-  const vis = P.filter(visivel), n = vis.indexOf(p) + 1; $('#pnum').textContent = `${n}`;
+  const vis = P.filter(visivel), n = vis.indexOf(p) + 1; $('#pnum').textContent = `${contaTelas(vis.slice(0, n))}`; // v35: quadros da mesma cena contam como uma página só
   $('#prog').style.setProperty('--p', (n / vis.length).toFixed(3));
   panel.classList.remove('in'); void panel.offsetWidth; panel.classList.add('in');
-  panel.classList.toggle('cartao', !!p.cartao);
+  panel.classList.toggle('cartao', !!p.cartao); panel.classList.toggle('quadro', !!p.quadro);
   if (p.cartao) {
     const c = p.cartao;
     txt.innerHTML = `<div class="ct"><p class="ct-num">${U('parte')} ${c.num}</p><h2 class="ct-nome">${esc(tr(c.nome))}</h2><span class="ct-orn">✦</span>
       <blockquote class="ct-epi"><p>${esc(tr(c.epigrafe))}</p><cite>${esc(tr(c.fonte))}</cite></blockquote></div>`;
   } else txt.innerHTML = paras(p.texto).map((t, k) => pHTML(t, k === 0 && p.capitular ? 'cap' : '')).join('');
+  if (p.quadro && narrOf(p)) partes(p);
   box.innerHTML = ''; box.classList.remove('urgente', 'sobPressao');
   Sensa.quente(val(p.quente)); Sensa.frio(val(p.frio));
   const passoTxt = document.body.classList.contains('quente') ? .6 : .35;
@@ -376,7 +383,7 @@ function render(dir = 1) {
   if (cena) extras.insertAdjacentHTML('beforeend', `<button class="chip" id="cena">${U('cena')}</button>`);
   if (narr) {
     ligaNarr(p, narr);
-    if (A.ctx && A.on && dir >= 0) later(() => { const b = $('#narr'); if (b && P[st.i] === p && !A.narr) b.click(); }, 700);
+    if (A.ctx && A.on && dir >= 0) { if (p.quadro) txt.classList.add('falando'); later(() => { const b = $('#narr'); if (b && P[st.i] === p && !A.narr) b.click(); }, p.vozAtraso || 700); }
   } else if (p.vozAuto && dir >= 0) { const v = typeof p.vozAuto === 'function' ? p.vozAuto(st) : p.vozAuto; fala(v, p.vozAtraso != null ? p.vozAtraso : (txt.children.length * .35 + 1.2) * 1000); }
   if (cena) $('#cena').onclick = () => verCena(cena);
   if (p.efeito && !st.feitos['ef:' + p.id]) { st.feitos['ef:' + p.id] = 1; const ef = p.efeito; if (ef.flag) st.f[ef.flag] = true; if (ef.peso) later(() => mudaPeso(ef.peso), 1200); }
@@ -395,10 +402,31 @@ function render(dir = 1) {
 function ligaNarr(p, url) {
   const b = $('#narr'); if (!b) return;
   b.onclick = () => {
-    if (A.narr) { A.stopNarr(); b.classList.remove('on'); return; }
-    b.classList.add('on'); A.narrate(url, () => b.classList.remove('on')).then((ok) => { if (!ok) b.classList.remove('on'); });
+    const fim = () => { b.classList.remove('on'); apagaPartes(); };
+    if (A.narr) { A.stopNarr(); fim(); return; }
+    b.classList.add('on'); A.narrate(url, fim).then((ok) => { if (!ok) return fim(); if (p.quadro) acendePartes(A.narrDur, (L.temposVoz || {})[url.split('/').pop().replace('.mp3', '')]); });
   };
 }
+// ----- v35: quadros (os mesmos do Cap. I): cada frase acende quando a voz chega nela
+const contaTelas = (vis) => new Set(vis.map((x) => (x.quadro ? x.id.replace(/\.\d+$/, '') : x.id))).size;
+function partes(p) {
+  let k = 0;
+  [...txt.children].forEach((el) => {
+    [...el.childNodes].forEach((no) => {
+      if (no.nodeType !== 3) { if (!p.trecho || p.trecho.some((t) => t.includes(no.textContent.trim()))) no.classList.add('fr'); no.dataset.k = k; return; }
+      const f = document.createDocumentFragment(); (no.textContent.match(/[^.!?…]+[.!?…]*["”’)]*\s*|[.!?…]+\s*/g) || [no.textContent]).forEach((s) => { const sp = document.createElement('span'); if (s.trim() && (!p.trecho || p.trecho.some((t) => t.includes(s.trim())))) sp.className = 'fr'; sp.dataset.k = k; sp.textContent = s; f.appendChild(sp); if (/[.!?…]["”’)]*\s*$/.test(s)) k++; });
+      no.replaceWith(f);
+    }); k++;
+  });
+}
+let partesT = [];
+function acendePartes(dur, tempos) { // tempos: em que segundo a voz começa cada frase (medido no áudio)
+  partesT.forEach(clearTimeout); partesT = [];
+  const fr = [...txt.querySelectorAll('.fr')]; if (!fr.length) return; const ks = [...new Set(fr.map((x) => x.dataset.k))], tam = ks.map((k) => fr.filter((x) => x.dataset.k === k).reduce((a, x) => a + x.textContent.length, 0) + 9);
+  const tot = tam.reduce((a, b) => a + b, 0); let t = 0; txt.classList.add('falando');
+  ks.forEach((k, i) => { if (tempos && tempos.length === ks.length) t = tempos[i] / dur; partesT.push(setTimeout(() => fr.filter((x) => x.dataset.k === k).forEach((x) => x.classList.add('dita')), Math.max(0, t * dur * 1000 - 250))); t += tam[i] / tot; });
+}
+function apagaPartes() { partesT.forEach(clearTimeout); partesT = []; txt.classList.remove('falando'); }
 function setNext(on) { btnNext.disabled = !on; btnNext.classList.toggle('pulse', on); }
 function appendParas(list, cls = '') { paras(list).forEach((t, k) => { txt.insertAdjacentHTML('beforeend', pHTML(t, 'novo ' + cls)); txt.lastElementChild.style.animationDelay = (k * .35) + 's'; }); }
 const travada = (o) => !!(o.travaSe && o.travaSe(st));
@@ -505,9 +533,9 @@ function renderSeq(p) {
 // "Continuar": o som da linha só toca depois do toque do leitor, nunca por estimativa do tempo de leitura
 function contEtapa(it, p, k, next) {
   const chave = 'cont:' + p.id + ':' + k, segue = () => later(next, Math.min(2400, paras(it.texto).length * 450 + 300));
-  if (st.feitos[chave]) { if (it.fundo) setFundo(it.fundo); appendParas(it.texto); return next(); }
+  if (st.feitos[chave]) { if (it.fundo) setFundo(val(it.fundo)); appendParas(it.texto); return next(); }
   box.innerHTML = `<button class="cta cont">${U('continuar')}</button>`;
-  box.querySelector('.cont').onclick = () => { st.feitos[chave] = 1; salvar(); box.innerHTML = ''; const som = typeof it.som === 'function' ? it.som(st) : it.som; if (A.ctx && A.on && som) A.cena(som); if (it.voz) fala(it.voz, it.vozAtraso || 250); if (it.fundo) setFundo(it.fundo, true); if (it.frio) Sensa.frio(true); const nP = txt.children.length; appendParas(it.texto); if (it.fundo && it.fundo.viva) later(() => { const el = txt.children[nP]; if (el && panel.scrollHeight > panel.clientHeight + 8) panel.scrollTo({ top: panel.scrollTop + el.getBoundingClientRect().top - panel.getBoundingClientRect().top - 22, behavior: 'smooth' }); }, 260); segue(); };
+  box.querySelector('.cont').onclick = () => { st.feitos[chave] = 1; salvar(); box.innerHTML = ''; const som = typeof it.som === 'function' ? it.som(st) : it.som; if (A.ctx && A.on && som) A.cena(som); if (it.voz) fala(it.voz, it.vozAtraso || 250); if (it.sfx && A.ctx && A.on) A.sfx(...it.sfx); if (it.fundo) setFundo(val(it.fundo), true); if (it.frio) Sensa.frio(true); const nP = txt.children.length; appendParas(it.texto); if (it.fundo && it.fundo.viva) later(() => { const el = txt.children[nP]; if (el && panel.scrollHeight > panel.clientHeight + 8) panel.scrollTo({ top: panel.scrollTop + el.getBoundingClientRect().top - panel.getBoundingClientRect().top - 22, behavior: 'smooth' }); }, 260); segue(); };
 }
 // v33 · a mão no vidro: segurar o dedo é ficar; soltar antes de a vela apagar é ir embora (cena-viva.js)
 function vidroEtapa(it, p, k, next) {
@@ -879,7 +907,7 @@ const MG = {
       lang: LANG, A, st, tr, peso: st.peso,
       madeira: !!st.f.arsenalTrancado,
       lenco: st.escolhas.lenco === 'guardar',
-      fundo: p.duelo.fundo,
+      fundo: val(p.duelo.fundo), amanhece: val(p.duelo.amanhece),
       janela: ((st.aula && st.aula.leu) || []).includes('janela'),
       derrotas: st.tentativas || 0,
       abertura: st.escolhas.abertura || null,
@@ -1073,12 +1101,12 @@ function irProxima() {
   if (p && p.quieto && !st.escolhas[p.quieto.id]) { st.escolhas[p.quieto.id] = 'cala'; aplicar({ eixo: p.quieto.eixoCalar || null }); registrar(p.quieto.id, 'cala'); salvar(); }
   if (p && p.fim) return resumo();
   const j = idxVis(st.i, 1); if (j >= P.length) return resumo();
-  st.i = j; A.ctx && A.virar(); render(1);
+  st.i = j; if (A.ctx && !(P[j].quadro > 1)) A.virar(); render(1);
 }
 function irAnterior() {
   if (MG._limpaPrece) { MG._limpaPrece(); MG._limpaPrece = null; }
   document.body.classList.remove('aperta', 'sangra');
-  const j = idxVis(st.i, -1); if (j < 0) return; st.i = j; A.ctx && A.virar(); render(-1);
+  const j = idxVis(st.i, -1); if (j < 0) return; const deQ = P[st.i].quadro > 1; st.i = j; if (A.ctx && !deQ) A.virar(); render(-1);
 }
 btnNext.onclick = () => { if (!btnNext.disabled) irProxima(); };
 btnPrev.onclick = irAnterior;
@@ -1228,7 +1256,7 @@ $('#rsProx').href = L.proximo.url;
 $('#rsProx').addEventListener('click', (e) => { // fechar os olhos: a tela escurece antes do sonho
   e.preventDefault(); const url = $('#rsProx').href; document.body.classList.add('dorme'); setTimeout(() => { location.href = url; }, 1600);
 });
-const salvo = carregar();
+const salvo = carregar(); if (salvo) achaPagina(salvo);
 if (salvo && salvo.i > 0) $('#cvCont').hidden = false;
 aplicaIdioma();
 Clima.set('poeira'); document.body.classList.add('na-capa');

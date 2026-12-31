@@ -637,3 +637,15 @@ body.respira #coracao { opacity: .35; transition: opacity 2.6s ease; }
 @media (max-width: 700px) { .dt-caixotes { bottom: 34.5%; height: 30%; --caixa: 21%; } .dt-lajes { left: 4%; width: 46%; } }
 @media (prefers-reduced-motion: reduce) { .dt-caixotes, #mg.duelo .dl-bg { transition: none; } }
 @media (max-height: 500px) { .dt-lajes { top: 2px; } .dt-lajes i { height: 5px; } }
+
+/* ===== v35: quadros, luz do duelo ===== */
+#page.quadro.in #ptext > p { animation-duration: .6s; }
+#ptext .fr { transition: opacity .55s ease; }
+#ptext.falando .fr:not(.dita) { opacity: .42; }
+.kb-perto .img { animation: kbperto 24s ease-out forwards; }
+@keyframes kbperto { from { transform: scale(1.75); } to { transform: scale(1.95); } }
+#mg.duelo .dl-manha { opacity: var(--manha, 0); filter: blur(9px) brightness(.62) saturate(.6); transition: opacity 3s ease, transform .5s ease; }
+@media (prefers-reduced-motion: reduce) { .kb-perto .img { animation: none; transform: scale(1.8); } #ptext .fr, #mg.duelo .dl-manha { transition: none; } }
+
+/* ===== v37: imagem empurrada para o rosto não ficar atrás do bloco de texto (só fora do celular em pé) ===== */
+.bgl.empurrada .img, .bgl.empurrada video.img { left: var(--el); right: auto; width: calc(100% + var(--ex)); }

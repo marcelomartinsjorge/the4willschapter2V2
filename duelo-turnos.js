@@ -100,7 +100,7 @@ function start(root, opts) {
   const bpm0 = clamp(76 + (opts.peso || 0) * 5 - (opts.lenco ? 6 : 0) - (opts.abertura === 'esperar' ? 6 : 0) + (opts.abertura === 'ir' ? 8 : 0), 70, 112); // v28 · a abertura escolhida na tela anterior
   return new Promise((resolve) => {
     root.innerHTML = `
-      <div class="dl-bg" style="background-image:url('${opts.fundo}')"></div>
+      <div class="dl-bg" style="background-image:url('${opts.fundo}')"></div>${opts.amanhece ? `<div class="dl-bg dl-manha" style="background-image:url('${opts.amanhece}')"></div>` : ''}
       <div class="dt-palco">
         <div class="dt-chao"><span class="dt-lajes"><i></i><i></i><i></i></span></div>
         <img class="dt-caixotes" src="assets/images/duelo/caixotes.webp" alt="">
@@ -133,12 +133,13 @@ function start(root, opts) {
     let musica = null, entrada = null, ultimoAlvo = 0, ultimoTipo = ''; // entrada: o que o jogo espera agora (função que recebe 'golpe' | 'aparar' | 'desviar')
 
     // ---- sprites
+    const arq = (q, n) => `assets/images/duelo/${q}-${n}${opts.madeira ? '-madeira' : ''}.webp`; // v35 · arsenal trancado: espadas de madeira também no desenho
     const pre = {};
-    for (const q of ['laura', 'simon']) for (const n of Object.keys(META[q])) { const im = new Image(); im.src = `assets/images/duelo/${q}-${n}.webp`; pre[q + n] = im; }
+    for (const q of ['laura', 'simon']) for (const n of Object.keys(META[q])) { const im = new Image(); im.src = arq(q, n); pre[q + n] = im; }
     const escala = () => ((innerWidth < 700 ? Math.min(palco.clientHeight * .27, innerWidth * .62) : palco.clientHeight * .44)) / ALT_REF;
     const pose = (quem, n, dx = 0) => {
       const fig = quem === 'laura' ? figL : figS, m = META[quem][n] || META[quem].guarda, k = escala(), im = fig.firstChild;
-      if (im.dataset.p !== n) { im.src = `assets/images/duelo/${quem}-${n}.webp`; im.dataset.p = n; }
+      if (im.dataset.p !== n) { im.src = arq(quem, n); im.dataset.p = n; }
       im.style.width = m.w * k + 'px'; im.style.height = m.h * k + 'px';
       im.style.left = -m.ax * k + 'px'; im.style.top = -m.base * k + 'px';
       fig.style.setProperty('--dx', dx + 'px');
@@ -154,6 +155,7 @@ function start(root, opts) {
       $('.dt-info-l .dt-barra i').style.width = clamp((bpm - 60) / 1.1, 0, 100) + '%';
       $('.dt-info-l .dt-barra').classList.toggle('alto', bpm >= 130);
       $('.dt-bpm').textContent = Math.round(bpm);
+      root.style.setProperty('--manha', (S.toques / 3).toFixed(2)); // v35 · o céu clareia a cada toque
       $('[data-k="toques"]').innerHTML = [0, 1, 2].map((i) => `<i class="${i < S.toques ? 'on' : ''}"></i>`).join('');
       $('[data-k="marcas"]').innerHTML = [0, 1, 2].map((i) => `<i class="${i < S.sofridos ? 'on' : ''}"></i>`).join('');
     };
